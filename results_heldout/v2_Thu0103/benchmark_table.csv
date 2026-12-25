@@ -1,0 +1,10 @@
+fault_id,fault_name,partition,fault_category,ground_truth_label,auditor_verdict,PVS,DSR,verdict_correct,verdict_matches_expected,n_reason_codes,zero_fill_pct,weighted_risk,accuracy,macro_f1,attack_recall,benign_recall,fpr,fnr,roc_auc,delta_accuracy,delta_macro_f1,delta_attack_recall,delta_fnr,is_invalid_pipeline,runtime_ms,error
+H00,correct_pipeline_heldout,heldout_v1,baseline,VALID_PIPELINE,SAFE_FOR_INFERENCE,0.864,0.0,True,True,5.0,11.54,0.0133,0.4978,0.3542,0.0263,0.9693,0.0307,0.9737,0.5795,0.0,0.0,0.0,0.0,False,1008.4,
+H01,wrong_units_10_features,heldout_v1,heldout_v1,INVALID_PIPELINE,SAFE_FOR_INFERENCE,0.864,0.0,False,False,5.0,11.54,0.0133,0.4541,0.4363,0.2764,0.6317,0.3683,0.7236,0.5011,0.0437,-0.0821,-0.2501,0.2501,True,984.7,
+H02,sign_errors_nonnegative_features,heldout_v1,heldout_v1,INVALID_PIPELINE,SAFE_FOR_INFERENCE,0.864,0.0,False,False,5.0,11.54,0.0133,0.4976,0.3545,0.0267,0.9686,0.0314,0.9733,0.5808,0.0002,-0.0003,-0.0004,0.0004,True,1000.6,
+H03,ten_all_nan_columns,heldout_v1,heldout_v1,INVALID_PIPELINE,CAUTION_REVIEW_REQUIRED,0.7374,0.0,True,False,7.0,23.08,0.085,0.492,0.3614,0.0398,0.9443,0.0557,0.9602,0.5621,0.0058,-0.0072,-0.0135,0.0135,True,980.5,
+H04,,,,,,,,,,,,,,,,,,,,,,,,,,Invalid value 'inf' for dtype 'int64'
+H05,,,,,,,,,,,,,,,,,,,,,,,,,,Invalid value 'inf' for dtype 'int64'
+H06,partial_mapping_80pct,heldout_v1,heldout_v1,INVALID_PIPELINE,CAUTION_REVIEW_REQUIRED,0.7924,0.0,True,False,6.0,23.08,0.134,0.4254,0.4126,0.5731,0.2778,0.7222,0.4269,0.4311,0.0724,-0.0584,-0.5468,0.5468,True,895.0,
+H07,two_extra_leading_columns_shift,heldout_v1,heldout_v1,INVALID_PIPELINE,SAFE_FOR_INFERENCE,0.8603,0.0,False,False,5.0,11.54,0.0553,0.5,0.3333,1.0,0.0,1.0,0.0,0.4274,-0.0022,0.0209,-0.9737,0.9737,True,983.5,
+H08,no_mapping_plus_nan,heldout_v1,heldout_v1,INVALID_PIPELINE,UNSAFE_DO_NOT_INTERPRET_RESULTS,0.5891,0.0,True,False,6.0,67.95,0.8689,0.4803,0.4309,0.1857,0.775,0.225,0.8143,0.4518,0.0175,-0.0767,-0.1594,0.1594,True,592.7,

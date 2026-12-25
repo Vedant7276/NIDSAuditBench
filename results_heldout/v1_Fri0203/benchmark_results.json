@@ -1,0 +1,1135 @@
+{
+  "benchmark_version": "1.0.0",
+  "n_faults_run": 9,
+  "partitions_run": [
+    "heldout_v1"
+  ],
+  "n_target_rows": 20000,
+  "results": [
+    {
+      "fault_id": "H00",
+      "fault_name": "correct_pipeline_heldout",
+      "partition": "heldout_v1",
+      "fault_category": "baseline",
+      "ground_truth_label": "VALID_PIPELINE",
+      "auditor_verdict": "SAFE_FOR_INFERENCE",
+      "auditor_pvs": 0.8252,
+      "auditor_dsr": 0.0,
+      "S_schema": 0.946,
+      "S_order": 1.0,
+      "S_preprocessing": 0.95,
+      "S_quality": 0.5493,
+      "S_degeneracy": 0.459,
+      "reason_codes": [
+        "C1_ZERO_FILL_DETECTED",
+        "D2_INF_VALUES",
+        "D3_CONSTANT_FEATURES",
+        "D4_HIGH_DUPLICATE_RATE",
+        "F1_NO_SCALER_PROVIDED",
+        "G2_FEATURE_VARIANCE_COLLAPSE",
+        "G3_PREDICTION_COLLAPSE"
+      ],
+      "n_reason_codes": 7,
+      "zero_fill_pct": 14.1,
+      "weighted_risk_score": 0.0133,
+      "n_zero_filled": 11,
+      "high_importance_zero": [],
+      "harness_zero_filled": [
+        "Bwd PSH Flags",
+        "Fwd URG Flags",
+        "Bwd URG Flags",
+        "Fwd Header Length",
+        "CWE Flag Count",
+        "Fwd Avg Bytes/Bulk",
+        "Fwd Avg Packets/Bulk",
+        "Fwd Avg Bulk Rate",
+        "Bwd Avg Bytes/Bulk",
+        "Bwd Avg Packets/Bulk",
+        "Bwd Avg Bulk Rate"
+      ],
+      "harness_zero_fill_pct": 14.1,
+      "harness_high_importance_zero": [],
+      "perf_metrics": {
+        "accuracy": 0.4782,
+        "macro_f1": 0.326,
+        "weighted_f1": 0.326,
+        "attack_recall": 0.003,
+        "benign_recall": 0.9533,
+        "fpr": 0.0467,
+        "fnr": 0.997,
+        "n_total": 20000,
+        "n_attacks": 10000,
+        "n_benign": 10000,
+        "mean_attack_prob": 0.0254,
+        "mean_benign_prob": 0.0195,
+        "dominant_class_rate": 0.9751,
+        "prediction_entropy_mean": 0.1244,
+        "roc_auc": 0.547
+      },
+      "delta_metrics": {
+        "delta_accuracy": 0.0,
+        "delta_macro_f1": 0.0,
+        "delta_weighted_f1": 0.0,
+        "delta_attack_recall": 0.0,
+        "delta_benign_recall": 0.0,
+        "delta_fpr": 0.0,
+        "delta_fnr": 0.0,
+        "delta_roc_auc": 0.0
+      },
+      "checks": {
+        "A_model_schema": {
+          "score": 1.0,
+          "issues": []
+        },
+        "B_target_schema": {
+          "score": 1.0,
+          "issues": []
+        },
+        "C_zero_fill_risk": {
+          "score": 0.9228,
+          "issues": [
+            {
+              "code": "C1_ZERO_FILL_DETECTED",
+              "severity": "WARNING",
+              "detail": "11 features zero-filled (14.1%). Weighted importance risk: 0.0133. High-importance affected: []"
+            }
+          ]
+        },
+        "D_data_quality": {
+          "score": 0.5493,
+          "issues": [
+            {
+              "code": "D2_INF_VALUES",
+              "severity": "CRITICAL",
+              "detail": "Inf count=68"
+            },
+            {
+              "code": "D3_CONSTANT_FEATURES",
+              "severity": "WARNING",
+              "detail": "11 constant/near-constant features: ['Bwd Avg Packets/Bulk', 'Fwd Avg Bytes/Bulk', 'Fwd URG Flags', 'Fwd Header Length', 'Bwd Avg Bytes/Bulk']"
+            },
+            {
+              "code": "D4_HIGH_DUPLICATE_RATE",
+              "severity": "WARNING",
+              "detail": "Duplicate row rate=0.2310"
+            }
+          ]
+        },
+        "E_feature_order": {
+          "score": 1.0,
+          "issues": []
+        },
+        "F_preprocessing": {
+          "score": 0.95,
+          "issues": [
+            {
+              "code": "F1_NO_SCALER_PROVIDED",
+              "severity": "INFO",
+              "detail": "No scaler artifact provided. RF is scale-invariant but DANN and AE components require source-fitted StandardScaler."
+            }
+          ]
+        },
+        "G_input_degeneracy": {
+          "score": 0.459,
+          "issues": [
+            {
+              "code": "G2_FEATURE_VARIANCE_COLLAPSE",
+              "severity": "CRITICAL",
+              "detail": "11 features have near-zero variance post-preprocessing: ['Bwd PSH Flags', 'Fwd URG Flags', 'Bwd URG Flags', 'Fwd Header Length', 'CWE Flag Count']"
+            },
+            {
+              "code": "G3_PREDICTION_COLLAPSE",
+              "severity": "CRITICAL",
+              "detail": "Prediction collapse: 100.0% of flows receive the same prediction"
+            }
+          ]
+        }
+      },
+      "is_invalid_pipeline": false,
+      "auditor_correct": true,
+      "expected_verdict": "SAFE_FOR_INFERENCE",
+      "verdict_matches_expected": true,
+      "runtime_ms": 352.8,
+      "affected_feature_count": 0,
+      "high_importance_features_affected": []
+    },
+    {
+      "fault_id": "H01",
+      "fault_name": "wrong_units_10_features",
+      "partition": "heldout_v1",
+      "fault_category": "heldout_v1",
+      "ground_truth_label": "INVALID_PIPELINE",
+      "auditor_verdict": "SAFE_FOR_INFERENCE",
+      "auditor_pvs": 0.8252,
+      "auditor_dsr": 0.0,
+      "S_schema": 0.946,
+      "S_order": 1.0,
+      "S_preprocessing": 0.95,
+      "S_quality": 0.5493,
+      "S_degeneracy": 0.459,
+      "reason_codes": [
+        "C1_ZERO_FILL_DETECTED",
+        "D2_INF_VALUES",
+        "D3_CONSTANT_FEATURES",
+        "D4_HIGH_DUPLICATE_RATE",
+        "F1_NO_SCALER_PROVIDED",
+        "G2_FEATURE_VARIANCE_COLLAPSE",
+        "G3_PREDICTION_COLLAPSE"
+      ],
+      "n_reason_codes": 7,
+      "zero_fill_pct": 14.1,
+      "weighted_risk_score": 0.0133,
+      "n_zero_filled": 11,
+      "high_importance_zero": [],
+      "harness_zero_filled": [
+        "Bwd PSH Flags",
+        "Fwd URG Flags",
+        "Bwd URG Flags",
+        "Fwd Header Length",
+        "CWE Flag Count",
+        "Fwd Avg Bytes/Bulk",
+        "Fwd Avg Packets/Bulk",
+        "Fwd Avg Bulk Rate",
+        "Bwd Avg Bytes/Bulk",
+        "Bwd Avg Packets/Bulk",
+        "Bwd Avg Bulk Rate"
+      ],
+      "harness_zero_fill_pct": 14.1,
+      "harness_high_importance_zero": [],
+      "perf_metrics": {
+        "accuracy": 0.4941,
+        "macro_f1": 0.4941,
+        "weighted_f1": 0.4941,
+        "attack_recall": 0.4996,
+        "benign_recall": 0.4887,
+        "fpr": 0.5113,
+        "fnr": 0.5004,
+        "n_total": 20000,
+        "n_attacks": 10000,
+        "n_benign": 10000,
+        "mean_attack_prob": 0.0764,
+        "mean_benign_prob": 0.1213,
+        "dominant_class_rate": 0.5054,
+        "prediction_entropy_mean": 0.4141,
+        "roc_auc": 0.2987
+      },
+      "delta_metrics": {
+        "delta_accuracy": -0.0159,
+        "delta_macro_f1": -0.1681,
+        "delta_weighted_f1": -0.1681,
+        "delta_attack_recall": -0.4966,
+        "delta_benign_recall": 0.4646,
+        "delta_fpr": -0.4646,
+        "delta_fnr": 0.4966,
+        "delta_roc_auc": 0.2483
+      },
+      "checks": {
+        "A_model_schema": {
+          "score": 1.0,
+          "issues": []
+        },
+        "B_target_schema": {
+          "score": 1.0,
+          "issues": []
+        },
+        "C_zero_fill_risk": {
+          "score": 0.9228,
+          "issues": [
+            {
+              "code": "C1_ZERO_FILL_DETECTED",
+              "severity": "WARNING",
+              "detail": "11 features zero-filled (14.1%). Weighted importance risk: 0.0133. High-importance affected: []"
+            }
+          ]
+        },
+        "D_data_quality": {
+          "score": 0.5493,
+          "issues": [
+            {
+              "code": "D2_INF_VALUES",
+              "severity": "CRITICAL",
+              "detail": "Inf count=68"
+            },
+            {
+              "code": "D3_CONSTANT_FEATURES",
+              "severity": "WARNING",
+              "detail": "11 constant/near-constant features: ['Bwd Avg Packets/Bulk', 'Fwd Avg Bytes/Bulk', 'Fwd URG Flags', 'Fwd Header Length', 'Bwd Avg Bytes/Bulk']"
+            },
+            {
+              "code": "D4_HIGH_DUPLICATE_RATE",
+              "severity": "WARNING",
+              "detail": "Duplicate row rate=0.2310"
+            }
+          ]
+        },
+        "E_feature_order": {
+          "score": 1.0,
+          "issues": []
+        },
+        "F_preprocessing": {
+          "score": 0.95,
+          "issues": [
+            {
+              "code": "F1_NO_SCALER_PROVIDED",
+              "severity": "INFO",
+              "detail": "No scaler artifact provided. RF is scale-invariant but DANN and AE components require source-fitted StandardScaler."
+            }
+          ]
+        },
+        "G_input_degeneracy": {
+          "score": 0.459,
+          "issues": [
+            {
+              "code": "G2_FEATURE_VARIANCE_COLLAPSE",
+              "severity": "CRITICAL",
+              "detail": "11 features have near-zero variance post-preprocessing: ['Bwd PSH Flags', 'Fwd URG Flags', 'Bwd URG Flags', 'Fwd Header Length', 'CWE Flag Count']"
+            },
+            {
+              "code": "G3_PREDICTION_COLLAPSE",
+              "severity": "CRITICAL",
+              "detail": "Prediction collapse: 100.0% of flows receive the same prediction"
+            }
+          ]
+        }
+      },
+      "is_invalid_pipeline": true,
+      "auditor_correct": false,
+      "expected_verdict": "",
+      "verdict_matches_expected": false,
+      "runtime_ms": 355.9,
+      "affected_feature_count": 0,
+      "high_importance_features_affected": []
+    },
+    {
+      "fault_id": "H02",
+      "fault_name": "sign_errors_nonnegative_features",
+      "partition": "heldout_v1",
+      "fault_category": "heldout_v1",
+      "ground_truth_label": "INVALID_PIPELINE",
+      "auditor_verdict": "SAFE_FOR_INFERENCE",
+      "auditor_pvs": 0.8252,
+      "auditor_dsr": 0.0,
+      "S_schema": 0.946,
+      "S_order": 1.0,
+      "S_preprocessing": 0.95,
+      "S_quality": 0.5493,
+      "S_degeneracy": 0.459,
+      "reason_codes": [
+        "C1_ZERO_FILL_DETECTED",
+        "D2_INF_VALUES",
+        "D3_CONSTANT_FEATURES",
+        "D4_HIGH_DUPLICATE_RATE",
+        "F1_NO_SCALER_PROVIDED",
+        "G2_FEATURE_VARIANCE_COLLAPSE",
+        "G3_PREDICTION_COLLAPSE"
+      ],
+      "n_reason_codes": 7,
+      "zero_fill_pct": 14.1,
+      "weighted_risk_score": 0.0133,
+      "n_zero_filled": 11,
+      "high_importance_zero": [],
+      "harness_zero_filled": [
+        "Bwd PSH Flags",
+        "Fwd URG Flags",
+        "Bwd URG Flags",
+        "Fwd Header Length",
+        "CWE Flag Count",
+        "Fwd Avg Bytes/Bulk",
+        "Fwd Avg Packets/Bulk",
+        "Fwd Avg Bulk Rate",
+        "Bwd Avg Bytes/Bulk",
+        "Bwd Avg Packets/Bulk",
+        "Bwd Avg Bulk Rate"
+      ],
+      "harness_zero_fill_pct": 14.1,
+      "harness_high_importance_zero": [],
+      "perf_metrics": {
+        "accuracy": 0.486,
+        "macro_f1": 0.3461,
+        "weighted_f1": 0.3461,
+        "attack_recall": 0.0235,
+        "benign_recall": 0.9485,
+        "fpr": 0.0515,
+        "fnr": 0.9765,
+        "n_total": 20000,
+        "n_attacks": 10000,
+        "n_benign": 10000,
+        "mean_attack_prob": 0.0279,
+        "mean_benign_prob": 0.0225,
+        "dominant_class_rate": 0.9625,
+        "prediction_entropy_mean": 0.1378,
+        "roc_auc": 0.5311
+      },
+      "delta_metrics": {
+        "delta_accuracy": -0.0078,
+        "delta_macro_f1": -0.0201,
+        "delta_weighted_f1": -0.0201,
+        "delta_attack_recall": -0.0205,
+        "delta_benign_recall": 0.0048,
+        "delta_fpr": -0.0048,
+        "delta_fnr": 0.0205,
+        "delta_roc_auc": 0.0159
+      },
+      "checks": {
+        "A_model_schema": {
+          "score": 1.0,
+          "issues": []
+        },
+        "B_target_schema": {
+          "score": 1.0,
+          "issues": []
+        },
+        "C_zero_fill_risk": {
+          "score": 0.9228,
+          "issues": [
+            {
+              "code": "C1_ZERO_FILL_DETECTED",
+              "severity": "WARNING",
+              "detail": "11 features zero-filled (14.1%). Weighted importance risk: 0.0133. High-importance affected: []"
+            }
+          ]
+        },
+        "D_data_quality": {
+          "score": 0.5493,
+          "issues": [
+            {
+              "code": "D2_INF_VALUES",
+              "severity": "CRITICAL",
+              "detail": "Inf count=68"
+            },
+            {
+              "code": "D3_CONSTANT_FEATURES",
+              "severity": "WARNING",
+              "detail": "11 constant/near-constant features: ['Bwd Avg Packets/Bulk', 'Fwd Avg Bytes/Bulk', 'Fwd URG Flags', 'Fwd Header Length', 'Bwd Avg Bytes/Bulk']"
+            },
+            {
+              "code": "D4_HIGH_DUPLICATE_RATE",
+              "severity": "WARNING",
+              "detail": "Duplicate row rate=0.2303"
+            }
+          ]
+        },
+        "E_feature_order": {
+          "score": 1.0,
+          "issues": []
+        },
+        "F_preprocessing": {
+          "score": 0.95,
+          "issues": [
+            {
+              "code": "F1_NO_SCALER_PROVIDED",
+              "severity": "INFO",
+              "detail": "No scaler artifact provided. RF is scale-invariant but DANN and AE components require source-fitted StandardScaler."
+            }
+          ]
+        },
+        "G_input_degeneracy": {
+          "score": 0.459,
+          "issues": [
+            {
+              "code": "G2_FEATURE_VARIANCE_COLLAPSE",
+              "severity": "CRITICAL",
+              "detail": "11 features have near-zero variance post-preprocessing: ['Bwd PSH Flags', 'Fwd URG Flags', 'Bwd URG Flags', 'Fwd Header Length', 'CWE Flag Count']"
+            },
+            {
+              "code": "G3_PREDICTION_COLLAPSE",
+              "severity": "CRITICAL",
+              "detail": "Prediction collapse: 100.0% of flows receive the same prediction"
+            }
+          ]
+        }
+      },
+      "is_invalid_pipeline": true,
+      "auditor_correct": false,
+      "expected_verdict": "",
+      "verdict_matches_expected": false,
+      "runtime_ms": 370.9,
+      "affected_feature_count": 0,
+      "high_importance_features_affected": []
+    },
+    {
+      "fault_id": "H03",
+      "fault_name": "ten_all_nan_columns",
+      "partition": "heldout_v1",
+      "fault_category": "heldout_v1",
+      "ground_truth_label": "INVALID_PIPELINE",
+      "auditor_verdict": "CAUTION_REVIEW_REQUIRED",
+      "auditor_pvs": 0.7166,
+      "auditor_dsr": 0.0,
+      "S_schema": 0.8805,
+      "S_order": 1.0,
+      "S_preprocessing": 0.95,
+      "S_quality": 0.0493,
+      "S_degeneracy": 0.3436,
+      "reason_codes": [
+        "C1_ZERO_FILL_DETECTED",
+        "D1_HIGH_NAN_RATE",
+        "D2_INF_VALUES",
+        "D3_CONSTANT_FEATURES",
+        "D4_HIGH_DUPLICATE_RATE",
+        "F1_NO_SCALER_PROVIDED",
+        "G2_FEATURE_VARIANCE_COLLAPSE",
+        "G3_PREDICTION_COLLAPSE"
+      ],
+      "n_reason_codes": 8,
+      "zero_fill_pct": 25.64,
+      "weighted_risk_score": 0.085,
+      "n_zero_filled": 20,
+      "high_importance_zero": [],
+      "harness_zero_filled": [
+        "Total Fwd Packets",
+        "Fwd Packet Length Std",
+        "Fwd IAT Mean",
+        "Bwd IAT Mean",
+        "Fwd PSH Flags",
+        "Bwd PSH Flags",
+        "Fwd URG Flags",
+        "Bwd URG Flags",
+        "Fwd Header Length",
+        "ACK Flag Count",
+        "CWE Flag Count",
+        "Fwd Avg Bytes/Bulk",
+        "Fwd Avg Packets/Bulk",
+        "Fwd Avg Bulk Rate",
+        "Bwd Avg Bytes/Bulk",
+        "Bwd Avg Packets/Bulk",
+        "Bwd Avg Bulk Rate",
+        "Init_Win_bytes_forward",
+        "Active Min",
+        "Idle Mean"
+      ],
+      "harness_zero_fill_pct": 25.64,
+      "harness_high_importance_zero": [],
+      "perf_metrics": {
+        "accuracy": 0.4657,
+        "macro_f1": 0.3196,
+        "weighted_f1": 0.3196,
+        "attack_recall": 0.0023,
+        "benign_recall": 0.929,
+        "fpr": 0.071,
+        "fnr": 0.9977,
+        "n_total": 20000,
+        "n_attacks": 10000,
+        "n_benign": 10000,
+        "mean_attack_prob": 0.029,
+        "mean_benign_prob": 0.0415,
+        "dominant_class_rate": 0.9634,
+        "prediction_entropy_mean": 0.2013,
+        "roc_auc": 0.4192
+      },
+      "delta_metrics": {
+        "delta_accuracy": 0.0125,
+        "delta_macro_f1": 0.0064,
+        "delta_weighted_f1": 0.0064,
+        "delta_attack_recall": 0.0007,
+        "delta_benign_recall": 0.0243,
+        "delta_fpr": -0.0243,
+        "delta_fnr": -0.0007,
+        "delta_roc_auc": 0.1278
+      },
+      "checks": {
+        "A_model_schema": {
+          "score": 1.0,
+          "issues": []
+        },
+        "B_target_schema": {
+          "score": 1.0,
+          "issues": []
+        },
+        "C_zero_fill_risk": {
+          "score": 0.8293,
+          "issues": [
+            {
+              "code": "C1_ZERO_FILL_DETECTED",
+              "severity": "WARNING",
+              "detail": "20 features zero-filled (25.64%). Weighted importance risk: 0.0850. High-importance affected: []"
+            }
+          ]
+        },
+        "D_data_quality": {
+          "score": 0.0493,
+          "issues": [
+            {
+              "code": "D1_HIGH_NAN_RATE",
+              "severity": "WARNING",
+              "detail": "NaN rate=0.1282"
+            },
+            {
+              "code": "D2_INF_VALUES",
+              "severity": "CRITICAL",
+              "detail": "Inf count=68"
+            },
+            {
+              "code": "D3_CONSTANT_FEATURES",
+              "severity": "WARNING",
+              "detail": "20 constant/near-constant features: ['Fwd Avg Bulk Rate', 'Fwd IAT Mean', 'Init_Win_bytes_forward', 'Bwd IAT Mean', 'Bwd Avg Packets/Bulk']"
+            },
+            {
+              "code": "D4_HIGH_DUPLICATE_RATE",
+              "severity": "WARNING",
+              "detail": "Duplicate row rate=0.2443"
+            }
+          ]
+        },
+        "E_feature_order": {
+          "score": 1.0,
+          "issues": []
+        },
+        "F_preprocessing": {
+          "score": 0.95,
+          "issues": [
+            {
+              "code": "F1_NO_SCALER_PROVIDED",
+              "severity": "INFO",
+              "detail": "No scaler artifact provided. RF is scale-invariant but DANN and AE components require source-fitted StandardScaler."
+            }
+          ]
+        },
+        "G_input_degeneracy": {
+          "score": 0.3436,
+          "issues": [
+            {
+              "code": "G2_FEATURE_VARIANCE_COLLAPSE",
+              "severity": "CRITICAL",
+              "detail": "20 features have near-zero variance post-preprocessing: ['Total Fwd Packets', 'Fwd Packet Length Std', 'Fwd IAT Mean', 'Bwd IAT Mean', 'Fwd PSH Flags']"
+            },
+            {
+              "code": "G3_PREDICTION_COLLAPSE",
+              "severity": "CRITICAL",
+              "detail": "Prediction collapse: 100.0% of flows receive the same prediction"
+            }
+          ]
+        }
+      },
+      "is_invalid_pipeline": true,
+      "auditor_correct": true,
+      "expected_verdict": "",
+      "verdict_matches_expected": false,
+      "runtime_ms": 349.1,
+      "affected_feature_count": 0,
+      "high_importance_features_affected": []
+    },
+    {
+      "fault_id": "H04",
+      "error": "Invalid value 'inf' for dtype 'int64'"
+    },
+    {
+      "fault_id": "H05",
+      "error": "Invalid value 'inf' for dtype 'int64'"
+    },
+    {
+      "fault_id": "H06",
+      "fault_name": "partial_mapping_80pct",
+      "partition": "heldout_v1",
+      "fault_category": "heldout_v1",
+      "ground_truth_label": "INVALID_PIPELINE",
+      "auditor_verdict": "CAUTION_REVIEW_REQUIRED",
+      "auditor_pvs": 0.7703,
+      "auditor_dsr": 0.0,
+      "S_schema": 0.795,
+      "S_order": 1.0,
+      "S_preprocessing": 0.95,
+      "S_quality": 0.5499,
+      "S_degeneracy": 0.3436,
+      "reason_codes": [
+        "C1_ZERO_FILL_DETECTED",
+        "D2_INF_VALUES",
+        "D3_CONSTANT_FEATURES",
+        "D4_HIGH_DUPLICATE_RATE",
+        "F1_NO_SCALER_PROVIDED",
+        "G2_FEATURE_VARIANCE_COLLAPSE",
+        "G3_PREDICTION_COLLAPSE"
+      ],
+      "n_reason_codes": 7,
+      "zero_fill_pct": 25.64,
+      "weighted_risk_score": 0.134,
+      "n_zero_filled": 20,
+      "high_importance_zero": [
+        "Max Packet Length"
+      ],
+      "harness_zero_filled": [
+        "Fwd Packet Length Mean",
+        "Bwd Packet Length Min",
+        "Flow Packets/s",
+        "Bwd PSH Flags",
+        "Fwd URG Flags",
+        "Bwd URG Flags",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Bwd Packets/s",
+        "Max Packet Length",
+        "RST Flag Count",
+        "CWE Flag Count",
+        "Fwd Avg Bytes/Bulk",
+        "Fwd Avg Packets/Bulk",
+        "Fwd Avg Bulk Rate",
+        "Bwd Avg Bytes/Bulk",
+        "Bwd Avg Packets/Bulk",
+        "Bwd Avg Bulk Rate",
+        "Subflow Fwd Packets",
+        "min_seg_size_forward"
+      ],
+      "harness_zero_fill_pct": 25.64,
+      "harness_high_importance_zero": [
+        "Max Packet Length"
+      ],
+      "perf_metrics": {
+        "accuracy": 0.3707,
+        "macro_f1": 0.3601,
+        "weighted_f1": 0.3601,
+        "attack_recall": 0.4992,
+        "benign_recall": 0.2422,
+        "fpr": 0.7578,
+        "fnr": 0.5008,
+        "n_total": 20000,
+        "n_attacks": 10000,
+        "n_benign": 10000,
+        "mean_attack_prob": 0.0902,
+        "mean_benign_prob": 0.1107,
+        "dominant_class_rate": 0.6285,
+        "prediction_entropy_mean": 0.4301,
+        "roc_auc": 0.4887
+      },
+      "delta_metrics": {
+        "delta_accuracy": 0.1075,
+        "delta_macro_f1": -0.0341,
+        "delta_weighted_f1": -0.0341,
+        "delta_attack_recall": -0.4962,
+        "delta_benign_recall": 0.7111,
+        "delta_fpr": -0.7111,
+        "delta_fnr": 0.4962,
+        "delta_roc_auc": 0.0583
+      },
+      "checks": {
+        "A_model_schema": {
+          "score": 1.0,
+          "issues": []
+        },
+        "B_target_schema": {
+          "score": 1.0,
+          "issues": []
+        },
+        "C_zero_fill_risk": {
+          "score": 0.7072,
+          "issues": [
+            {
+              "code": "C1_ZERO_FILL_DETECTED",
+              "severity": "CRITICAL",
+              "detail": "20 features zero-filled (25.64%). Weighted importance risk: 0.1340. High-importance affected: ['Max Packet Length']"
+            }
+          ]
+        },
+        "D_data_quality": {
+          "score": 0.5499,
+          "issues": [
+            {
+              "code": "D2_INF_VALUES",
+              "severity": "CRITICAL",
+              "detail": "Inf count=16"
+            },
+            {
+              "code": "D3_CONSTANT_FEATURES",
+              "severity": "WARNING",
+              "detail": "20 constant/near-constant features: ['Subflow Fwd Packets', 'Fwd Avg Bulk Rate', 'min_seg_size_forward', 'Flow Packets/s', 'Bwd Avg Packets/Bulk']"
+            },
+            {
+              "code": "D4_HIGH_DUPLICATE_RATE",
+              "severity": "WARNING",
+              "detail": "Duplicate row rate=0.2310"
+            }
+          ]
+        },
+        "E_feature_order": {
+          "score": 1.0,
+          "issues": []
+        },
+        "F_preprocessing": {
+          "score": 0.95,
+          "issues": [
+            {
+              "code": "F1_NO_SCALER_PROVIDED",
+              "severity": "INFO",
+              "detail": "No scaler artifact provided. RF is scale-invariant but DANN and AE components require source-fitted StandardScaler."
+            }
+          ]
+        },
+        "G_input_degeneracy": {
+          "score": 0.3436,
+          "issues": [
+            {
+              "code": "G2_FEATURE_VARIANCE_COLLAPSE",
+              "severity": "CRITICAL",
+              "detail": "20 features have near-zero variance post-preprocessing: ['Fwd Packet Length Mean', 'Bwd Packet Length Min', 'Flow Packets/s', 'Bwd PSH Flags', 'Fwd URG Flags']"
+            },
+            {
+              "code": "G3_PREDICTION_COLLAPSE",
+              "severity": "CRITICAL",
+              "detail": "Prediction collapse: 100.0% of flows receive the same prediction"
+            }
+          ]
+        }
+      },
+      "is_invalid_pipeline": true,
+      "auditor_correct": true,
+      "expected_verdict": "",
+      "verdict_matches_expected": false,
+      "runtime_ms": 351.2,
+      "affected_feature_count": 0,
+      "high_importance_features_affected": []
+    },
+    {
+      "fault_id": "H07",
+      "fault_name": "two_extra_leading_columns_shift",
+      "partition": "heldout_v1",
+      "fault_category": "heldout_v1",
+      "ground_truth_label": "INVALID_PIPELINE",
+      "auditor_verdict": "SAFE_FOR_INFERENCE",
+      "auditor_pvs": 0.8203,
+      "auditor_dsr": 0.0,
+      "S_schema": 0.9263,
+      "S_order": 1.0,
+      "S_preprocessing": 0.95,
+      "S_quality": 0.5493,
+      "S_degeneracy": 0.459,
+      "reason_codes": [
+        "C1_ZERO_FILL_DETECTED",
+        "D2_INF_VALUES",
+        "D3_CONSTANT_FEATURES",
+        "D4_HIGH_DUPLICATE_RATE",
+        "F1_NO_SCALER_PROVIDED",
+        "G2_FEATURE_VARIANCE_COLLAPSE",
+        "G3_PREDICTION_COLLAPSE"
+      ],
+      "n_reason_codes": 7,
+      "zero_fill_pct": 14.1,
+      "weighted_risk_score": 0.0696,
+      "n_zero_filled": 11,
+      "high_importance_zero": [],
+      "harness_zero_filled": [
+        "Bwd PSH Flags",
+        "Fwd URG Flags",
+        "Bwd URG Flags",
+        "Fwd Header Length",
+        "CWE Flag Count",
+        "Fwd Avg Bytes/Bulk",
+        "Fwd Avg Packets/Bulk",
+        "Fwd Avg Bulk Rate",
+        "Bwd Avg Bytes/Bulk",
+        "Bwd Avg Packets/Bulk",
+        "Bwd Avg Bulk Rate"
+      ],
+      "harness_zero_fill_pct": 14.1,
+      "harness_high_importance_zero": [],
+      "perf_metrics": {
+        "accuracy": 0.5,
+        "macro_f1": 0.3334,
+        "weighted_f1": 0.3334,
+        "attack_recall": 1.0,
+        "benign_recall": 0.0001,
+        "fpr": 0.9999,
+        "fnr": 0.0,
+        "n_total": 20000,
+        "n_attacks": 10000,
+        "n_benign": 10000,
+        "mean_attack_prob": 0.2659,
+        "mean_benign_prob": 0.2936,
+        "dominant_class_rate": 1.0,
+        "prediction_entropy_mean": 0.8414,
+        "roc_auc": 0.4006
+      },
+      "delta_metrics": {
+        "delta_accuracy": -0.0218,
+        "delta_macro_f1": -0.0074,
+        "delta_weighted_f1": -0.0074,
+        "delta_attack_recall": -0.997,
+        "delta_benign_recall": 0.9532,
+        "delta_fpr": -0.9532,
+        "delta_fnr": 0.997,
+        "delta_roc_auc": 0.1464
+      },
+      "checks": {
+        "A_model_schema": {
+          "score": 1.0,
+          "issues": []
+        },
+        "B_target_schema": {
+          "score": 1.0,
+          "issues": []
+        },
+        "C_zero_fill_risk": {
+          "score": 0.8947,
+          "issues": [
+            {
+              "code": "C1_ZERO_FILL_DETECTED",
+              "severity": "WARNING",
+              "detail": "11 features zero-filled (14.1%). Weighted importance risk: 0.0696. High-importance affected: []"
+            }
+          ]
+        },
+        "D_data_quality": {
+          "score": 0.5493,
+          "issues": [
+            {
+              "code": "D2_INF_VALUES",
+              "severity": "CRITICAL",
+              "detail": "Inf count=68"
+            },
+            {
+              "code": "D3_CONSTANT_FEATURES",
+              "severity": "WARNING",
+              "detail": "11 constant/near-constant features: ['Bwd Avg Packets/Bulk', 'Bwd Header Length', 'Subflow Fwd Bytes', 'Fwd Packets/s', 'Down/Up Ratio']"
+            },
+            {
+              "code": "D4_HIGH_DUPLICATE_RATE",
+              "severity": "WARNING",
+              "detail": "Duplicate row rate=0.2310"
+            }
+          ]
+        },
+        "E_feature_order": {
+          "score": 1.0,
+          "issues": []
+        },
+        "F_preprocessing": {
+          "score": 0.95,
+          "issues": [
+            {
+              "code": "F1_NO_SCALER_PROVIDED",
+              "severity": "INFO",
+              "detail": "No scaler artifact provided. RF is scale-invariant but DANN and AE components require source-fitted StandardScaler."
+            }
+          ]
+        },
+        "G_input_degeneracy": {
+          "score": 0.459,
+          "issues": [
+            {
+              "code": "G2_FEATURE_VARIANCE_COLLAPSE",
+              "severity": "CRITICAL",
+              "detail": "11 features have near-zero variance post-preprocessing: ['Bwd URG Flags', 'Fwd Header Length', 'Bwd Header Length', 'Fwd Packets/s', 'Down/Up Ratio']"
+            },
+            {
+              "code": "G3_PREDICTION_COLLAPSE",
+              "severity": "CRITICAL",
+              "detail": "Prediction collapse: 100.0% of flows receive the same prediction"
+            }
+          ]
+        }
+      },
+      "is_invalid_pipeline": true,
+      "auditor_correct": false,
+      "expected_verdict": "",
+      "verdict_matches_expected": false,
+      "runtime_ms": 335.8,
+      "affected_feature_count": 0,
+      "high_importance_features_affected": []
+    },
+    {
+      "fault_id": "H08",
+      "fault_name": "no_mapping_plus_nan",
+      "partition": "heldout_v1",
+      "fault_category": "heldout_v1",
+      "ground_truth_label": "INVALID_PIPELINE",
+      "auditor_verdict": "UNSAFE_DO_NOT_INTERPRET_RESULTS",
+      "auditor_pvs": 0.5891,
+      "auditor_dsr": 0.0,
+      "S_schema": 0.335,
+      "S_order": 1.0,
+      "S_preprocessing": 0.95,
+      "S_quality": 0.2523,
+      "S_degeneracy": 0.2,
+      "reason_codes": [
+        "C1_ZERO_FILL_DETECTED",
+        "D1_HIGH_NAN_RATE",
+        "D3_CONSTANT_FEATURES",
+        "F1_NO_SCALER_PROVIDED",
+        "G2_FEATURE_VARIANCE_COLLAPSE",
+        "G3_PREDICTION_COLLAPSE"
+      ],
+      "n_reason_codes": 6,
+      "zero_fill_pct": 70.51,
+      "weighted_risk_score": 0.8689,
+      "n_zero_filled": 55,
+      "high_importance_zero": [
+        "Total Length of Bwd Packets",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Max Packet Length",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "Average Packet Size",
+        "Avg Bwd Segment Size"
+      ],
+      "harness_zero_filled": [
+        "Destination Port",
+        "Total Fwd Packets",
+        "Total Backward Packets",
+        "Total Length of Fwd Packets",
+        "Total Length of Bwd Packets",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Min",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Flow Bytes/s",
+        "Flow Packets/s",
+        "Fwd IAT Total",
+        "Bwd IAT Total",
+        "Bwd PSH Flags",
+        "Fwd URG Flags",
+        "Bwd URG Flags",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Fwd Packets/s",
+        "Bwd Packets/s",
+        "Min Packet Length",
+        "Max Packet Length",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "RST Flag Count",
+        "PSH Flag Count",
+        "ACK Flag Count",
+        "URG Flag Count",
+        "CWE Flag Count",
+        "ECE Flag Count",
+        "Average Packet Size",
+        "Avg Fwd Segment Size",
+        "Avg Bwd Segment Size",
+        "Fwd Header Length.1",
+        "Fwd Avg Bytes/Bulk",
+        "Fwd Avg Packets/Bulk",
+        "Fwd Avg Bulk Rate",
+        "Bwd Avg Bytes/Bulk",
+        "Bwd Avg Packets/Bulk",
+        "Bwd Avg Bulk Rate",
+        "Subflow Fwd Packets",
+        "Subflow Fwd Bytes",
+        "Subflow Bwd Packets",
+        "Subflow Bwd Bytes",
+        "Init_Win_bytes_forward",
+        "Init_Win_bytes_backward",
+        "act_data_pkt_fwd",
+        "min_seg_size_forward"
+      ],
+      "harness_zero_fill_pct": 70.51,
+      "harness_high_importance_zero": [
+        "Total Length of Bwd Packets",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Max Packet Length",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "Average Packet Size",
+        "Avg Bwd Segment Size"
+      ],
+      "perf_metrics": {
+        "accuracy": 0.4079,
+        "macro_f1": 0.3096,
+        "weighted_f1": 0.3096,
+        "attack_recall": 0.0306,
+        "benign_recall": 0.7852,
+        "fpr": 0.2148,
+        "fnr": 0.9694,
+        "n_total": 20000,
+        "n_attacks": 10000,
+        "n_benign": 10000,
+        "mean_attack_prob": 0.0645,
+        "mean_benign_prob": 0.0823,
+        "dominant_class_rate": 0.8773,
+        "prediction_entropy_mean": 0.3685,
+        "roc_auc": 0.3908
+      },
+      "delta_metrics": {
+        "delta_accuracy": 0.0703,
+        "delta_macro_f1": 0.0164,
+        "delta_weighted_f1": 0.0164,
+        "delta_attack_recall": -0.0276,
+        "delta_benign_recall": 0.1681,
+        "delta_fpr": -0.1681,
+        "delta_fnr": 0.0276,
+        "delta_roc_auc": 0.1562
+      },
+      "checks": {
+        "A_model_schema": {
+          "score": 1.0,
+          "issues": []
+        },
+        "B_target_schema": {
+          "score": 1.0,
+          "issues": []
+        },
+        "C_zero_fill_risk": {
+          "score": 0.05,
+          "issues": [
+            {
+              "code": "C1_ZERO_FILL_DETECTED",
+              "severity": "CRITICAL",
+              "detail": "55 features zero-filled (70.51%). Weighted importance risk: 0.8689. High-importance affected: ['Total Length of Bwd Packets', 'Bwd Packet Length Max', 'Bwd Packet Length Mean', 'Bwd Packet Length Std', 'Max Packet Length', 'Packet Length Mean', 'Packet Length Std', 'Packet Length Variance', 'Average Packet Size', 'Avg Bwd Segment Size']"
+            }
+          ]
+        },
+        "D_data_quality": {
+          "score": 0.2523,
+          "issues": [
+            {
+              "code": "D1_HIGH_NAN_RATE",
+              "severity": "WARNING",
+              "detail": "NaN rate=0.0497"
+            },
+            {
+              "code": "D3_CONSTANT_FEATURES",
+              "severity": "WARNING",
+              "detail": "55 constant/near-constant features: ['Total Length of Bwd Packets', 'Destination Port', 'Flow Bytes/s', 'Subflow Fwd Packets', 'Bwd Packet Length Max']"
+            }
+          ]
+        },
+        "E_feature_order": {
+          "score": 1.0,
+          "issues": []
+        },
+        "F_preprocessing": {
+          "score": 0.95,
+          "issues": [
+            {
+              "code": "F1_NO_SCALER_PROVIDED",
+              "severity": "INFO",
+              "detail": "No scaler artifact provided. RF is scale-invariant but DANN and AE components require source-fitted StandardScaler."
+            }
+          ]
+        },
+        "G_input_degeneracy": {
+          "score": 0.2,
+          "issues": [
+            {
+              "code": "G2_FEATURE_VARIANCE_COLLAPSE",
+              "severity": "CRITICAL",
+              "detail": "55 features have near-zero variance post-preprocessing: ['Destination Port', 'Total Fwd Packets', 'Total Backward Packets', 'Total Length of Fwd Packets', 'Total Length of Bwd Packets']"
+            },
+            {
+              "code": "G3_PREDICTION_COLLAPSE",
+              "severity": "CRITICAL",
+              "detail": "Prediction collapse: 100.0% of flows receive the same prediction"
+            }
+          ]
+        }
+      },
+      "is_invalid_pipeline": true,
+      "auditor_correct": true,
+      "expected_verdict": "",
+      "verdict_matches_expected": false,
+      "runtime_ms": 379.4,
+      "affected_feature_count": 0,
+      "high_importance_features_affected": []
+    }
+  ]
+}

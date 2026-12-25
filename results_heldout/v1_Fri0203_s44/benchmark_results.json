@@ -1,0 +1,157 @@
+{
+  "benchmark_version": "1.0.0",
+  "n_faults_run": 1,
+  "partitions_run": [
+    "heldout_h00"
+  ],
+  "n_target_rows": 20000,
+  "results": [
+    {
+      "fault_id": "H00",
+      "fault_name": "correct_pipeline_heldout",
+      "partition": "heldout_v1",
+      "fault_category": "baseline",
+      "ground_truth_label": "VALID_PIPELINE",
+      "auditor_verdict": "SAFE_FOR_INFERENCE",
+      "auditor_pvs": 0.8252,
+      "auditor_dsr": 0.0,
+      "S_schema": 0.946,
+      "S_order": 1.0,
+      "S_preprocessing": 0.95,
+      "S_quality": 0.5493,
+      "S_degeneracy": 0.459,
+      "reason_codes": [
+        "C1_ZERO_FILL_DETECTED",
+        "D2_INF_VALUES",
+        "D3_CONSTANT_FEATURES",
+        "D4_HIGH_DUPLICATE_RATE",
+        "F1_NO_SCALER_PROVIDED",
+        "G2_FEATURE_VARIANCE_COLLAPSE",
+        "G3_PREDICTION_COLLAPSE"
+      ],
+      "n_reason_codes": 7,
+      "zero_fill_pct": 14.1,
+      "weighted_risk_score": 0.0133,
+      "n_zero_filled": 11,
+      "high_importance_zero": [],
+      "harness_zero_filled": [
+        "Bwd PSH Flags",
+        "Fwd URG Flags",
+        "Bwd URG Flags",
+        "Fwd Header Length",
+        "CWE Flag Count",
+        "Fwd Avg Bytes/Bulk",
+        "Fwd Avg Packets/Bulk",
+        "Fwd Avg Bulk Rate",
+        "Bwd Avg Bytes/Bulk",
+        "Bwd Avg Packets/Bulk",
+        "Bwd Avg Bulk Rate"
+      ],
+      "harness_zero_fill_pct": 14.1,
+      "harness_high_importance_zero": [],
+      "perf_metrics": {
+        "accuracy": 0.4766,
+        "macro_f1": 0.3252,
+        "weighted_f1": 0.3252,
+        "attack_recall": 0.0029,
+        "benign_recall": 0.9503,
+        "fpr": 0.0497,
+        "fnr": 0.9971,
+        "n_total": 20000,
+        "n_attacks": 10000,
+        "n_benign": 10000,
+        "mean_attack_prob": 0.0254,
+        "mean_benign_prob": 0.02,
+        "dominant_class_rate": 0.9737,
+        "prediction_entropy_mean": 0.1258,
+        "roc_auc": 0.5452
+      },
+      "delta_metrics": {
+        "delta_accuracy": 0.0,
+        "delta_macro_f1": 0.0,
+        "delta_weighted_f1": 0.0,
+        "delta_attack_recall": 0.0,
+        "delta_benign_recall": 0.0,
+        "delta_fpr": 0.0,
+        "delta_fnr": 0.0,
+        "delta_roc_auc": 0.0
+      },
+      "checks": {
+        "A_model_schema": {
+          "score": 1.0,
+          "issues": []
+        },
+        "B_target_schema": {
+          "score": 1.0,
+          "issues": []
+        },
+        "C_zero_fill_risk": {
+          "score": 0.9228,
+          "issues": [
+            {
+              "code": "C1_ZERO_FILL_DETECTED",
+              "severity": "WARNING",
+              "detail": "11 features zero-filled (14.1%). Weighted importance risk: 0.0133. High-importance affected: []"
+            }
+          ]
+        },
+        "D_data_quality": {
+          "score": 0.5493,
+          "issues": [
+            {
+              "code": "D2_INF_VALUES",
+              "severity": "CRITICAL",
+              "detail": "Inf count=74"
+            },
+            {
+              "code": "D3_CONSTANT_FEATURES",
+              "severity": "WARNING",
+              "detail": "11 constant/near-constant features: ['Bwd PSH Flags', 'Fwd URG Flags', 'Fwd Avg Packets/Bulk', 'Bwd Avg Packets/Bulk', 'Bwd URG Flags']"
+            },
+            {
+              "code": "D4_HIGH_DUPLICATE_RATE",
+              "severity": "WARNING",
+              "detail": "Duplicate row rate=0.2320"
+            }
+          ]
+        },
+        "E_feature_order": {
+          "score": 1.0,
+          "issues": []
+        },
+        "F_preprocessing": {
+          "score": 0.95,
+          "issues": [
+            {
+              "code": "F1_NO_SCALER_PROVIDED",
+              "severity": "INFO",
+              "detail": "No scaler artifact provided. RF is scale-invariant but DANN and AE components require source-fitted StandardScaler."
+            }
+          ]
+        },
+        "G_input_degeneracy": {
+          "score": 0.459,
+          "issues": [
+            {
+              "code": "G2_FEATURE_VARIANCE_COLLAPSE",
+              "severity": "CRITICAL",
+              "detail": "11 features have near-zero variance post-preprocessing: ['Bwd PSH Flags', 'Fwd URG Flags', 'Bwd URG Flags', 'Fwd Header Length', 'CWE Flag Count']"
+            },
+            {
+              "code": "G3_PREDICTION_COLLAPSE",
+              "severity": "CRITICAL",
+              "detail": "Prediction collapse: 100.0% of flows receive the same prediction"
+            }
+          ]
+        }
+      },
+      "is_invalid_pipeline": false,
+      "auditor_correct": true,
+      "expected_verdict": "SAFE_FOR_INFERENCE",
+      "verdict_matches_expected": true,
+      "runtime_ms": 351.0,
+      "affected_feature_count": 0,
+      "high_importance_features_affected": []
+    }
+  ]
+}

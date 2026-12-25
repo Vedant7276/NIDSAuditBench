@@ -1,0 +1,143 @@
+{
+  "benchmark_version": "1.0.0",
+  "n_faults_run": 1,
+  "partitions_run": [
+    "heldout_h00"
+  ],
+  "n_target_rows": 20000,
+  "results": [
+    {
+      "fault_id": "H00",
+      "fault_name": "correct_pipeline_heldout",
+      "partition": "heldout_v1",
+      "fault_category": "baseline",
+      "ground_truth_label": "VALID_PIPELINE",
+      "auditor_verdict": "SAFE_FOR_INFERENCE",
+      "auditor_pvs": 0.864,
+      "auditor_dsr": 0.0,
+      "S_schema": 0.955,
+      "S_order": 1.0,
+      "S_preprocessing": 0.95,
+      "S_quality": 0.6517,
+      "S_degeneracy": 0.6,
+      "reason_codes": [
+        "C1_ZERO_FILL_DETECTED",
+        "D2_INF_VALUES",
+        "D3_CONSTANT_FEATURES",
+        "F1_NO_SCALER_PROVIDED",
+        "G3_PREDICTION_COLLAPSE"
+      ],
+      "n_reason_codes": 5,
+      "zero_fill_pct": 11.54,
+      "weighted_risk_score": 0.0133,
+      "n_zero_filled": 9,
+      "high_importance_zero": [],
+      "harness_zero_filled": [
+        "Bwd PSH Flags",
+        "Bwd URG Flags",
+        "Fwd Header Length",
+        "Fwd Avg Bytes/Bulk",
+        "Fwd Avg Packets/Bulk",
+        "Fwd Avg Bulk Rate",
+        "Bwd Avg Bytes/Bulk",
+        "Bwd Avg Packets/Bulk",
+        "Bwd Avg Bulk Rate"
+      ],
+      "harness_zero_fill_pct": 11.54,
+      "harness_high_importance_zero": [],
+      "perf_metrics": {
+        "accuracy": 0.4949,
+        "macro_f1": 0.3499,
+        "weighted_f1": 0.3499,
+        "attack_recall": 0.0227,
+        "benign_recall": 0.967,
+        "fpr": 0.033,
+        "fnr": 0.9773,
+        "n_total": 20000,
+        "n_attacks": 10000,
+        "n_benign": 10000,
+        "mean_attack_prob": 0.0279,
+        "mean_benign_prob": 0.019,
+        "dominant_class_rate": 0.9721,
+        "prediction_entropy_mean": 0.1232,
+        "roc_auc": 0.5754
+      },
+      "delta_metrics": {
+        "delta_accuracy": 0.0,
+        "delta_macro_f1": 0.0,
+        "delta_weighted_f1": 0.0,
+        "delta_attack_recall": 0.0,
+        "delta_benign_recall": 0.0,
+        "delta_fpr": 0.0,
+        "delta_fnr": 0.0,
+        "delta_roc_auc": 0.0
+      },
+      "checks": {
+        "A_model_schema": {
+          "score": 1.0,
+          "issues": []
+        },
+        "B_target_schema": {
+          "score": 1.0,
+          "issues": []
+        },
+        "C_zero_fill_risk": {
+          "score": 0.9357,
+          "issues": [
+            {
+              "code": "C1_ZERO_FILL_DETECTED",
+              "severity": "WARNING",
+              "detail": "9 features zero-filled (11.54%). Weighted importance risk: 0.0133. High-importance affected: []"
+            }
+          ]
+        },
+        "D_data_quality": {
+          "score": 0.6517,
+          "issues": [
+            {
+              "code": "D2_INF_VALUES",
+              "severity": "CRITICAL",
+              "detail": "Inf count=228"
+            },
+            {
+              "code": "D3_CONSTANT_FEATURES",
+              "severity": "WARNING",
+              "detail": "9 constant/near-constant features: ['Fwd Avg Bulk Rate', 'Bwd URG Flags', 'Bwd Avg Packets/Bulk', 'Fwd Avg Bytes/Bulk', 'Bwd Avg Bulk Rate']"
+            }
+          ]
+        },
+        "E_feature_order": {
+          "score": 1.0,
+          "issues": []
+        },
+        "F_preprocessing": {
+          "score": 0.95,
+          "issues": [
+            {
+              "code": "F1_NO_SCALER_PROVIDED",
+              "severity": "INFO",
+              "detail": "No scaler artifact provided. RF is scale-invariant but DANN and AE components require source-fitted StandardScaler."
+            }
+          ]
+        },
+        "G_input_degeneracy": {
+          "score": 0.6,
+          "issues": [
+            {
+              "code": "G3_PREDICTION_COLLAPSE",
+              "severity": "CRITICAL",
+              "detail": "Prediction collapse: 100.0% of flows receive the same prediction"
+            }
+          ]
+        }
+      },
+      "is_invalid_pipeline": false,
+      "auditor_correct": true,
+      "expected_verdict": "SAFE_FOR_INFERENCE",
+      "verdict_matches_expected": true,
+      "runtime_ms": 978.2,
+      "affected_feature_count": 0,
+      "high_importance_features_affected": []
+    }
+  ]
+}

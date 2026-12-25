@@ -19,3 +19,8 @@ endpoint is excluded for all three; the design endpoint is kept. No other
 file is substituted. The full stage runs on the two primary files only
 (protocol section 8, step 4); Wed-28-02 is reported as a baseline only.
 Logged: 2026-12-25T11:17:28Z
+
+## Stage 2: full run (auditor v1 and v2; files Fri-02-03 and Thu-01-03; seeds 42, 43, 44)
+Command: bash code/run_heldout.sh full. 12 runs completed, no run errors.
+Outputs: results_heldout/. Analysis: code/analyze_heldout.py (results_v1.txt, results_v2.txt).
+Logged: 2026-12-25T11:23:50Z

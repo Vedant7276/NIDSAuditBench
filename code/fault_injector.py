@@ -243,6 +243,7 @@ def inject_fault(df_raw: pd.DataFrame,
                         if pd.api.types.is_numeric_dtype(df_aligned[c])]
         for col in numeric_cols:
             mask = rng.rand(len(df_aligned)) < inf_rate
+            df_aligned[col] = df_aligned[col].astype(float)
             df_aligned.loc[mask, col] = np.inf
         logger.info("Injected Inf: rate=%.2f", inf_rate)
 

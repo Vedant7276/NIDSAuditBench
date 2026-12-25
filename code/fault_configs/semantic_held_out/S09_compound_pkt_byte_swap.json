@@ -1,0 +1,19 @@
+{
+  "fault_id": "S09",
+  "fault_name": "compound_pkt_byte_swap",
+  "fault_category": "semantic",
+  "partition": "semantic_held_out",
+  "ground_truth_label": "INVALID_PIPELINE",
+  "expected_verdict": "CAUTION_REVIEW_REQUIRED",
+  "description": "Compound S01+S02: swap both packet counts and byte totals",
+  "invariants_violated": [
+    "I1",
+    "I2",
+    "I3",
+    "I4",
+    "I7",
+    "I12"
+  ],
+  "structural_checks_pass": true,
+  "injector": "inject_s09_compound_pkt_byte_swap"
+}

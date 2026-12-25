@@ -1,0 +1,25 @@
+{
+  "fault_id": "F01",
+  "fault_name": "renamed_columns_no_mapping",
+  "partition": "development",
+  "fault_description": "N01: IDS2018 column names used without mapping. 51/78 features zero-filled.",
+  "fault_category": "schema",
+  "expected_verdict": "UNSAFE_DO_NOT_INTERPRET_RESULTS",
+  "expected_reason_codes": [
+    "C1_ZERO_FILL_DETECTED"
+  ],
+  "ground_truth_label": "INVALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": false
+  },
+  "affected_feature_count": 55,
+  "high_importance_features_affected": [
+    "Total Length of Bwd Packets",
+    "Bwd Packet Length Max",
+    "Destination Port",
+    "Flow Bytes/s"
+  ],
+  "random_seed": 42,
+  "natural_fault_reference": "N01",
+  "config_sha256": "3bad67853b08510fa1f6345b0469794d874843b326d63c17c03790f8555baf01"
+}

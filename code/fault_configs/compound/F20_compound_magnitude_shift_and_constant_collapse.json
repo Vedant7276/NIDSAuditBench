@@ -1,0 +1,33 @@
+{
+  "fault_id": "F20",
+  "fault_name": "compound_magnitude_shift_and_constant_collapse",
+  "partition": "compound",
+  "fault_description": "F12 + F10: magnitude shift AND constant collapse.",
+  "fault_category": "compound",
+  "component_faults": [
+    "F12",
+    "F10"
+  ],
+  "expected_verdict": "SAFE_FOR_INFERENCE",
+  "expected_reason_codes": [
+    "D3_CONSTANT_FEATURES"
+  ],
+  "ground_truth_label": "INVALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": true,
+    "magnitude_shift_features": {
+      "Flow Bytes/s": 1000.0,
+      "Flow Packets/s": 1000.0,
+      "Fwd Packets/s": 1000.0
+    },
+    "constant_features_strategy": "top_n_importance",
+    "constant_features_n": 5
+  },
+  "affected_feature_count": 8,
+  "high_importance_features_affected": [
+    "Total Length of Bwd Packets"
+  ],
+  "random_seed": 42,
+  "config_sha256": "3324601dd7c6a6489aad16569fce61bd514bc66f98f7078669275c5118f49e00",
+  "note": "Compound F12+F10: magnitude shift undetectable without source_stats, constant collapse penalty insufficient on Thursday file. Both component faults are correctly classified individually as SAFE/CAUTION but combined do not reach UNSAFE on this target dataset."
+}

@@ -1,0 +1,23 @@
+{
+  "fault_id": "F07",
+  "fault_name": "wrong_scaler_type",
+  "partition": "development",
+  "fault_description": "MinMaxScaler instead of StandardScaler.",
+  "fault_category": "preprocessing",
+  "expected_verdict": "SAFE_FOR_INFERENCE",
+  "expected_reason_codes": [
+    "F2_WRONG_SCALER_TYPE"
+  ],
+  "ground_truth_label": "VALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": true,
+    "apply_scaling": true,
+    "scaler_type": "minmax",
+    "scaler_fitted_on": "target"
+  },
+  "affected_feature_count": 78,
+  "high_importance_features_affected": [],
+  "random_seed": 42,
+  "config_sha256": "e4b97ea9e21a3b1e44f1ccb0134fad726ee9eb83018482d1aa76fcf611d9149d",
+  "note": "RF is scale-invariant. Wrong scaler only affects DANN/AE. SAFE is correct."
+}

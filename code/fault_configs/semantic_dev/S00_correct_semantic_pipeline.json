@@ -1,0 +1,12 @@
+{
+  "fault_id": "S00",
+  "fault_name": "correct_semantic_pipeline",
+  "fault_category": "semantic_baseline",
+  "partition": "semantic_dev",
+  "ground_truth_label": "VALID_PIPELINE",
+  "expected_verdict": "SAFE_FOR_INFERENCE",
+  "description": "Correct pipeline \u2014 all semantic invariants should pass",
+  "invariants_violated": [],
+  "structural_checks_pass": true,
+  "injector": null
+}

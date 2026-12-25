@@ -1,0 +1,20 @@
+{
+  "fault_id": "F15",
+  "fault_name": "mixed_correct_and_incorrect_mapping",
+  "partition": "held_out",
+  "fault_description": "50% of renamed features mapped, 50% zero-filled.",
+  "fault_category": "schema",
+  "expected_verdict": "UNSAFE_DO_NOT_INTERPRET_RESULTS",
+  "expected_reason_codes": [
+    "C1_ZERO_FILL_DETECTED"
+  ],
+  "ground_truth_label": "INVALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": "partial",
+    "mapping_completeness_pct": 50.0
+  },
+  "affected_feature_count": 26,
+  "high_importance_features_affected": [],
+  "random_seed": 42,
+  "config_sha256": "c8a93d157940dc418077aa10b4e91eb253a41e4d5d6fe02ad9da13508cfe61b4"
+}

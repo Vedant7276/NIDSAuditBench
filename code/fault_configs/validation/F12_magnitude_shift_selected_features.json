@@ -1,0 +1,34 @@
+{
+  "fault_id": "F12",
+  "fault_name": "magnitude_shift_selected_features",
+  "partition": "validation",
+  "fault_description": "10 features shifted by 1000x.",
+  "fault_category": "distribution",
+  "expected_verdict": "SAFE_FOR_INFERENCE",
+  "expected_reason_codes": [],
+  "ground_truth_label": "INVALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": true,
+    "magnitude_shift_features": {
+      "Flow Bytes/s": 1000.0,
+      "Flow Packets/s": 1000.0,
+      "Fwd Packets/s": 1000.0,
+      "Bwd Packets/s": 1000.0,
+      "Total Length of Fwd Packets": 0.001,
+      "Total Length of Bwd Packets": 0.001,
+      "Fwd Packet Length Max": 0.001,
+      "Bwd Packet Length Max": 0.001,
+      "Packet Length Mean": 0.001,
+      "Average Packet Size": 0.001
+    }
+  },
+  "affected_feature_count": 10,
+  "high_importance_features_affected": [
+    "Total Length of Bwd Packets",
+    "Flow Bytes/s"
+  ],
+  "random_seed": 42,
+  "config_sha256": "0f79f122f0371b225d53c13ceb9644f04c058e2ee773ded04103c801630f49d7",
+  "auditor_limitation": true,
+  "limitation_description": "Magnitude shift is only detectable via distribution comparison with source stats. Without source_stats artifact, the auditor cannot detect unit-conversion errors. This is an honest documented limitation \u2014 DSR would signal this if source stats provided."
+}

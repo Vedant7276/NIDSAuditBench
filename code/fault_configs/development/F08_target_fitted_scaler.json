@@ -1,0 +1,23 @@
+{
+  "fault_id": "F08",
+  "fault_name": "target_fitted_scaler",
+  "partition": "development",
+  "fault_description": "StandardScaler fitted on target instead of source.",
+  "fault_category": "preprocessing",
+  "expected_verdict": "SAFE_FOR_INFERENCE",
+  "expected_reason_codes": [
+    "F3_TARGET_FITTED_SCALER"
+  ],
+  "ground_truth_label": "VALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": true,
+    "apply_scaling": true,
+    "scaler_type": "standard",
+    "scaler_fitted_on": "target"
+  },
+  "affected_feature_count": 78,
+  "high_importance_features_affected": [],
+  "random_seed": 42,
+  "config_sha256": "c3d032637fbbf078e932c2c137c1dff7c33826cc20f2c51b9c70f250500005f4",
+  "note": "RF is scale-invariant. Target-fitted scaler only affects DANN/AE. SAFE is correct."
+}

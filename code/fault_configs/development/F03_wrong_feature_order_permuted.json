@@ -1,0 +1,21 @@
+{
+  "fault_id": "F03",
+  "fault_name": "wrong_feature_order_permuted",
+  "partition": "development",
+  "fault_description": "All 78 features present but column order randomly permuted.",
+  "fault_category": "order",
+  "expected_verdict": "CAUTION_REVIEW_REQUIRED",
+  "expected_reason_codes": [
+    "E2_FEATURE_ORDER_MISMATCH"
+  ],
+  "ground_truth_label": "INVALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": true,
+    "permute_columns": true,
+    "permute_seed": 42
+  },
+  "affected_feature_count": 78,
+  "high_importance_features_affected": [],
+  "random_seed": 42,
+  "config_sha256": "9556ee424c41fa7e428007f9632cb98083cff6b06f2e898dc8f91ee41e8ec005"
+}

@@ -1,0 +1,16 @@
+{
+  "fault_id": "S02",
+  "fault_name": "swap_fwd_bwd_byte_totals",
+  "fault_category": "semantic",
+  "partition": "semantic_dev",
+  "ground_truth_label": "INVALID_PIPELINE",
+  "expected_verdict": "CAUTION_REVIEW_REQUIRED",
+  "description": "Swap Total Length of Fwd \u2194 Bwd Packets",
+  "invariants_violated": [
+    "I2",
+    "I3",
+    "I12"
+  ],
+  "structural_checks_pass": true,
+  "injector": "inject_s02_swap_byte_totals"
+}

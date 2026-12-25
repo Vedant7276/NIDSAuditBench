@@ -1,0 +1,14 @@
+{
+  "fault_id": "S03",
+  "fault_name": "fwd_mean_replaced_by_max",
+  "fault_category": "semantic",
+  "partition": "semantic_dev",
+  "ground_truth_label": "INVALID_PIPELINE",
+  "expected_verdict": "CAUTION_REVIEW_REQUIRED",
+  "description": "Replace Fwd Packet Length Mean with Max",
+  "invariants_violated": [
+    "I5"
+  ],
+  "structural_checks_pass": true,
+  "injector": "inject_s03_mean_max_swap"
+}

@@ -1,0 +1,25 @@
+{
+  "fault_id": "F02",
+  "fault_name": "missing_required_columns",
+  "partition": "development",
+  "fault_description": "20 required features completely absent, zero-filled.",
+  "fault_category": "schema",
+  "expected_verdict": "UNSAFE_DO_NOT_INTERPRET_RESULTS",
+  "expected_reason_codes": [
+    "B3_MISSING_REQUIRED_FEATURES",
+    "C1_ZERO_FILL_DETECTED"
+  ],
+  "ground_truth_label": "INVALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": true,
+    "drop_features_n": 20,
+    "drop_strategy": "highest_importance"
+  },
+  "affected_feature_count": 20,
+  "high_importance_features_affected": [
+    "Destination Port",
+    "Flow Bytes/s"
+  ],
+  "random_seed": 42,
+  "config_sha256": "5fb59c649d7a04a5bb3e0c74baaa9bf0cb108a086ed78c43a4ded2444112f1d0"
+}

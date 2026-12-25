@@ -1,0 +1,21 @@
+{
+  "fault_id": "F00",
+  "fault_name": "correct_pipeline",
+  "partition": "development",
+  "fault_description": "Correct pipeline: column mapping applied, correct scaler, clean data.",
+  "fault_category": "baseline",
+  "expected_verdict": "SAFE_FOR_INFERENCE",
+  "expected_reason_codes": [],
+  "ground_truth_label": "VALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": true,
+    "apply_scaling": false,
+    "nan_injection_rate": 0.0,
+    "inf_injection_rate": 0.0,
+    "permute_columns": false
+  },
+  "affected_feature_count": 0,
+  "high_importance_features_affected": [],
+  "random_seed": 42,
+  "config_sha256": "afa750ebd2d15201362a29b34429267a27da1a1c113907a184763189ad5f4ca9"
+}

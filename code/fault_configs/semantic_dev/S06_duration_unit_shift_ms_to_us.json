@@ -1,0 +1,16 @@
+{
+  "fault_id": "S06",
+  "fault_name": "duration_unit_shift_ms_to_us",
+  "fault_category": "semantic",
+  "partition": "semantic_dev",
+  "ground_truth_label": "INVALID_PIPELINE",
+  "expected_verdict": "CAUTION_REVIEW_REQUIRED",
+  "description": "Flow Duration scaled x1000 (ms\u2192\u00b5s unit error)",
+  "invariants_violated": [
+    "I3",
+    "I4",
+    "I10"
+  ],
+  "structural_checks_pass": true,
+  "injector": "inject_s06_duration_unit_shift"
+}

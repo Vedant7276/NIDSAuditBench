@@ -1,0 +1,16 @@
+{
+  "fault_id": "S04",
+  "fault_name": "swap_bytes_packets_rate",
+  "fault_category": "semantic",
+  "partition": "semantic_dev",
+  "ground_truth_label": "INVALID_PIPELINE",
+  "expected_verdict": "CAUTION_REVIEW_REQUIRED",
+  "description": "Swap Flow Bytes/s \u2194 Flow Packets/s",
+  "invariants_violated": [
+    "I3",
+    "I4",
+    "I11"
+  ],
+  "structural_checks_pass": true,
+  "injector": "inject_s04_swap_rate_fields"
+}

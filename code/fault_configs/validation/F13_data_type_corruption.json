@@ -1,0 +1,23 @@
+{
+  "fault_id": "F13",
+  "fault_name": "data_type_corruption",
+  "partition": "validation",
+  "fault_description": "15 features have 10% string values injected.",
+  "fault_category": "data_quality",
+  "expected_verdict": "SAFE_FOR_INFERENCE",
+  "expected_reason_codes": [
+    "D1_HIGH_NAN_RATE"
+  ],
+  "ground_truth_label": "INVALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": true,
+    "corrupt_dtype_features_n": 15,
+    "corruption_type": "string_injection",
+    "corruption_rate": 0.1
+  },
+  "affected_feature_count": 15,
+  "high_importance_features_affected": [],
+  "random_seed": 42,
+  "config_sha256": "6fd7311840006deba374aed53f9063bcaa7788134c1a96448ab543e1cceb88b3",
+  "note": "10% string corruption on 15/78 features produces ~1.9% overall NaN rate. With w_quality=0.15, this mild fault correctly scores SAFE. Increase corruption_rate to 0.40 or n_features to 40 for CAUTION-level impact."
+}

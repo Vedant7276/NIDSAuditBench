@@ -1,0 +1,26 @@
+{
+  "fault_id": "F14",
+  "fault_name": "feature_leakage_target_only_feature",
+  "partition": "held_out",
+  "fault_description": "Protocol injected at position 0, shifting all features.",
+  "fault_category": "schema",
+  "expected_verdict": "SAFE_FOR_INFERENCE",
+  "expected_reason_codes": [
+    "E2_FEATURE_ORDER_MISMATCH"
+  ],
+  "ground_truth_label": "INVALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": true,
+    "inject_extra_feature": "Protocol",
+    "inject_position": 0
+  },
+  "affected_feature_count": 78,
+  "high_importance_features_affected": [
+    "Destination Port",
+    "Flow Duration"
+  ],
+  "random_seed": 42,
+  "config_sha256": "e737a869ae3428aa36d8724c4702df86ee3fc0a86dff35facb6c6ad32fdb8a48",
+  "auditor_limitation": true,
+  "limitation_description": "Feature leakage via column rename undetectable by schema/order checks."
+}

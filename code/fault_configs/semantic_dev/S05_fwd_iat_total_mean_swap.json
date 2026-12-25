@@ -1,0 +1,14 @@
+{
+  "fault_id": "S05",
+  "fault_name": "fwd_iat_total_mean_swap",
+  "fault_category": "semantic",
+  "partition": "semantic_dev",
+  "ground_truth_label": "INVALID_PIPELINE",
+  "expected_verdict": "CAUTION_REVIEW_REQUIRED",
+  "description": "Swap Fwd IAT Total \u2194 Fwd IAT Mean",
+  "invariants_violated": [
+    "I7"
+  ],
+  "structural_checks_pass": true,
+  "injector": "inject_s05_iat_mean_total_swap"
+}

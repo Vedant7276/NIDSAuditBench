@@ -1,0 +1,571 @@
+{
+  "manifest_version": "1.0.0",
+  "manifest_id": "cicids2017_to_ids2018_v1",
+  "source_dataset": "CICIDS2017",
+  "target_dataset": "CSE-CIC-IDS2018",
+  "source_collector": "CICFlowMeter-v1",
+  "target_collector": "CICFlowMeter-v3",
+  "compatibility_level": 1,
+  "n_source_features": 78,
+  "n_exact_matches": 27,
+  "n_renamed_matches": 51,
+  "n_missing": 0,
+  "mapping_completeness_pct": 100.0,
+  "ids2018_only_columns": [
+    "Protocol",
+    "Timestamp"
+  ],
+  "mapping_entries": [
+    {
+      "source_feature": "Destination Port",
+      "target_feature": "Dst Port",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Flow Duration",
+      "target_feature": "Flow Duration",
+      "mapping_type": "exact",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Total Fwd Packets",
+      "target_feature": "Tot Fwd Pkts",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Total Backward Packets",
+      "target_feature": "Tot Bwd Pkts",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Total Length of Fwd Packets",
+      "target_feature": "TotLen Fwd Pkts",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Total Length of Bwd Packets",
+      "target_feature": "TotLen Bwd Pkts",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Fwd Packet Length Max",
+      "target_feature": "Fwd Pkt Len Max",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Fwd Packet Length Min",
+      "target_feature": "Fwd Pkt Len Min",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Fwd Packet Length Mean",
+      "target_feature": "Fwd Pkt Len Mean",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Fwd Packet Length Std",
+      "target_feature": "Fwd Pkt Len Std",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Bwd Packet Length Max",
+      "target_feature": "Bwd Pkt Len Max",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Bwd Packet Length Min",
+      "target_feature": "Bwd Pkt Len Min",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Bwd Packet Length Mean",
+      "target_feature": "Bwd Pkt Len Mean",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Bwd Packet Length Std",
+      "target_feature": "Bwd Pkt Len Std",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Flow Bytes/s",
+      "target_feature": "Flow Byts/s",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Flow Packets/s",
+      "target_feature": "Flow Pkts/s",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Flow IAT Mean",
+      "target_feature": "Flow IAT Mean",
+      "mapping_type": "exact",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Flow IAT Std",
+      "target_feature": "Flow IAT Std",
+      "mapping_type": "exact",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Flow IAT Max",
+      "target_feature": "Flow IAT Max",
+      "mapping_type": "exact",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Flow IAT Min",
+      "target_feature": "Flow IAT Min",
+      "mapping_type": "exact",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Fwd IAT Total",
+      "target_feature": "Fwd IAT Tot",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Fwd IAT Mean",
+      "target_feature": "Fwd IAT Mean",
+      "mapping_type": "exact",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Fwd IAT Std",
+      "target_feature": "Fwd IAT Std",
+      "mapping_type": "exact",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Fwd IAT Max",
+      "target_feature": "Fwd IAT Max",
+      "mapping_type": "exact",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Fwd IAT Min",
+      "target_feature": "Fwd IAT Min",
+      "mapping_type": "exact",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Bwd IAT Total",
+      "target_feature": "Bwd IAT Tot",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Bwd IAT Mean",
+      "target_feature": "Bwd IAT Mean",
+      "mapping_type": "exact",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Bwd IAT Std",
+      "target_feature": "Bwd IAT Std",
+      "mapping_type": "exact",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Bwd IAT Max",
+      "target_feature": "Bwd IAT Max",
+      "mapping_type": "exact",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Bwd IAT Min",
+      "target_feature": "Bwd IAT Min",
+      "mapping_type": "exact",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Fwd PSH Flags",
+      "target_feature": "Fwd PSH Flags",
+      "mapping_type": "exact",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Bwd PSH Flags",
+      "target_feature": "Bwd PSH Flags",
+      "mapping_type": "exact",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Fwd URG Flags",
+      "target_feature": "Fwd URG Flags",
+      "mapping_type": "exact",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Bwd URG Flags",
+      "target_feature": "Bwd URG Flags",
+      "mapping_type": "exact",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Fwd Header Length",
+      "target_feature": "Fwd Header Len",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Bwd Header Length",
+      "target_feature": "Bwd Header Len",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Fwd Packets/s",
+      "target_feature": "Fwd Pkts/s",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Bwd Packets/s",
+      "target_feature": "Bwd Pkts/s",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Min Packet Length",
+      "target_feature": "Pkt Len Min",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Max Packet Length",
+      "target_feature": "Pkt Len Max",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Packet Length Mean",
+      "target_feature": "Pkt Len Mean",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Packet Length Std",
+      "target_feature": "Pkt Len Std",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Packet Length Variance",
+      "target_feature": "Pkt Len Var",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "FIN Flag Count",
+      "target_feature": "FIN Flag Cnt",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "SYN Flag Count",
+      "target_feature": "SYN Flag Cnt",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "RST Flag Count",
+      "target_feature": "RST Flag Cnt",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "PSH Flag Count",
+      "target_feature": "PSH Flag Cnt",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "ACK Flag Count",
+      "target_feature": "ACK Flag Cnt",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "URG Flag Count",
+      "target_feature": "URG Flag Cnt",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "CWE Flag Count",
+      "target_feature": "CWE Flag Count",
+      "mapping_type": "exact",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "ECE Flag Count",
+      "target_feature": "ECE Flag Cnt",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Down/Up Ratio",
+      "target_feature": "Down/Up Ratio",
+      "mapping_type": "exact",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Average Packet Size",
+      "target_feature": "Pkt Size Avg",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Avg Fwd Segment Size",
+      "target_feature": "Fwd Seg Size Avg",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Avg Bwd Segment Size",
+      "target_feature": "Bwd Seg Size Avg",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Fwd Header Length.1",
+      "target_feature": "Fwd Header Len",
+      "mapping_type": "renamed_duplicate",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Fwd Avg Bytes/Bulk",
+      "target_feature": "Fwd Byts/b Avg",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Fwd Avg Packets/Bulk",
+      "target_feature": "Fwd Pkts/b Avg",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Fwd Avg Bulk Rate",
+      "target_feature": "Fwd Blk Rate Avg",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Bwd Avg Bytes/Bulk",
+      "target_feature": "Bwd Byts/b Avg",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Bwd Avg Packets/Bulk",
+      "target_feature": "Bwd Pkts/b Avg",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Bwd Avg Bulk Rate",
+      "target_feature": "Bwd Blk Rate Avg",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Subflow Fwd Packets",
+      "target_feature": "Subflow Fwd Pkts",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Subflow Fwd Bytes",
+      "target_feature": "Subflow Fwd Byts",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Subflow Bwd Packets",
+      "target_feature": "Subflow Bwd Pkts",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Subflow Bwd Bytes",
+      "target_feature": "Subflow Bwd Byts",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Init_Win_bytes_forward",
+      "target_feature": "Init Fwd Win Byts",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Init_Win_bytes_backward",
+      "target_feature": "Init Bwd Win Byts",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "act_data_pkt_fwd",
+      "target_feature": "Fwd Act Data Pkts",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "min_seg_size_forward",
+      "target_feature": "Fwd Seg Size Min",
+      "mapping_type": "renamed",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Active Mean",
+      "target_feature": "Active Mean",
+      "mapping_type": "exact",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Active Std",
+      "target_feature": "Active Std",
+      "mapping_type": "exact",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Active Max",
+      "target_feature": "Active Max",
+      "mapping_type": "exact",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Active Min",
+      "target_feature": "Active Min",
+      "mapping_type": "exact",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Idle Mean",
+      "target_feature": "Idle Mean",
+      "mapping_type": "exact",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Idle Std",
+      "target_feature": "Idle Std",
+      "mapping_type": "exact",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Idle Max",
+      "target_feature": "Idle Max",
+      "mapping_type": "exact",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    },
+    {
+      "source_feature": "Idle Min",
+      "target_feature": "Idle Min",
+      "mapping_type": "exact",
+      "semantic_equivalence_confirmed": true,
+      "zero_fill_risk": "none"
+    }
+  ],
+  "natural_fault_N01": {
+    "documented": true,
+    "description": "Without this mapping 51/78 features are zero-filled; attack recall collapses 0\u219274% after fix; AUC 0.50\u21920.74"
+  },
+  "manifest_sha256": "ffd25db60572cc13b628b891f2a221e674dbde2af25fe25a68f22bc88c4ed18c"
+}

@@ -1,0 +1,27 @@
+{
+  "fault_id": "F10",
+  "fault_name": "constant_value_collapse_high_importance",
+  "partition": "validation",
+  "fault_description": "Top-5 importance features set to constant value.",
+  "fault_category": "data_quality",
+  "expected_verdict": "SAFE_FOR_INFERENCE",
+  "expected_reason_codes": [
+    "D3_CONSTANT_FEATURES"
+  ],
+  "ground_truth_label": "INVALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": true,
+    "constant_features_strategy": "top_n_importance",
+    "constant_features_n": 5
+  },
+  "affected_feature_count": 5,
+  "high_importance_features_affected": [
+    "Total Length of Bwd Packets",
+    "Bwd Packet Length Max",
+    "Destination Port",
+    "Flow Bytes/s"
+  ],
+  "random_seed": 42,
+  "config_sha256": "715bdf85ff82fc94bd1b02b7cfd5b88b7076c297f06e527086d69d1cc3029157",
+  "note": "On Thursday-15-02-2018, top-5 features set to non-zero mean. D3 constant penalty insufficient to push PVS below SAFE threshold (0.80). File-dependent: severity varies by target dataset statistical properties."
+}

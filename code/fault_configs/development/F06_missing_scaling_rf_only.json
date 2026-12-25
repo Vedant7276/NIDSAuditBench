@@ -1,0 +1,21 @@
+{
+  "fault_id": "F06",
+  "fault_name": "missing_scaling_rf_only",
+  "partition": "development",
+  "fault_description": "No scaling. RF is scale-invariant so verdict is SAFE.",
+  "fault_category": "preprocessing",
+  "expected_verdict": "SAFE_FOR_INFERENCE",
+  "expected_reason_codes": [
+    "F1_NO_SCALER_PROVIDED"
+  ],
+  "ground_truth_label": "VALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": true,
+    "apply_scaling": false,
+    "scaler_type": "none"
+  },
+  "affected_feature_count": 0,
+  "high_importance_features_affected": [],
+  "random_seed": 42,
+  "config_sha256": "a74d805dccd01d8e06fbd38ebbf2cbdfb14a2decb6c85d17a524727c61b6ccdb"
+}

@@ -1,0 +1,17 @@
+{
+  "fault_id": "S01",
+  "fault_name": "swap_fwd_bwd_packet_counts",
+  "fault_category": "semantic",
+  "partition": "semantic_dev",
+  "ground_truth_label": "INVALID_PIPELINE",
+  "expected_verdict": "CAUTION_REVIEW_REQUIRED",
+  "description": "Swap Total Fwd Packets \u2194 Total Backward Packets",
+  "invariants_violated": [
+    "I1",
+    "I4",
+    "I7",
+    "I12"
+  ],
+  "structural_checks_pass": true,
+  "injector": "inject_s01_swap_packet_counts"
+}

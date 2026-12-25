@@ -1,0 +1,23 @@
+{
+  "fault_id": "N02",
+  "fault_name": "cicids2017_csv_file_order_inconsistency",
+  "partition": "natural",
+  "fault_description": "Real: CICIDS2017 CSVs have inconsistent column order across days.",
+  "fault_category": "order",
+  "expected_verdict": "SAFE_FOR_INFERENCE",
+  "expected_reason_codes": [
+    "E2_FEATURE_ORDER_MISMATCH"
+  ],
+  "ground_truth_label": "INVALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": true,
+    "use_alternative_column_order": true,
+    "order_source": "cicids2017_monday_schema"
+  },
+  "affected_feature_count": 78,
+  "high_importance_features_affected": [],
+  "random_seed": 42,
+  "config_sha256": "7f9836c32ebca2bc7a9c2f65195a63e706b29765a220f8ab03c91a30aca9b8e7",
+  "auditor_limitation": true,
+  "limitation_description": "N02 requires two CICIDS2017 CSVs. Injector limitation \u2014 manually verified."
+}

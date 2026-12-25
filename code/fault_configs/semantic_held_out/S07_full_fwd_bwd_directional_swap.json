@@ -1,0 +1,16 @@
+{
+  "fault_id": "S07",
+  "fault_name": "full_fwd_bwd_directional_swap",
+  "fault_category": "semantic",
+  "partition": "semantic_held_out",
+  "ground_truth_label": "INVALID_PIPELINE",
+  "expected_verdict": "CAUTION_REVIEW_REQUIRED",
+  "description": "Full Fwd\u2194Bwd feature swap (all directional pairs)",
+  "invariants_violated": [
+    "I7",
+    "I8",
+    "I12"
+  ],
+  "structural_checks_pass": true,
+  "injector": "inject_s07_full_fwd_bwd_swap"
+}

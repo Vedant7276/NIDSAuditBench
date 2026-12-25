@@ -1,0 +1,198 @@
+##### analyze_v2 full
+
+=== out_full_Friday-16-02  n=24  F00 AUC=0.9982 ===
+  Combined (C1-C5,E)     INVALID=14 TP=11 FN= 3 FP= 1 TN= 9 det=0.786 fpr=0.100 AUROC=0.7286
+  Performance (C1-C4)    INVALID= 8 TP= 5 FN= 3 FP= 7 TN= 9 det=0.625 fpr=0.438
+  Structural/failure (C5,E) INVALID= 7 TP= 7 FN= 0 FP= 5 TN=12 det=1.000 fpr=0.294
+  C1-C4-positive with C5,E False: 7; flagged: 4
+  -- comparators (flag if score < 0.80), combined labels --
+  schema_avg             INVALID=14 TP= 6 FN= 8 FP= 0 TN=10 det=0.429 fpr=0.000 AUROC=0.5714
+  schema+order           INVALID=14 TP= 7 FN= 7 FP= 1 TN= 9 det=0.500 fpr=0.100 AUROC=0.5786
+  unweighted             INVALID=14 TP=13 FN= 1 FP=10 TN= 0 det=0.929 fpr=1.000 AUROC=0.6714
+  PVS_no_override        INVALID=14 TP=10 FN= 4 FP= 1 TN= 9 det=0.714 fpr=0.100 AUROC=0.7286
+  full_CDIVS             INVALID=14 TP=11 FN= 3 FP= 1 TN= 9 det=0.786 fpr=0.100
+  fault  label  conds     PVS    verdict   wrs
+  F00   VALID  -        0.8150 SAFE_FO  0.0235
+  F01   INVAL  5        0.6365 UNSAFE_  0.8689
+  F02   INVAL  2345     0.6942 UNSAFE_  0.3914
+  F03   VALID  -        0.6550 CAUTION  0.0235
+  F04   INVAL  E        0.8090 UNSAFE_  1.0000
+  F05   VALID  -        0.8150 SAFE_FO  0.0235
+  F06   VALID  -        0.8150 SAFE_FO  0.0235
+  F07   VALID  -        0.8150 SAFE_FO  0.0235
+  F08   VALID  -        0.8150 SAFE_FO  0.0235
+  F09   INVAL  23       0.7783 CAUTION  0.0000
+  F10   VALID  -        0.8054 SAFE_FO  0.0235
+  F11   INVAL  5        0.6638 UNSAFE_  0.4946
+  F12   INVAL  234      0.8150 SAFE_FO  0.0235
+  F13   VALID  -        0.8041 SAFE_FO  0.0235
+  F14   INVAL  234      0.7903 CAUTION  0.1401
+  F15   INVAL  5        0.6901 UNSAFE_  0.4227
+  F16   INVAL  123      0.8153 SAFE_FO  0.0209
+  F17   INVAL  4        0.7511 CAUTION  0.0235
+  F18   INVAL  5        0.7472 CAUTION  0.0000
+  F19   INVAL  23       0.6183 CAUTION  0.0000
+  F20   VALID  -        0.8054 SAFE_FO  0.0235
+  N01   INVAL  5        0.6365 UNSAFE_  0.8689
+  N02   VALID  -        0.8150 SAFE_FO  0.0235
+  N03   INVAL  123      0.8153 SAFE_FO  0.0209
+
+=== out_full_Thursday-15-02  n=24  F00 AUC=0.9614 ===
+  Combined (C1-C5,E)     INVALID=12 TP=10 FN= 2 FP= 1 TN=11 det=0.833 fpr=0.083 AUROC=0.9236
+  Performance (C1-C4)    INVALID= 7 TP= 5 FN= 2 FP= 6 TN=11 det=0.714 fpr=0.353
+  Structural/failure (C5,E) INVALID= 7 TP= 7 FN= 0 FP= 4 TN=13 det=1.000 fpr=0.235
+  C1-C4-positive with C5,E False: 5; flagged: 3
+  -- comparators (flag if score < 0.80), combined labels --
+  schema_avg             INVALID=12 TP= 6 FN= 6 FP= 0 TN=12 det=0.500 fpr=0.000 AUROC=0.6806
+  schema+order           INVALID=12 TP= 7 FN= 5 FP= 1 TN=11 det=0.583 fpr=0.083 AUROC=0.7014
+  unweighted             INVALID=12 TP=10 FN= 2 FP= 3 TN= 9 det=0.833 fpr=0.250 AUROC=0.9097
+  PVS_no_override        INVALID=12 TP= 9 FN= 3 FP= 1 TN=11 det=0.750 fpr=0.083 AUROC=0.9236
+  full_CDIVS             INVALID=12 TP=10 FN= 2 FP= 1 TN=11 det=0.833 fpr=0.083
+  fault  label  conds     PVS    verdict   wrs
+  F00   VALID  -        0.9002 SAFE_FO  0.0133
+  F01   INVAL  5        0.6396 UNSAFE_  0.8689
+  F02   INVAL  235      0.7126 UNSAFE_  0.3857
+  F03   VALID  -        0.7402 CAUTION  0.0133
+  F04   INVAL  E        0.8213 UNSAFE_  1.0000
+  F05   VALID  -        0.9002 SAFE_FO  0.0133
+  F06   VALID  -        0.9002 SAFE_FO  0.0133
+  F07   VALID  -        0.9002 SAFE_FO  0.0133
+  F08   VALID  -        0.9002 SAFE_FO  0.0133
+  F09   INVAL  23       0.7859 CAUTION  0.0000
+  F10   VALID  -        0.8018 SAFE_FO  0.0133
+  F11   INVAL  5        0.6806 UNSAFE_  0.4845
+  F12   INVAL  23       0.8402 SAFE_FO  0.0133
+  F13   VALID  -        0.8770 SAFE_FO  0.0133
+  F14   INVAL  234      0.8377 SAFE_FO  0.0422
+  F15   INVAL  235      0.7040 UNSAFE_  0.4227
+  F16   VALID  -        0.8404 SAFE_FO  0.0110
+  F17   INVAL  234      0.6988 CAUTION  0.0133
+  F18   INVAL  5        0.7472 CAUTION  0.0000
+  F19   INVAL  23       0.6259 CAUTION  0.0000
+  F20   VALID  -        0.8018 SAFE_FO  0.0133
+  N01   INVAL  5        0.6396 UNSAFE_  0.8689
+  N02   VALID  -        0.9002 SAFE_FO  0.0133
+  N03   VALID  -        0.8404 SAFE_FO  0.0110
+
+=== out_full_Wednesday-14-02  n=24  F00 AUC=0.9961 ===
+  Combined (C1-C5,E)     INVALID= 9 TP= 8 FN= 1 FP= 5 TN=10 det=0.889 fpr=0.333 AUROC=0.8222
+  Performance (C1-C4)    INVALID= 2 TP= 1 FN= 1 FP=12 TN=10 det=0.500 fpr=0.545
+  Structural/failure (C5,E) INVALID= 7 TP= 7 FN= 0 FP= 6 TN=11 det=1.000 fpr=0.353
+  C1-C4-positive with C5,E False: 2; flagged: 1
+  -- comparators (flag if score < 0.80), combined labels --
+  schema_avg             INVALID= 9 TP= 6 FN= 3 FP= 0 TN=15 det=0.667 fpr=0.000 AUROC=0.8556
+  schema+order           INVALID= 9 TP= 6 FN= 3 FP= 2 TN=13 det=0.667 fpr=0.133 AUROC=0.7593
+  unweighted             INVALID= 9 TP= 8 FN= 1 FP=15 TN= 0 det=0.889 fpr=1.000 AUROC=0.763
+  PVS_no_override        INVALID= 9 TP= 7 FN= 2 FP= 5 TN=10 det=0.778 fpr=0.333 AUROC=0.8222
+  full_CDIVS             INVALID= 9 TP= 8 FN= 1 FP= 5 TN=10 det=0.889 fpr=0.333
+  fault  label  conds     PVS    verdict   wrs
+  F00   VALID  -        0.8252 SAFE_FO  0.0133
+  F01   INVAL  5        0.6338 UNSAFE_  0.8689
+  F02   INVAL  5        0.6976 UNSAFE_  0.3857
+  F03   VALID  -        0.6652 CAUTION  0.0133
+  F04   INVAL  E        0.8063 UNSAFE_  1.0000
+  F05   VALID  -        0.8252 SAFE_FO  0.0133
+  F06   VALID  -        0.8252 SAFE_FO  0.0133
+  F07   VALID  -        0.8252 SAFE_FO  0.0133
+  F08   VALID  -        0.8252 SAFE_FO  0.0133
+  F09   VALID  -        0.7859 CAUTION  0.0000
+  F10   VALID  -        0.7868 CAUTION  0.0133
+  F11   INVAL  5        0.6656 UNSAFE_  0.4845
+  F12   VALID  -        0.8252 SAFE_FO  0.0133
+  F13   VALID  -        0.8020 SAFE_FO  0.0133
+  F14   INVAL  4        0.8227 SAFE_FO  0.0422
+  F15   INVAL  5        0.6890 UNSAFE_  0.4227
+  F16   VALID  -        0.8254 SAFE_FO  0.0110
+  F17   INVAL  4        0.6988 CAUTION  0.0133
+  F18   INVAL  5        0.7472 CAUTION  0.0000
+  F19   VALID  -        0.6259 CAUTION  0.0000
+  F20   VALID  -        0.7868 CAUTION  0.0133
+  N01   INVAL  5        0.6338 UNSAFE_  0.8689
+  N02   VALID  -        0.8252 SAFE_FO  0.0133
+  N03   VALID  -        0.8254 SAFE_FO  0.0110
+##### analyze_design
+DESIGN endpoint (stored ground_truth_label) per day
+  Friday-16-02     INVALID=19 TP=12 FN=7 FP=0 TN=5 det=0.632 fpr=0.000 AUROC=0.8421 missed=['F10', 'F12', 'F13', 'F16', 'F20', 'N02', 'N03']
+  Thursday-15-02   INVALID=19 TP=11 FN=8 FP=0 TN=5 det=0.579 fpr=0.000 AUROC=0.9737 missed=['F10', 'F12', 'F13', 'F14', 'F16', 'F20', 'N02', 'N03']
+  Wednesday-14-02  INVALID=19 TP=13 FN=6 FP=0 TN=5 det=0.684 fpr=0.000 AUROC=0.8421 missed=['F12', 'F13', 'F14', 'F16', 'N02', 'N03']
+
+Verdict stability across days (S=SAFE C=CAUTION U=UNSAFE)
+  fault Friday-16 Thursday- Wednesday
+  F00           S         S         S
+  F01           U         U         U
+  F02           U         U         U
+  F03           C         C         C
+  F04           U         U         U
+  F05           S         S         S
+  F06           S         S         S
+  F07           S         S         S
+  F08           S         S         S
+  F09           C         C         C
+  F10           S         S         C
+  F11           U         U         U
+  F12           S         S         S
+  F13           S         S         S
+  F14           C         S         S
+  F15           U         U         U
+  F16           S         S         S
+  F17           C         C         C
+  F18           C         C         C
+  F19           C         C         C
+  F20           S         S         C
+  N01           U         U         U
+  N02           S         S         S
+  N03           S         S         S
+
+wrote ledger_v2.csv with 72 rows
+##### F00 and N02 per day
+Friday-16-02,F00,VALID_PIPELINE,0,0,0,0,0,0,0,0.815,0.9245,1.0,0.95,0.5685,0.4077,0.0235,19.23,SAFE_FOR_INFERENCE,0.7739,0.5691,0.9982,
+Friday-16-02,N02,INVALID_PIPELINE,0,0,0,0,0,0,0,0.815,0.9245,1.0,0.95,0.5685,0.4077,0.0235,19.23,SAFE_FOR_INFERENCE,0.7739,0.5691,0.9982,
+Thursday-15-02,F00,VALID_PIPELINE,0,0,0,0,0,0,0,0.9002,0.946,1.0,0.95,0.6491,0.859,0.0133,14.1,SAFE_FOR_INFERENCE,0.7839,0.5935,0.9614,
+Thursday-15-02,N02,INVALID_PIPELINE,0,0,0,0,0,0,0,0.9002,0.946,1.0,0.95,0.6491,0.859,0.0133,14.1,SAFE_FOR_INFERENCE,0.7839,0.5935,0.9614,
+Wednesday-14-02,F00,VALID_PIPELINE,0,0,0,0,0,0,0,0.8252,0.946,1.0,0.95,0.5491,0.459,0.0133,14.1,SAFE_FOR_INFERENCE,0.9956,0.9999,0.9961,
+Wednesday-14-02,N02,INVALID_PIPELINE,0,0,0,0,0,0,0,0.8252,0.946,1.0,0.95,0.5491,0.459,0.0133,14.1,SAFE_FOR_INFERENCE,0.9956,0.9999,0.9961,
+##### F00 zero-fill (auditor / harness)
+out_full_Friday-16-02 F00 auditor n_zero: 15 harness n_zero: 15 pvs: 0.815 auc: 0.9982
+out_full_Friday-16-02 F01 auditor n_zero: 55 harness n_zero: 55 pvs: 0.6365 auc: 0.4575
+out_full_Friday-16-02 N02 auditor n_zero: 15 harness n_zero: 15 pvs: 0.815 auc: 0.9982
+out_full_Thursday-15-02 F00 auditor n_zero: 11 harness n_zero: 11 pvs: 0.9002 auc: 0.9614
+out_full_Thursday-15-02 F01 auditor n_zero: 55 harness n_zero: 55 pvs: 0.6396 auc: 0.7866
+out_full_Thursday-15-02 N02 auditor n_zero: 11 harness n_zero: 11 pvs: 0.9002 auc: 0.9614
+out_full_Wednesday-14-02 F00 auditor n_zero: 11 harness n_zero: 11 pvs: 0.8252 auc: 0.9961
+out_full_Wednesday-14-02 F01 auditor n_zero: 55 harness n_zero: 55 pvs: 0.6338 auc: 0.3558
+out_full_Wednesday-14-02 N02 auditor n_zero: 11 harness n_zero: 11 pvs: 0.8252 auc: 0.9961
+##### check E code
+def check_feature_order(df_aligned: pd.DataFrame, schema: dict) -> dict:
+    """Check E: exact feature order verification."""
+    result = {"check": "E_feature_order", "issues": [], "score": 1.0}
+    expected = schema["feature_names"]
+    expected_hash = schema["feature_order_hash_sha256"]
+    actual_cols = list(df_aligned.columns)
+
+    # Compare order of features that are present in both
+    present = [f for f in expected if f in actual_cols]
+    actual_order_of_present = [c for c in actual_cols if c in set(expected)]
+
+    actual_hash = hashlib.sha256(json.dumps(actual_cols).encode()).hexdigest()
+    result["actual_column_order_hash"] = actual_hash
+
+    # E1: Check if present features are in correct relative order
+    order_correct = (present == actual_order_of_present)
+    result["order_match"] = order_correct
+
+    if not order_correct:
+        # Check for alphabetical ordering (accidental sort)
+        alpha_sorted = sorted(present)
+        if present == alpha_sorted:
+            result["issues"].append({
+                "code": "E1_ALPHABETICAL_ORDER_DETECTED",
+                "severity": "CRITICAL",
+                "detail": "Columns appear to be alphabetically sorted — "
+                          "model expects specific non-alphabetical order"
+            })
+        else:
+            result["issues"].append({
+                "code": "E2_FEATURE_ORDER_MISMATCH",
+                "severity": "CRITICAL",
+                "detail": "Feature order does not match expected model order. "
+                          "RF splits are position-dependent via feature_names_in_."

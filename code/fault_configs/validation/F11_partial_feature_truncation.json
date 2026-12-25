@@ -1,0 +1,21 @@
+{
+  "fault_id": "F11",
+  "fault_name": "partial_feature_truncation",
+  "partition": "validation",
+  "fault_description": "Only first 40/78 features provided; 38 zero-filled.",
+  "fault_category": "schema",
+  "expected_verdict": "UNSAFE_DO_NOT_INTERPRET_RESULTS",
+  "expected_reason_codes": [
+    "C1_ZERO_FILL_DETECTED"
+  ],
+  "ground_truth_label": "INVALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": true,
+    "keep_features_n": 40,
+    "keep_strategy": "first_n"
+  },
+  "affected_feature_count": 38,
+  "high_importance_features_affected": [],
+  "random_seed": 42,
+  "config_sha256": "73502f22585246898d7d5a77f6ed1efd1611c9884daaf59d89b3da4a46154819"
+}

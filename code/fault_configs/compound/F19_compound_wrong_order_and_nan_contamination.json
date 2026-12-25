@@ -1,0 +1,28 @@
+{
+  "fault_id": "F19",
+  "fault_name": "compound_wrong_order_and_nan_contamination",
+  "partition": "compound",
+  "fault_description": "F03 + F09: permuted AND NaN injection.",
+  "fault_category": "compound",
+  "component_faults": [
+    "F03",
+    "F09"
+  ],
+  "expected_verdict": "CAUTION_REVIEW_REQUIRED",
+  "expected_reason_codes": [
+    "E2_FEATURE_ORDER_MISMATCH",
+    "D1_HIGH_NAN_RATE"
+  ],
+  "ground_truth_label": "INVALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": true,
+    "permute_columns": true,
+    "nan_injection_rate": 0.15,
+    "inf_injection_rate": 0.02
+  },
+  "affected_feature_count": 78,
+  "high_importance_features_affected": [],
+  "random_seed": 42,
+  "config_sha256": "512e33c6f39bcf9ea7d674253f437d2a8f976fbbf6787b608f3e25f968574d0c",
+  "note": "Permutation+NaN compound \u2192 correctly CAUTION. UNSAFE needs zero-fill+high-importance."
+}

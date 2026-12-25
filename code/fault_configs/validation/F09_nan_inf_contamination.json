@@ -1,0 +1,22 @@
+{
+  "fault_id": "F09",
+  "fault_name": "nan_inf_contamination",
+  "partition": "validation",
+  "fault_description": "15% NaN, 2% Inf injected.",
+  "fault_category": "data_quality",
+  "expected_verdict": "CAUTION_REVIEW_REQUIRED",
+  "expected_reason_codes": [
+    "D1_HIGH_NAN_RATE",
+    "D2_INF_VALUES"
+  ],
+  "ground_truth_label": "INVALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": true,
+    "nan_injection_rate": 0.15,
+    "inf_injection_rate": 0.02
+  },
+  "affected_feature_count": 78,
+  "high_importance_features_affected": [],
+  "random_seed": 42,
+  "config_sha256": "2ab0ba8c7b3705e3c1445393749344fede798b201ab2559f8a83aee5042f534d"
+}

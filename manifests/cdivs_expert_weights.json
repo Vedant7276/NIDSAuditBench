@@ -1,0 +1,24 @@
+{
+  "weight_set_id": "expert_v1",
+  "pvs_weights": {
+    "w_schema": 0.25,
+    "w_order": 0.2,
+    "w_preprocessing": 0.25,
+    "w_quality": 0.15,
+    "w_degeneracy": 0.15
+  },
+  "dsr_weights": {
+    "w_distribution": 1.0
+  },
+  "pvs_thresholds": {
+    "SAFE_FOR_INFERENCE": 0.8,
+    "CAUTION_REVIEW_REQUIRED": 0.5,
+    "UNSAFE_DO_NOT_INTERPRET_RESULTS": 0.0
+  },
+  "dsr_thresholds": {
+    "LOW": 0.7,
+    "MODERATE": 0.4,
+    "HIGH": 0.0
+  },
+  "frozen_for_held_out_eval": false
+}

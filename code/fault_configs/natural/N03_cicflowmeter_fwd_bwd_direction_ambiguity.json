@@ -1,0 +1,21 @@
+{
+  "fault_id": "N03",
+  "fault_name": "cicflowmeter_fwd_bwd_direction_ambiguity",
+  "partition": "natural",
+  "fault_description": "Real: Fwd/Bwd direction ambiguity. Auditor limitation documented.",
+  "fault_category": "semantic",
+  "expected_verdict": "SAFE_FOR_INFERENCE",
+  "expected_reason_codes": [],
+  "ground_truth_label": "INVALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": true,
+    "swap_fwd_bwd": true
+  },
+  "affected_feature_count": 30,
+  "high_importance_features_affected": [
+    "Total Length of Bwd Packets"
+  ],
+  "auditor_limitation": true,
+  "random_seed": 42,
+  "config_sha256": "4e2386886e20322db7e17ad96df2a0eb518d2547e1a20b01aa24b91332279091"
+}

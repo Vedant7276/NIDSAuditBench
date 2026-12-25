@@ -1,0 +1,25 @@
+{
+  "fault_id": "F17",
+  "fault_name": "prediction_probability_collapse",
+  "partition": "held_out",
+  "fault_description": "All features set to training mean \u2014 catastrophic collapse.",
+  "fault_category": "degeneracy",
+  "expected_verdict": "CAUTION_REVIEW_REQUIRED",
+  "expected_reason_codes": [
+    "D3_CONSTANT_FEATURES",
+    "G2_FEATURE_VARIANCE_COLLAPSE"
+  ],
+  "ground_truth_label": "INVALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": true,
+    "set_all_to_mean": true
+  },
+  "affected_feature_count": 78,
+  "high_importance_features_affected": [
+    "Destination Port",
+    "Flow Bytes/s"
+  ],
+  "random_seed": 42,
+  "config_sha256": "16554103389e2ca97189aea11e2eb7f7810fb81498190fe4900c3041c9c32c73",
+  "note": "Set-all-to-mean gives non-zero constants \u2192 correctly CAUTION via D3+G2."
+}

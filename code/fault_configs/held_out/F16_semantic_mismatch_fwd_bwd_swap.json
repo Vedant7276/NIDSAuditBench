@@ -1,0 +1,23 @@
+{
+  "fault_id": "F16",
+  "fault_name": "semantic_mismatch_fwd_bwd_swap",
+  "partition": "held_out",
+  "fault_description": "N03: Fwd/Bwd swapped. Names correct but semantics inverted.",
+  "fault_category": "semantic",
+  "expected_verdict": "SAFE_FOR_INFERENCE",
+  "expected_reason_codes": [],
+  "ground_truth_label": "INVALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": true,
+    "swap_fwd_bwd": true
+  },
+  "affected_feature_count": 30,
+  "high_importance_features_affected": [
+    "Total Length of Bwd Packets",
+    "Bwd Packet Length Max"
+  ],
+  "random_seed": 42,
+  "natural_fault_reference": "N03",
+  "note": "Auditor limitation: semantic swaps undetectable by schema checks.",
+  "config_sha256": "04b0cce0c9377c532f781492ffcbdb9bac857d3f377a10f0300546a18ef64f1f"
+}

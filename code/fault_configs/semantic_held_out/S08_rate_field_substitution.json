@@ -1,0 +1,15 @@
+{
+  "fault_id": "S08",
+  "fault_name": "rate_field_substitution",
+  "fault_category": "semantic",
+  "partition": "semantic_held_out",
+  "ground_truth_label": "INVALID_PIPELINE",
+  "expected_verdict": "CAUTION_REVIEW_REQUIRED",
+  "description": "Flow Bytes/s replaced with scaled Flow Packets/s",
+  "invariants_violated": [
+    "I3",
+    "I11"
+  ],
+  "structural_checks_pass": true,
+  "injector": "inject_s08_rate_substitution"
+}

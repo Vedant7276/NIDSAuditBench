@@ -1,0 +1,31 @@
+{
+  "fault_id": "F18",
+  "fault_name": "compound_renamed_columns_and_nan_inf_contamination",
+  "partition": "compound",
+  "fault_description": "F01 + F09: no mapping AND 15% NaN / 2% Inf injected.",
+  "fault_category": "compound",
+  "component_faults": [
+    "F01",
+    "F09"
+  ],
+  "expected_verdict": "UNSAFE_DO_NOT_INTERPRET_RESULTS",
+  "expected_reason_codes": [
+    "C1_ZERO_FILL_DETECTED",
+    "D1_HIGH_NAN_RATE",
+    "D2_INF_VALUES"
+  ],
+  "ground_truth_label": "INVALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": false,
+    "nan_injection_rate": 0.15,
+    "inf_injection_rate": 0.02
+  },
+  "affected_feature_count": 55,
+  "high_importance_features_affected": [
+    "Destination Port",
+    "Flow Bytes/s"
+  ],
+  "random_seed": 42,
+  "note": "Redefined from F01+F06 (F06 is an inert scale-invariance control) to F01+F09. Redefinition made after the first ledger was built.",
+  "config_sha256": "b5fd2f1491b56bb90893e546893ff2a265106f68551b1c5bdb078107cb741ff0"
+}

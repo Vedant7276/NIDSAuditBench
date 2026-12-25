@@ -1,0 +1,28 @@
+{
+  "fault_id": "N01",
+  "fault_name": "cicids2017_ids2018_column_renaming",
+  "partition": "natural",
+  "fault_description": "Real: 51/78 features renamed between CICFlowMeter v1 and v3.",
+  "fault_category": "schema",
+  "expected_verdict": "UNSAFE_DO_NOT_INTERPRET_RESULTS",
+  "expected_reason_codes": [
+    "C1_ZERO_FILL_DETECTED"
+  ],
+  "ground_truth_label": "INVALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": false
+  },
+  "affected_feature_count": 55,
+  "high_importance_features_affected": [
+    "Total Length of Bwd Packets",
+    "Destination Port"
+  ],
+  "documented_impact": {
+    "broken_attack_recall": 0.0,
+    "broken_auc": 0.5,
+    "fixed_attack_recall": 0.7444,
+    "fixed_auc": 0.7438
+  },
+  "random_seed": 42,
+  "config_sha256": "6fc89d4e7db76cc3ff203ff6b90ec055a5dd19baf65793f3b4f950a099ab3afe"
+}

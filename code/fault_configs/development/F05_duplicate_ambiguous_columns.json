@@ -1,0 +1,26 @@
+{
+  "fault_id": "F05",
+  "fault_name": "duplicate_ambiguous_columns",
+  "partition": "development",
+  "fault_description": "Duplicate columns causing ambiguous mapping.",
+  "fault_category": "schema",
+  "expected_verdict": "SAFE_FOR_INFERENCE",
+  "expected_reason_codes": [
+    "B2_AMBIGUOUS_MAPPING"
+  ],
+  "ground_truth_label": "VALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": true,
+    "duplicate_columns": [
+      "Flow Duration",
+      "Destination Port"
+    ]
+  },
+  "affected_feature_count": 2,
+  "high_importance_features_affected": [
+    "Destination Port"
+  ],
+  "random_seed": 42,
+  "config_sha256": "3ded9129317fa8cadfbd986d59346a25ede9225c8705f1c23e487b53c28b96ba",
+  "note": "Auditor limitation: duplicate cols resolved in aligned df. Correctly SAFE for RF."
+}

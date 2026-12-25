@@ -1,0 +1,54 @@
+=== v2_Fri0203  (n=9, run errors=[])
+  baseline ROC-AUC: 0.547
+  design    INVALID= 8 TP= 4 FN= 4 FP= 0 TN= 1 det=0.500 [0.22-0.78] fa=0.000 [0.00-0.79] AUROC=0.7500 [0.438-1.000]
+  OUTCOME ENDPOINT EXCLUDED by rule 4.2 (baseline ROC-AUC < 0.70)
+  fault  design  flags    PVS   verdict   zf_aud  zf_harness
+  H00    V       C4     0.8252  SAFE_FOR   14.10   14.10
+  H01    I       C1C2C3 0.8252  SAFE_FOR   14.10   14.10
+  H02    I       C4     0.8252  SAFE_FOR   14.10   14.10
+  H03    I       C4     0.7166  CAUTION_   25.64   25.64
+  H04    I       -      0.8477  SAFE_FOR   14.10   14.10
+  H05    I       C2C3C5 0.6781  UNSAFE_D   56.41   56.41
+  H06    I       C2C3   0.7703  CAUTION_   25.64   25.64
+  H07    I       C2C3C4 0.8203  SAFE_FOR   14.10   14.10
+  H08    I       C5     0.5891  UNSAFE_D   70.51   70.51
+=== v2_Thu0103  (n=9, run errors=[])
+  baseline ROC-AUC: 0.5795
+  design    INVALID= 8 TP= 4 FN= 4 FP= 0 TN= 1 det=0.500 [0.22-0.78] fa=0.000 [0.00-0.79] AUROC=0.7500 [0.438-1.000]
+  OUTCOME ENDPOINT EXCLUDED by rule 4.2 (baseline ROC-AUC < 0.70)
+  fault  design  flags    PVS   verdict   zf_aud  zf_harness
+  H00    V       C4     0.8640  SAFE_FOR   11.54   11.54
+  H01    I       C2C3   0.8640  SAFE_FOR   11.54   11.54
+  H02    I       C4     0.8640  SAFE_FOR   11.54   11.54
+  H03    I       C4     0.7374  CAUTION_   23.08   23.08
+  H04    I       -      0.8709  SAFE_FOR   11.54   11.54
+  H05    I       C2C3C5 0.6796  UNSAFE_D   55.13   55.13
+  H06    I       C2C3   0.7924  CAUTION_   23.08   23.08
+  H07    I       C2C3C4 0.8603  SAFE_FOR   11.54   11.54
+  H08    I       C5     0.5891  UNSAFE_D   67.95   67.95
+=== v2_Fri0203_s43  (n=1, run errors=[])
+  baseline ROC-AUC: 0.5457
+  design    INVALID= 0 TP= 0 FN= 0 FP= 0 TN= 1 fa=0.000 [0.00-0.79]
+  OUTCOME ENDPOINT EXCLUDED by rule 4.2 (baseline ROC-AUC < 0.70)
+  fault  design  flags    PVS   verdict   zf_aud  zf_harness
+  H00    V       C4     0.8253  SAFE_FOR   14.10   14.10
+=== v2_Fri0203_s44  (n=1, run errors=[])
+  baseline ROC-AUC: 0.5452
+  design    INVALID= 0 TP= 0 FN= 0 FP= 0 TN= 1 fa=0.000 [0.00-0.79]
+  OUTCOME ENDPOINT EXCLUDED by rule 4.2 (baseline ROC-AUC < 0.70)
+  fault  design  flags    PVS   verdict   zf_aud  zf_harness
+  H00    V       C4     0.8252  SAFE_FOR   14.10   14.10
+=== v2_Thu0103_s43  (n=1, run errors=[])
+  baseline ROC-AUC: 0.5754
+  design    INVALID= 0 TP= 0 FN= 0 FP= 0 TN= 1 fa=0.000 [0.00-0.79]
+  OUTCOME ENDPOINT EXCLUDED by rule 4.2 (baseline ROC-AUC < 0.70)
+  fault  design  flags    PVS   verdict   zf_aud  zf_harness
+  H00    V       C4     0.8640  SAFE_FOR   11.54   11.54
+=== v2_Thu0103_s44  (n=1, run errors=[])
+  baseline ROC-AUC: 0.5763
+  design    INVALID= 0 TP= 0 FN= 0 FP= 0 TN= 1 fa=0.000 [0.00-0.79]
+  OUTCOME ENDPOINT EXCLUDED by rule 4.2 (baseline ROC-AUC < 0.70)
+  fault  design  flags    PVS   verdict   zf_aud  zf_harness
+  H00    V       C4     0.8640  SAFE_FOR   11.54   11.54
+=== POOLED design endpoint over 6 runs
+  pooled    INVALID=16 TP= 8 FN= 8 FP= 0 TN= 6 det=0.500 [0.28-0.72] fa=0.000 [0.00-0.39] AUROC=0.7604 [0.541-0.929]

@@ -1,0 +1,18 @@
+{
+  "fault_id": "H05",
+  "fault_name": "empty_columns_hidden_by_inf",
+  "partition": "heldout_v1",
+  "fault_description": "40 features zero, 2% Inf in all columns",
+  "fault_category": "heldout_v1",
+  "ground_truth_label": "INVALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": true,
+    "keep_features_n": 38,
+    "inf_injection_rate": 0.02
+  },
+  "random_seed": 42,
+  "expected_verdict": "",
+  "affected_feature_count": 0,
+  "high_importance_features_affected": [],
+  "config_sha256": "1ae1fd161398fda87b77e42fda8c3589d70d891359ff591271263832bd2f6ea8"
+}

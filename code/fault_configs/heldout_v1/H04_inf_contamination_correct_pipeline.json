@@ -1,0 +1,17 @@
+{
+  "fault_id": "H04",
+  "fault_name": "inf_contamination_correct_pipeline",
+  "partition": "heldout_v1",
+  "fault_description": "2% Inf in a correct pipeline",
+  "fault_category": "heldout_v1",
+  "ground_truth_label": "INVALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": true,
+    "inf_injection_rate": 0.02
+  },
+  "random_seed": 42,
+  "expected_verdict": "",
+  "affected_feature_count": 0,
+  "high_importance_features_affected": [],
+  "config_sha256": "28bc4dbdd80b22c86419c0a8a603dbc3b4c61b9ea99031d7b7f924285bb3b386"
+}

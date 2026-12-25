@@ -1,8 +1,7 @@
 # NIDSAuditBench held-out evaluation: pre-registration record (v1)
 
-Status: DRAFT. It becomes binding only when every [FILL] below is completed
-and the file is committed (git commit hash recorded) BEFORE any held-out
-file is loaded.
+Status: BINDING. Committed and tagged heldout-v1-binding before any
+held-out file was loaded.
 
 ## 1. Purpose
 
@@ -19,7 +18,29 @@ Hash these files before any held-out run and record the output here:
         model_schema_manifest.json cicids2017_ids2018_mapping_manifest.json \
         network_rf_model.pkl
 
-    [FILL: paste hashes]
+    freeze timestamp (UTC): 2026-12-25T11:06:29Z
+    11b77ab3fce723a3ca248d99cf457479c4897710f574aca034e92da54de53146  code/cdivs.py
+    431d96baab4ae314ac1af23149f193a0f48d485cb60bcd6805a733ffef77f4cb  code/pipeline_auditor.py
+    807988558d92478864f614df19d4b9b36fda3456f741af0396ac54993604c6d2  code/pipeline_auditor_v2.py
+    43a5c34d0e4036edb90677f727d979309cc39b387f8c60d5363fec0b85e267db  code/fault_injector.py
+    7b8a775d6ffcbb58ae8020271523638356bce528a8a9a2a91dff302a03233a60  code/run_benchmark.py
+    1269cb7debdfcb6155f8ca25a05ef5748dbcb82e3a30c7743cfb2bb994009486  code/analyze_heldout.py
+    bd8bfbf019ef56bca67700aefd6d7f7cf21525fd05d7a072d8bbb49dd13b31da  code/run_heldout.sh
+    a12c44b0097bcb811e557147fce2a350135e3176fc2387c1ecb9d2e1f21b668a  manifests/cdivs_expert_weights.json
+    fa98216102296a76bfc0c0e73c253f922b83c7bcb3d4462e353d66da7a20efa9  manifests/model_schema_manifest.json
+    5e7128f58d89f9c2abcb238080f178320919c7a518c363beb6dbe733802f9dc9  manifests/cicids2017_ids2018_mapping_manifest.json
+    b79eb21fed8fe88bb3c22012ce29cdc36624e53e3fab01d6b3092c97989d9aec  code/fault_configs/heldout_v1/H00_correct_pipeline_heldout.json
+    d49f38ce5f8d2aa9c73f1a974697132211a61e3bf835b31d349284c02ae4fc31  code/fault_configs/heldout_v1/H01_wrong_units_10_features.json
+    cb37344792e47d6f34b4c1c4a49b9e99df7b866c2b62502a3eb8b802cbf690b9  code/fault_configs/heldout_v1/H02_sign_errors_nonnegative_features.json
+    d6c7a5bc3272c3e0bb90a2cf5fe19d3a108d375af54cbe36b1a0ed3032e32bb5  code/fault_configs/heldout_v1/H03_ten_all_nan_columns.json
+    dbbf49ff3d2282ad033de698b191ae5df07b6286dfddc5d63729358a329cd727  code/fault_configs/heldout_v1/H04_inf_contamination_correct_pipeline.json
+    88c255468668a43c8d4a49b789389f605999420437a1acfdd2dfa5c8e96586cb  code/fault_configs/heldout_v1/H05_empty_columns_hidden_by_inf.json
+    427918fddb4d175096ab323cc0d2f30c2732ba841818556961c35590b9ed0b64  code/fault_configs/heldout_v1/H06_partial_mapping_80pct.json
+    de7f1ba6786097623ebde8b87ec750f6a18ecff7e1668a3347f9d237a58b3558  code/fault_configs/heldout_v1/H07_two_extra_leading_columns_shift.json
+    f1f1427f5f816fe067465ad2d1e91836a6fb47d085307d40cba338e43122ca0b  code/fault_configs/heldout_v1/H08_no_mapping_plus_nan.json
+    f4debf92150ba9d9325c320197908cd0bf1735f38c1fc1bdefcb85462a4ce161  network_rf_model.pkl
+    d96f38e7496aba83475031e6fb8c6fdf1abf6aa1b71325a917798f3c7de93de1  Friday-02-03-2018_TrafficForML_CICFlowMeter.csv
+    b0534c5d7d8b41e03df71c6966c995d116a8ed28e61f377c8b14cdf5d28f4edf  Thursday-01-03-2018_TrafficForML_CICFlowMeter.csv
 
 Set "frozen_for_held_out_eval": true in cdivs_expert_weights.json BEFORE
 hashing it. Thresholds stay at 0.80 and 0.50; weights stay expert_v1.
@@ -107,7 +128,7 @@ same file. AUROC with -PVS as the score, with bootstrap intervals.
 
 ## 8. Run order
 
- 1. Finish sections 2-5, commit this file, record the commit hash: [FILL]
+ 1. Finish sections 2-5, commit this file, record the commit: see git tag heldout-v1-binding
  2. Implement the new injector parameters; hash the injector; commit.
  3. Run H00 only on both primary files; apply rule 4.2.
  4. Run H00-H09 on the primary files with auditor v1 and v2.

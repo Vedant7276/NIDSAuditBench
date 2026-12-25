@@ -20,5 +20,5 @@
     "MODERATE": 0.4,
     "HIGH": 0.0
   },
-  "frozen_for_held_out_eval": false
+  "frozen_for_held_out_eval": true
 }

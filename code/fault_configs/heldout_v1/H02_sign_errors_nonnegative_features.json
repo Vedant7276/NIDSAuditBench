@@ -1,0 +1,19 @@
+{
+  "fault_id": "H02",
+  "fault_name": "sign_errors_nonnegative_features",
+  "partition": "heldout_v1",
+  "fault_description": "5% of rows negated in 10 non-negative features",
+  "fault_category": "heldout_v1",
+  "ground_truth_label": "INVALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": true,
+    "sign_error_features_n": 10,
+    "sign_error_rate": 0.05,
+    "sign_error_seed": 13
+  },
+  "random_seed": 42,
+  "expected_verdict": "",
+  "affected_feature_count": 0,
+  "high_importance_features_affected": [],
+  "config_sha256": "cd6542c22b6cbbccbda40cd468fe3c25df4823064911a8b64702c02797d7e7e0"
+}

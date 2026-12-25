@@ -1,0 +1,28 @@
+{
+  "fault_id": "H01",
+  "fault_name": "wrong_units_10_features",
+  "partition": "heldout_v1",
+  "fault_description": "10 features scaled by 1e-3 (rng seed 7)",
+  "fault_category": "heldout_v1",
+  "ground_truth_label": "INVALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": true,
+    "magnitude_shift_features": {
+      "Bwd Avg Bulk Rate": 0.001,
+      "Fwd Packets/s": 0.001,
+      "Bwd Avg Bytes/Bulk": 0.001,
+      "Flow IAT Std": 0.001,
+      "Packet Length Std": 0.001,
+      "Bwd Packet Length Mean": 0.001,
+      "Bwd IAT Std": 0.001,
+      "Flow Packets/s": 0.001,
+      "Packet Length Mean": 0.001,
+      "Total Fwd Packets": 0.001
+    }
+  },
+  "random_seed": 42,
+  "expected_verdict": "",
+  "affected_feature_count": 0,
+  "high_importance_features_affected": [],
+  "config_sha256": "f7c6eee097028f009729a9e31138e30b67150550c0eaffb311bd314df551b59e"
+}

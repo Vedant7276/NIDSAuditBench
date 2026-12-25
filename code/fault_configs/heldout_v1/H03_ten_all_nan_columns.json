@@ -1,0 +1,18 @@
+{
+  "fault_id": "H03",
+  "fault_name": "ten_all_nan_columns",
+  "partition": "heldout_v1",
+  "fault_description": "10 features entirely NaN, correct mapping",
+  "fault_category": "heldout_v1",
+  "ground_truth_label": "INVALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": true,
+    "all_nan_features_n": 10,
+    "all_nan_seed": 11
+  },
+  "random_seed": 42,
+  "expected_verdict": "",
+  "affected_feature_count": 0,
+  "high_importance_features_affected": [],
+  "config_sha256": "9d838720c23dabee46b3a0dc20b03040d9dbd67f266ce346267b136689453f61"
+}

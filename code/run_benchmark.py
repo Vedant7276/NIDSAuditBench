@@ -285,6 +285,7 @@ def run_benchmark(
     output_dir:   str | Path,
     partitions:   list[str] | None = None,
     max_rows:     int = 20_000,
+    sample_seed:  int = 42,
 ) -> dict:
     """Run the full NIDSAuditBench benchmark."""
     out = Path(output_dir)
@@ -303,7 +304,7 @@ def run_benchmark(
     logger.info("Model loaded: %s features", schema["n_features"])
 
     # Load target data once
-    df_raw = load_ids2018(target_csv, max_rows)
+    df_raw = load_ids2018(target_csv, max_rows, seed=sample_seed)
     y_true = get_label(df_raw)
     logger.info("Target: %d rows, %d attacks (%.1f%%)",
                 len(df_raw), y_true.sum(), y_true.mean() * 100)
@@ -326,7 +327,7 @@ def run_benchmark(
                 len(fault_configs), partitions)
 
     # Run F00 baseline first
-    f00 = next((f for f in fault_configs if f["fault_id"] == "F00"), None)
+    f00 = next((f for f in fault_configs if f["fault_id"] in ("F00", "H00")), None)
     if f00 is None:
         logger.error("F00 (correct pipeline) not found — cannot compute deltas")
         baseline_metrics = None
@@ -454,6 +455,7 @@ if __name__ == "__main__":
     parser.add_argument("--partitions",   nargs="+",
                         default=["development", "validation"])
     parser.add_argument("--max-rows",     type=int, default=20_000)
+    parser.add_argument("--sample-seed",  type=int, default=42)
     args = parser.parse_args()
 
     run_benchmark(
@@ -466,4 +468,5 @@ if __name__ == "__main__":
         output_dir   = args.output_dir,
         partitions   = args.partitions,
         max_rows     = args.max_rows,
+        sample_seed  = args.sample_seed,
     )

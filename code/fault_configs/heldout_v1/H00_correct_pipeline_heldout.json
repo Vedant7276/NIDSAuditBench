@@ -1,0 +1,21 @@
+{
+  "fault_id": "H00",
+  "fault_name": "correct_pipeline_heldout",
+  "partition": "heldout_v1",
+  "fault_description": "Correct pipeline: column mapping applied, correct scaler, clean data.",
+  "fault_category": "baseline",
+  "expected_verdict": "SAFE_FOR_INFERENCE",
+  "expected_reason_codes": [],
+  "ground_truth_label": "VALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": true,
+    "apply_scaling": false,
+    "nan_injection_rate": 0.0,
+    "inf_injection_rate": 0.0,
+    "permute_columns": false
+  },
+  "affected_feature_count": 0,
+  "high_importance_features_affected": [],
+  "random_seed": 42,
+  "config_sha256": "4d0f9810c4ea89e959fed9ad17a55670e1a70caae4cba9236f55ed842366cd08"
+}

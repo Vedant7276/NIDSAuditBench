@@ -1,0 +1,21 @@
+{
+  "fault_id": "H07",
+  "fault_name": "two_extra_leading_columns_shift",
+  "partition": "heldout_v1",
+  "fault_description": "Protocol and Dst Port inserted at 0, trimmed, renamed",
+  "fault_category": "heldout_v1",
+  "ground_truth_label": "INVALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": true,
+    "inject_extra_features": [
+      "Protocol",
+      "Dst Port"
+    ],
+    "inject_position": 0
+  },
+  "random_seed": 42,
+  "expected_verdict": "",
+  "affected_feature_count": 0,
+  "high_importance_features_affected": [],
+  "config_sha256": "2da51e7ce32a7dc85f326b43f2d58b1d5da2aeb6e2a92f61b29b3bc69ff017dd"
+}

@@ -196,6 +196,30 @@ def inject_fault(df_raw: pd.DataFrame,
                 df_aligned[col] = 0.0
         logger.info("Dropped (zeroed) %d features: %s...", len(drop_cols), drop_cols[:3])
 
+    # -- Step 4b: held-out v1 faults (H02 sign errors, H03 all-NaN columns) --
+    _sn = int(params.get("sign_error_features_n", 0))
+    if _sn > 0:
+        _rs = np.random.RandomState(int(params.get("sign_error_seed", 13)))
+        _nonneg = []
+        for _f in feat_names:
+            if _f in df_aligned.columns:
+                _v = pd.to_numeric(df_aligned[_f], errors="coerce").dropna()
+                if len(_v) > 0 and _v.ge(0).all() and _v.gt(0).any():
+                    _nonneg.append(_f)
+        _pick = _rs.choice(_nonneg, min(_sn, len(_nonneg)), replace=False).tolist()
+        _rate = float(params.get("sign_error_rate", 0.05))
+        for _c in _pick:
+            _m = _rs.rand(len(df_aligned)) < _rate
+            df_aligned.loc[_m, _c] = -pd.to_numeric(df_aligned.loc[_m, _c], errors="coerce")
+        logger.info("Sign errors in %d features", len(_pick))
+    _an = int(params.get("all_nan_features_n", 0))
+    if _an > 0:
+        _ra = np.random.RandomState(int(params.get("all_nan_seed", 11)))
+        _cand = [_f for _f in feat_names if _f in df_aligned.columns]
+        for _c in _ra.choice(_cand, _an, replace=False).tolist():
+            df_aligned[_c] = np.nan
+        logger.info("Set %d features to all-NaN", _an)
+
     # Harness ground truth: model features that are all-zero right after mapping/dropping,
     # i.e. before any NaN/Inf/shift/corruption is applied.
     harness_zero_cols = [f for f in feat_names if f in df_aligned.columns
@@ -310,6 +334,21 @@ def inject_fault(df_raw: pd.DataFrame,
         df_aligned.columns = feat_names
         logger.info("Injected extra feature '%s' at position %d, trimmed to 78",
                     extra_feat, pos)
+
+    _extra = params.get("inject_extra_features")
+    if _extra:
+        _pos = int(params.get("inject_position", 0))
+        _new = df_aligned.copy()
+        for _i, _name in enumerate(_extra):
+            if _name in df_raw.columns:
+                _arr = pd.to_numeric(df_raw[_name], errors="coerce").fillna(0).values
+            else:
+                _arr = np.zeros(len(_new))
+            _new.insert(_pos + _i, "__extra_%d" % _i, _arr)
+        _new = _new.iloc[:, :len(feat_names)]
+        _new.columns = feat_names
+        df_aligned = _new
+        logger.info("Inserted %d extra leading columns, trimmed to %d", len(_extra), len(feat_names))
 
     n_zero = sum(1 for f in feat_names
                  if f in df_aligned.columns

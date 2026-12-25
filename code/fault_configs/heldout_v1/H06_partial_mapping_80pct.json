@@ -1,0 +1,17 @@
+{
+  "fault_id": "H06",
+  "fault_name": "partial_mapping_80pct",
+  "partition": "heldout_v1",
+  "fault_description": "80% of columns correctly mapped",
+  "fault_category": "heldout_v1",
+  "ground_truth_label": "INVALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": "partial",
+    "mapping_completeness_pct": 80.0
+  },
+  "random_seed": 42,
+  "expected_verdict": "",
+  "affected_feature_count": 0,
+  "high_importance_features_affected": [],
+  "config_sha256": "980c47e91136329eaff78d207d59dd1db81c884e0f37cde52b01d4458cf58529"
+}

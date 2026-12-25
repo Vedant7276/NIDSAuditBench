@@ -1,0 +1,17 @@
+{
+  "fault_id": "H08",
+  "fault_name": "no_mapping_plus_nan",
+  "partition": "heldout_v1",
+  "fault_description": "no mapping and 5% NaN",
+  "fault_category": "heldout_v1",
+  "ground_truth_label": "INVALID_PIPELINE",
+  "injector_params": {
+    "apply_mapping": false,
+    "nan_injection_rate": 0.05
+  },
+  "random_seed": 42,
+  "expected_verdict": "",
+  "affected_feature_count": 0,
+  "high_importance_features_affected": [],
+  "config_sha256": "4425df720bd216a92452e7740e72d3ad63bd4396908b4cd101b9a6d434363056"
+}

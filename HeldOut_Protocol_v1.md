@@ -63,14 +63,23 @@ committed and BEFORE any held-out run; the injector is hashed too.
   H01  wrong units: 10 features (rng seed 7, chosen once)     I       existing (magnitude_shift, factor 1e-3)
   H02  sign errors: 5% of rows negated in 10 non-negative     I       NEW parameter
        count/duration features
-  H03  truncated file: first 10% of rows only                 I       NEW parameter
-  H04  duplicated rows: 50% of rows duplicated                I       NEW parameter
+  H03  ten columns entirely NaN (10 features, rng seed 11,     I       NEW parameter
+       chosen once), correct mapping
+  H04  2% Inf injected into a correct pipeline                I       existing (inf_injection_rate 0.02)
   H05  empty columns hidden by Inf: 40 features set to 0,     I       existing (keep_features_n=38) + Inf 2%
        2% Inf injected into them
   H06  partial mapping, 80% of columns correctly mapped       I       existing
   H07  extra column at position 0, trimmed, renamed (shift 2) I       NEW parameter (F14 variant)
   H08  no mapping + 5% NaN                                    I       existing (F01 + NaN)
-  H09  baseline with sampling seed 43                         V       existing
+  H09  baseline on two extra samples (sampling seeds 43, 44)   V       new --sample-seed option
+
+H09 consists of two additional runs of H00 on independent samples of the
+same file; each counts as a design-valid configuration, so each file has
+three distinct design-valid cases (seeds 42, 43, 44).
+
+Row-level faults (truncated files, duplicated rows) are outside the
+auditor's design scope, which checks columns and values; they are not
+evaluated and are listed as a limitation.
 
 H05 is a test of auditor v2 (the repair), not a blind test of v1:
 the v1 weakness is already known.

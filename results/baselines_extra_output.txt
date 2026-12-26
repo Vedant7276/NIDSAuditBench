@@ -1,0 +1,59 @@
+=== DEVELOPMENT (exploratory additions)
+
+Wednesday-14-02 | design endpoint
+  S2 contract    det  7/18 =  38.9% (20-61) | false alarms  0/ 6
+  R              det 15/18 =  83.3% (61-94) | false alarms  0/ 6
+  CDIVS          det 13/18 =  72.2% (49-88) | false alarms  0/ 6
+  R or CDIVS     det 16/18 =  88.9% (67-97) | false alarms  0/ 6
+  R or S2        det 15/18 =  83.3% (61-94) | false alarms  0/ 6
+ outcome endpoint
+  S2 contract    det  7/ 9 =  77.8% (45-94) | false alarms  0/15
+  R              det  9/ 9 = 100.0% (70-100) | false alarms  6/15
+  CDIVS          det  8/ 9 =  88.9% (56-98) | false alarms  5/15
+  R or CDIVS     det  9/ 9 = 100.0% (70-100) | false alarms  7/15
+  R or S2        det  9/ 9 = 100.0% (70-100) | false alarms  6/15
+  missed by R or CDIVS: ['F16', 'N03']
+
+Thursday-15-02 | design endpoint
+  S2 contract    det  7/18 =  38.9% (20-61) | false alarms  0/ 6
+  R              det 17/18 =  94.4% (74-99) | false alarms  0/ 6
+  CDIVS          det 11/18 =  61.1% (39-80) | false alarms  0/ 6
+  R or CDIVS     det 18/18 = 100.0% (82-100) | false alarms  0/ 6
+  R or S2        det 17/18 =  94.4% (74-99) | false alarms  0/ 6
+ outcome endpoint
+  S2 contract    det  7/12 =  58.3% (32-81) | false alarms  0/12
+  R              det 12/12 = 100.0% (76-100) | false alarms  5/12
+  CDIVS          det 10/12 =  83.3% (55-95) | false alarms  1/12
+  R or CDIVS     det 12/12 = 100.0% (76-100) | false alarms  6/12
+  R or S2        det 12/12 = 100.0% (76-100) | false alarms  5/12
+  missed by R or CDIVS: []
+
+Friday-16-02 | design endpoint
+  S2 contract    det  7/18 =  38.9% (20-61) | false alarms  0/ 6
+  R              det 13/18 =  72.2% (49-88) | false alarms  0/ 6
+  CDIVS          det 12/18 =  66.7% (44-84) | false alarms  0/ 6
+  R or CDIVS     det 15/18 =  83.3% (61-94) | false alarms  0/ 6
+  R or S2        det 13/18 =  72.2% (49-88) | false alarms  0/ 6
+ outcome endpoint
+  S2 contract    det  7/14 =  50.0% (27-73) | false alarms  0/10
+  R              det 11/14 =  78.6% (52-92) | false alarms  2/10
+  CDIVS          det 11/14 =  78.6% (52-92) | false alarms  1/10
+  R or CDIVS     det 12/14 =  85.7% (60-96) | false alarms  3/10
+  R or S2        det 11/14 =  78.6% (52-92) | false alarms  2/10
+  missed by R or CDIVS: ['F10', 'F16', 'N03']
+
+=== HELD-OUT (exploratory, report-only)
+
+POOLED v1 (16 pairs = 8 configurations x 2 files, not independent)
+  S2 contract    det  8/16 =  50.0% (28-72) | false alarms  0/ 2
+  R              det 14/16 =  87.5% (64-97) | false alarms  0/ 2
+  CDIVS          det  6/16 =  37.5% (18-61) | false alarms  0/ 2
+  R or CDIVS     det 14/16 =  87.5% (64-97) | false alarms  0/ 2
+  R or S2        det 14/16 =  87.5% (64-97) | false alarms  0/ 2
+
+POOLED v2 (16 pairs = 8 configurations x 2 files, not independent)
+  S2 contract    det  8/16 =  50.0% (28-72) | false alarms  0/ 2
+  R              det 14/16 =  87.5% (64-97) | false alarms  0/ 2
+  CDIVS          det  8/16 =  50.0% (28-72) | false alarms  0/ 2
+  R or CDIVS     det 14/16 =  87.5% (64-97) | false alarms  0/ 2
+  R or S2        det 14/16 =  87.5% (64-97) | false alarms  0/ 2

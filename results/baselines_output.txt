@@ -1,0 +1,135 @@
+=== DEVELOPMENT (design labels as in the paper; N02 valid)
+
+Wednesday-14-02 | correct pipeline flagged by: ['D  schema+range+drift']
+ design endpoint
+  S  schema-only             det  1/18 =   5.6% ( 1-26) | false alarms  0/ 6
+  R  schema+range            det 15/18 =  83.3% (61-94) | false alarms  0/ 6
+  D  schema+range+drift      det 18/18 = 100.0% (82-100) | false alarms  6/ 6
+  CDIVS                      det 13/18 =  72.2% (49-88) | false alarms  0/ 6
+ outcome endpoint
+  S  schema-only             det  1/ 9 =  11.1% ( 2-44) | false alarms  0/15
+  R  schema+range            det  9/ 9 = 100.0% (70-100) | false alarms  6/15
+  D  schema+range+drift      det  9/ 9 = 100.0% (70-100) | false alarms 15/15
+  CDIVS                      det  8/ 9 =  88.9% (56-98) | false alarms  5/15
+  design-invalid caught by CDIVS only vs S  schema-only        : ['F01', 'F02', 'F03', 'F09', 'F10', 'F11', 'F15', 'F17', 'F18', 'F19', 'F20', 'N01'] | by S only: []
+  design-invalid caught by CDIVS only vs R  schema+range       : ['F03'] | by R only: ['F12', 'F13', 'F14']
+  design-invalid caught by CDIVS only vs D  schema+range+drift : [] | by D only: ['F12', 'F13', 'F14', 'F16', 'N03']
+ sensitivity (design det / false alarms)
+   R oor>1%                 17/18  FA 0/6
+   R oor>5%                 15/18  FA 0/6
+   R oor>20%                15/18  FA 0/6
+   D KS>0.2 share>=5%       18/18  FA 6/6
+   D KS>0.2 share>=10%      18/18  FA 6/6
+   D KS>0.2 share>=25%      18/18  FA 6/6
+   D KS>0.3 share>=5%       18/18  FA 6/6
+   D KS>0.3 share>=10%      18/18  FA 6/6
+   D KS>0.3 share>=25%      18/18  FA 6/6
+   D KS>0.5 share>=5%       15/18  FA 0/6
+   D KS>0.5 share>=10%      15/18  FA 0/6
+   D KS>0.5 share>=25%      15/18  FA 0/6
+
+Thursday-15-02 | correct pipeline flagged by: ['D  schema+range+drift']
+ design endpoint
+  S  schema-only             det  1/18 =   5.6% ( 1-26) | false alarms  0/ 6
+  R  schema+range            det 17/18 =  94.4% (74-99) | false alarms  0/ 6
+  D  schema+range+drift      det 18/18 = 100.0% (82-100) | false alarms  6/ 6
+  CDIVS                      det 11/18 =  61.1% (39-80) | false alarms  0/ 6
+ outcome endpoint
+  S  schema-only             det  1/12 =   8.3% ( 1-35) | false alarms  0/12
+  R  schema+range            det 12/12 = 100.0% (76-100) | false alarms  5/12
+  D  schema+range+drift      det 12/12 = 100.0% (76-100) | false alarms 12/12
+  CDIVS                      det 10/12 =  83.3% (55-95) | false alarms  1/12
+  design-invalid caught by CDIVS only vs S  schema-only        : ['F01', 'F02', 'F03', 'F09', 'F11', 'F15', 'F17', 'F18', 'F19', 'N01'] | by S only: []
+  design-invalid caught by CDIVS only vs R  schema+range       : ['F03'] | by R only: ['F10', 'F12', 'F13', 'F14', 'F16', 'F20', 'N03']
+  design-invalid caught by CDIVS only vs D  schema+range+drift : [] | by D only: ['F10', 'F12', 'F13', 'F14', 'F16', 'F20', 'N03']
+ sensitivity (design det / false alarms)
+   R oor>1%                 17/18  FA 0/6
+   R oor>5%                 17/18  FA 0/6
+   R oor>20%                14/18  FA 0/6
+   D KS>0.2 share>=5%       18/18  FA 6/6
+   D KS>0.2 share>=10%      18/18  FA 6/6
+   D KS>0.2 share>=25%      18/18  FA 6/6
+   D KS>0.3 share>=5%       18/18  FA 6/6
+   D KS>0.3 share>=10%      18/18  FA 6/6
+   D KS>0.3 share>=25%      17/18  FA 0/6
+   D KS>0.5 share>=5%       17/18  FA 0/6
+   D KS>0.5 share>=10%      17/18  FA 0/6
+   D KS>0.5 share>=25%      17/18  FA 0/6
+
+Friday-16-02 | correct pipeline flagged by: ['D  schema+range+drift']
+ design endpoint
+  S  schema-only             det  1/18 =   5.6% ( 1-26) | false alarms  0/ 6
+  R  schema+range            det 13/18 =  72.2% (49-88) | false alarms  0/ 6
+  D  schema+range+drift      det 18/18 = 100.0% (82-100) | false alarms  6/ 6
+  CDIVS                      det 12/18 =  66.7% (44-84) | false alarms  0/ 6
+ outcome endpoint
+  S  schema-only             det  1/14 =   7.1% ( 1-31) | false alarms  0/10
+  R  schema+range            det 11/14 =  78.6% (52-92) | false alarms  2/10
+  D  schema+range+drift      det 14/14 = 100.0% (78-100) | false alarms 10/10
+  CDIVS                      det 11/14 =  78.6% (52-92) | false alarms  1/10
+  design-invalid caught by CDIVS only vs S  schema-only        : ['F01', 'F02', 'F03', 'F09', 'F11', 'F14', 'F15', 'F17', 'F18', 'F19', 'N01'] | by S only: []
+  design-invalid caught by CDIVS only vs R  schema+range       : ['F03', 'F17'] | by R only: ['F12', 'F13', 'F20']
+  design-invalid caught by CDIVS only vs D  schema+range+drift : [] | by D only: ['F10', 'F12', 'F13', 'F16', 'F20', 'N03']
+ sensitivity (design det / false alarms)
+   R oor>1%                 13/18  FA 0/6
+   R oor>5%                 13/18  FA 0/6
+   R oor>20%                11/18  FA 0/6
+   D KS>0.2 share>=5%       18/18  FA 6/6
+   D KS>0.2 share>=10%      18/18  FA 6/6
+   D KS>0.2 share>=25%      18/18  FA 6/6
+   D KS>0.3 share>=5%       18/18  FA 6/6
+   D KS>0.3 share>=10%      18/18  FA 6/6
+   D KS>0.3 share>=25%      18/18  FA 6/6
+   D KS>0.5 share>=5%       18/18  FA 6/6
+   D KS>0.5 share>=10%      17/18  FA 0/6
+   D KS>0.5 share>=25%      14/18  FA 0/6
+
+=== HELD-OUT (design endpoint only; report-only)
+
+Fri0203 v1
+  S  schema-only             det  0/ 8 =   0.0% ( 0-32) | false alarms  0/ 1
+  R  schema+range            det  7/ 8 =  87.5% (53-98) | false alarms  0/ 1
+  D  schema+range+drift      det  8/ 8 = 100.0% (68-100) | false alarms  1/ 1
+  CDIVS                      det  3/ 8 =  37.5% (14-69) | false alarms  0/ 1
+  caught by CDIVS only vs S  schema-only        : ['H03', 'H06', 'H08'] | by S only: []
+  caught by CDIVS only vs R  schema+range       : [] | by R only: ['H01', 'H04', 'H05', 'H07']
+  caught by CDIVS only vs D  schema+range+drift : [] | by D only: ['H01', 'H02', 'H04', 'H05', 'H07']
+
+Fri0203 v2
+  S  schema-only             det  0/ 8 =   0.0% ( 0-32) | false alarms  0/ 1
+  R  schema+range            det  7/ 8 =  87.5% (53-98) | false alarms  0/ 1
+  D  schema+range+drift      det  8/ 8 = 100.0% (68-100) | false alarms  1/ 1
+  CDIVS                      det  4/ 8 =  50.0% (22-78) | false alarms  0/ 1
+  caught by CDIVS only vs S  schema-only        : ['H03', 'H05', 'H06', 'H08'] | by S only: []
+  caught by CDIVS only vs R  schema+range       : [] | by R only: ['H01', 'H04', 'H07']
+  caught by CDIVS only vs D  schema+range+drift : [] | by D only: ['H01', 'H02', 'H04', 'H07']
+
+Thu0103 v1
+  S  schema-only             det  0/ 8 =   0.0% ( 0-32) | false alarms  0/ 1
+  R  schema+range            det  7/ 8 =  87.5% (53-98) | false alarms  0/ 1
+  D  schema+range+drift      det  7/ 8 =  87.5% (53-98) | false alarms  0/ 1
+  CDIVS                      det  3/ 8 =  37.5% (14-69) | false alarms  0/ 1
+  caught by CDIVS only vs S  schema-only        : ['H03', 'H06', 'H08'] | by S only: []
+  caught by CDIVS only vs R  schema+range       : [] | by R only: ['H01', 'H04', 'H05', 'H07']
+  caught by CDIVS only vs D  schema+range+drift : [] | by D only: ['H01', 'H04', 'H05', 'H07']
+
+Thu0103 v2
+  S  schema-only             det  0/ 8 =   0.0% ( 0-32) | false alarms  0/ 1
+  R  schema+range            det  7/ 8 =  87.5% (53-98) | false alarms  0/ 1
+  D  schema+range+drift      det  7/ 8 =  87.5% (53-98) | false alarms  0/ 1
+  CDIVS                      det  4/ 8 =  50.0% (22-78) | false alarms  0/ 1
+  caught by CDIVS only vs S  schema-only        : ['H03', 'H05', 'H06', 'H08'] | by S only: []
+  caught by CDIVS only vs R  schema+range       : [] | by R only: ['H01', 'H04', 'H07']
+  caught by CDIVS only vs D  schema+range+drift : [] | by D only: ['H01', 'H04', 'H07']
+
+POOLED held-out, CDIVS v1 (16 pairs = 8 configurations x 2 files, not independent)
+  S  schema-only             det  0/16 =   0.0% ( 0-19) | false alarms  0/ 2
+  R  schema+range            det 14/16 =  87.5% (64-97) | false alarms  0/ 2
+  D  schema+range+drift      det 15/16 =  93.8% (72-99) | false alarms  1/ 2
+  CDIVS                      det  6/16 =  37.5% (18-61) | false alarms  0/ 2
+
+POOLED held-out, CDIVS v2 (16 pairs = 8 configurations x 2 files, not independent)
+  S  schema-only             det  0/16 =   0.0% ( 0-19) | false alarms  0/ 2
+  R  schema+range            det 14/16 =  87.5% (64-97) | false alarms  0/ 2
+  D  schema+range+drift      det 15/16 =  93.8% (72-99) | false alarms  1/ 2
+  CDIVS                      det  8/16 =  50.0% (28-72) | false alarms  0/ 2

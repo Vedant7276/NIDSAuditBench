@@ -1,0 +1,18 @@
+
+== DEVELOPMENT (N02 relabelled valid)
+  Friday-16-02           kept     design TP=12 FN=6 FP=0 TN=6 | outcome TP=11 FN=3 FP=1 TN=9
+  Friday-16-02           removed  design TP=8 FN=10 FP=0 TN=6 | outcome TP=7 FN=7 FP=1 TN=9 | lost=['F09', 'F14', 'F17', 'F18']
+  Thursday-15-02         kept     design TP=11 FN=7 FP=0 TN=6 | outcome TP=10 FN=2 FP=1 TN=11
+  Thursday-15-02         removed  design TP=9 FN=9 FP=0 TN=6 | outcome TP=8 FN=4 FP=1 TN=11 | lost=['F09', 'F18']
+  Wednesday-14-02        kept     design TP=13 FN=5 FP=0 TN=6 | outcome TP=8 FN=1 FP=5 TN=10
+  Wednesday-14-02        removed  design TP=9 FN=9 FP=0 TN=6 | outcome TP=7 FN=2 FP=2 TN=13 | lost=['F09', 'F10', 'F18', 'F20']
+
+== HELD-OUT design endpoint
+  v1_Fri0203             kept     design TP=3 FN=5 FP=0 TN=1
+  v1_Fri0203             removed  design TP=2 FN=6 FP=0 TN=1 | lost=['H06']
+  v1_Thu0103             kept     design TP=3 FN=5 FP=0 TN=1
+  v1_Thu0103             removed  design TP=2 FN=6 FP=0 TN=1 | lost=['H06']
+  v2_Fri0203             kept     design TP=4 FN=4 FP=0 TN=1
+  v2_Fri0203             removed  design TP=3 FN=5 FP=0 TN=1 | lost=['H06']
+  v2_Thu0103             kept     design TP=4 FN=4 FP=0 TN=1
+  v2_Thu0103             removed  design TP=3 FN=5 FP=0 TN=1 | lost=['H06']

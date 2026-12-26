@@ -1,0 +1,9 @@
+DEGRADATION-ONLY SET (C1-C4 fired, C5 and E not fired), development files
+  Friday-16-02 n=7  flagged as published=4  flagged with G3/G4 removed=1  lost=['F09', 'F14', 'F17']
+             set=['F09', 'F12', 'F14', 'F16', 'F17', 'F19', 'N03']
+  Thursday-15-02 n=5  flagged as published=3  flagged with G3/G4 removed=2  lost=['F09']
+             set=['F09', 'F12', 'F14', 'F17', 'F19']
+  Wednesday-14-02 n=2  flagged as published=1  flagged with G3/G4 removed=1  lost=[]
+             set=['F14', 'F17']
+  pooled: n=14  published=8  without G3/G4=4
+  (paper: 7/4 Fri-16, 5/3 Thu-15, 2/1 Wed-14, pooled 14 / 8)

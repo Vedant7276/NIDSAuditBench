@@ -1,0 +1,154 @@
+# NIDSAuditBench
+
+A fault-injection benchmark and input-integrity auditor (CDIVS, Cross-Domain
+Input Validation System) for cross-domain network intrusion detection:
+a Random Forest trained on CICIDS2017 and evaluated on CSE-CIC-IDS2018.
+
+This repository accompanies the manuscript "NIDSAuditBench: A Fault-Injection
+Benchmark and Input-Integrity Auditor for Cross-Domain Network Intrusion
+Detection" (draft; not yet submitted). It is **not yet public**; the public
+URL will be added here once it exists.
+
+## 1. Objectives
+
+1. A benchmark of 24 pipeline configurations (one correct baseline, 18
+   design-invalid configurations, 5 design-valid controls), each with two
+   labels: a *design* label (is the model input expected to change under the
+   declared pipeline contract?) and an *outcome* label (did operation change
+   on a given traffic file?).
+2. CDIVS, a deterministic auditor that scores a candidate input file from five
+   components (weighted into the Pipeline Validity Score, PVS) plus a hard
+   zero-fill override. One component (check G, sub-checks G3 and G4) queries
+   the model on a sample of the input, so CDIVS is not prediction-independent.
+3. A pre-registered held-out evaluation (eight new fault configurations, two
+   further files), reported including its failures, and a comparison with
+   schema, range and drift validators built from CICIDS2017.
+
+The manuscript is the authority for definitions and claims; this README only
+describes how the repository supports them.
+
+## 2. Data and model (not included)
+
+| Item | Where it comes from | Check |
+|---|---|---|
+| CSE-CIC-IDS2018 day files (Wed-14-02, Thu-15-02, Fri-16-02 development; Fri-02-03, Thu-01-03 held-out; Wed-21-02 and Wed-28-02 correct pipeline only) | Canadian Institute for Cybersecurity | not redistributed |
+| CICIDS2017 `MachineLearningCVE` CSVs | Canadian Institute for Cybersecurity | used only by `code/build_reference.py` |
+| Random Forest `network_rf_model.pkl` (200 trees) | trained by the author's `train_network_classifier.py` (not in this repository) | SHA-256 in `model_sha256.txt` |
+
+Sampling: 10,000 benign + 10,000 attack flows per file, seed 42.
+Environment: see `python_version.txt`, `requirements_minimal.txt`,
+`requirements_freeze.txt`.
+
+## 3. Repository layout
+
+```
+code/                     auditor, injector, benchmark runner, analysis scripts
+  cdivs.py                PVS computation and tiers
+  pipeline_auditor.py     auditor v1 (frozen before the held-out run)
+  pipeline_auditor_v2.py  auditor v2 (non-finite values ignored in the zero-fill test)
+  fault_injector.py       fault injection
+  run_benchmark.py        runs injector, auditor and model per configuration
+  run_heldout.sh          held-out stages (baseline, full)
+  run_baselines.py/.sh    baseline validators (S, R, D, S2) on the aligned frame
+  build_reference.py      CICIDS2017 training-split reference statistics
+  analyze_v2.py           development tables and ledger
+  analyze_design.py       design endpoint, N02 relabel, label sensitivity
+  analyze_heldout.py      held-out tables
+  analyze_baselines*.py   baseline comparison
+  ablate_check_g.py       G3/G4 removed, thresholds unchanged
+  ablate_degradation_only.py  degradation-only set with and without G3/G4
+  make_heldout.py, patch_seed.py   one-off patches applied before the freeze
+  freeze_eval_config.py   freeze helper from an earlier phase
+  test_auditor.py         unit tests for the auditor
+  fault_configs/          see code/fault_configs/README.md
+manifests/                schema manifest, mapping manifest, expert weights,
+                          reference statistics (CICIDS2017 training split)
+results/                  ledger_v2.csv, development outputs (out_full_*),
+                          baselines/, ablation and baseline outputs
+results_heldout/          held-out run 1 (kept; H04 and H05 failed, see log)
+results_heldout_run2/     held-out run 2 (reported results)
+HeldOut_Protocol_v1.md    pre-registered protocol
+HELDOUT_LOG.md            append-only run log
+FREEZE_HASHES.txt         SHA-256 hashes of the frozen held-out components
+```
+
+Git tags: `dev-bundle-v2` (development bundle), `heldout-v1-binding` (freeze
+before any held-out file was loaded), `heldout-v1-fix1` (injector fix, see log).
+
+## 4. Reproducing the tables
+
+**From the stored outputs (no data or model needed).**
+
+```
+cd results
+python ../code/analyze_design.py            # design endpoint, label sensitivity
+python ../code/ablate_check_g.py            # G3/G4 removed (development and held-out)
+python ../code/ablate_degradation_only.py   # degradation-only set, 8 of 14 vs 4 of 14
+cd ..
+python code/analyze_heldout.py results_heldout_run2/v1_Fri0203 results_heldout_run2/v1_Thu0103
+python code/analyze_heldout.py results_heldout_run2/v2_Fri0203 results_heldout_run2/v2_Thu0103
+python code/analyze_baselines.py
+python code/analyze_baselines_extra.py
+```
+
+`analyze_heldout.py` takes run directories as arguments and pools them; its
+stored outputs are `results_heldout_run2/results_v1.txt` and `results_v2.txt`.
+`analyze_baselines.py` and `analyze_baselines_extra.py` take no arguments and
+read `results/baselines/` and `results/out_full_*`; they set the repository
+path to `~/nids_audit_bundle_v2` at the top of the file (variable `B`), which
+must be edited if the repository is cloned elsewhere. Stored text outputs for
+comparison: `results/g_ablation_output.txt`, `results/degradation_only_output.txt`,
+`results/baselines_output.txt`, `results/baselines_extra_output.txt`,
+`results/final_numbers.txt`; the development ledger is `results/ledger_v2.csv`.
+
+**Re-running the injection and model runs.** This needs the IDS2018 CSVs, the
+model pickle matching `model_sha256.txt`, and the author's original directory
+layout: `run_heldout.sh` and `run_baselines.sh` contain absolute paths to the
+author's machine (`$HOME/Desktop/Desktop/ICTDS 2/...`) and run from directories
+`~/nids_run` (auditor v1) and `~/nids_run_v2` (auditor v2) that hold the code
+as the `auditor` package. The repository does not yet include a portable
+launcher; adapting the paths in those scripts is required.
+
+## 5. Results (development: three files; held-out: two files)
+
+Numbers are those of the manuscript; consult it for definitions and intervals.
+
+- Design endpoint: CDIVS detects 13, 11 and 12 of 18 design-invalid
+  configurations (Wed-14, Thu-15, Fri-16; 72.2%, 61.1%, 66.7%), 0 of 6
+  false alarms.
+- With G3 and G4 removed: 9, 9 and 8 of 18.
+- Held-out (pre-registered): 37.5% per file for v1 and 50% for v2, no false
+  alarm on six samples of the correct pipeline. The outcome endpoint could
+  not be evaluated (correct-pipeline ROC-AUC 0.49 to 0.58).
+- A range check learned from CICIDS2017 detects 83.3%, 94.4% and 72.2% on the
+  development files and 87.5% (14 of 16) on the held-out files, more than
+  CDIVS; a drift test flags the correct pipeline.
+- Degradation-only cases flagged: 8 of 14, and 4 of 14 without G3 and G4.
+
+## 6. Limitations
+
+One model, one dataset pair, three development files of one week; the files
+share the same injected faults and are not independent replicates. The
+development benchmark was not frozen in advance, so its results are
+optimistic; the held-out set is small. The model-querying check G affects part
+of the detection. The weights of PVS are hand-assigned. The baseline
+validators were specified after the held-out run, and S2 and the R-or-CDIVS
+union are post hoc. See Section VI of the manuscript.
+
+## 7. Provenance notes
+
+- Three benchmark definitions changed after first results (F18 definition, N02
+  relabelled design-valid, outcome condition C5 uses a harness-side count); the
+  ledger keeps `design_label_original` next to the primary `design_label`.
+- Held-out run 1 failed for H04 and H05 (Inf written into integer columns); the
+  failure, the fix and run 2 are documented in `HELDOUT_LOG.md`. Run 1 outputs
+  are retained.
+- Legacy names remain in two configuration files: F14 ("feature leakage") and
+  F17 ("prediction probability collapse"); the manuscript states the actual
+  mechanisms. Configuration files were left unchanged because their hashes are
+  recorded.
+
+## 8. Status and licence
+
+Repository not yet public. Licence: not yet chosen. Citation: manuscript in
+preparation.

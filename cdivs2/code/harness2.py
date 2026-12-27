@@ -1,0 +1,181 @@
+"""CDIVS 2.0 positional harness (protocol v1.5, Sections 2, 3, 8).
+Differences from the first benchmark's run_one_fault, and nothing else:
+  * model input = faulty aligned frame passed POSITIONALLY (names ignored);
+  * one decision threshold per model (passed in, not read from the harness constant);
+  * M2 has a scaler stage (K14: no scaler, K15: scaler refit on the evaluated frame);
+  * extra validator inputs are stored in each result.
+Auditor code is imported unchanged from --auditor-dir (a run directory)."""
+import argparse, json, os, sys, time, warnings
+import numpy as np, pandas as pd, joblib
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import faults2
+from models2 import M2Deployed
+
+DEV_FILE_PREFIXES = ("Wednesday-14-02-2018", "Thursday-15-02-2018", "Friday-16-02-2018")
+FREEZE_FILE = os.path.join(HERE, "..", "FREEZE_HASHES_V2.txt")
+ROOT = os.path.expanduser("~/Desktop/Desktop/ICTDS 2")
+P2 = ROOT + "/research_archive/NIDSAuditBench-Phase2-20261002"
+DEFAULTS = dict(
+    rf_pkl=ROOT + "/Code/network_v2/network_rf_model.pkl",
+    mapping=P2 + "/cicids2017_ids2018_mapping_manifest.json",
+    schema=P2 + "/model_schema_manifest.json",
+    weights=P2 + "/cdivs_expert_weights.json",
+    reference=os.path.expanduser("~/nids_audit_bundle_v2/manifests/reference_stats_cicids2017_train.npz"),
+    m2_dir=os.path.expanduser("~/nids_audit_bundle_v2/cdivs2/artifacts"),
+    auditor_dir=os.path.expanduser("~/nids_run_v2"),
+)
+
+def load_auditor(auditor_dir):
+    sys.path.insert(0, auditor_dir)
+    import auditor.pipeline_auditor as pa
+    from benchmark.fault_injector import load_ids2018, apply_mapping
+    from auditor.run_benchmark import get_label
+    return pa, load_ids2018, apply_mapping, get_label
+
+def guard_file(csv):
+    base = os.path.basename(csv)
+    if base.startswith(DEV_FILE_PREFIXES): return
+    if not os.path.exists(FREEZE_FILE):
+        raise SystemExit("REFUSED: %s is not a development file and %s does not exist "
+                         "(no fresh-file run before the binding freeze)." % (base, FREEZE_FILE))
+
+def post_mapping_header(df_raw, mapping):
+    """Header after whitespace stripping (load_ids2018) and the renaming of apply_mapping;
+    returned as a sorted list (multiset). Same rename rule as apply_mapping."""
+    rev = {}
+    for e in mapping.get("mapping_entries", []):
+        src, tgt = e["source_feature"], e.get("target_feature")
+        if tgt and tgt != src and e.get("mapping_type", "exact") in ("renamed", "renamed_duplicate"):
+            rev[tgt] = src
+    return sorted(df_raw.rename(columns=rev).columns)
+
+class Deployed:
+    """M2 as deployed: the auditor's predict_proba(X) goes through a fixed scaler mode."""
+    def __init__(self, base, scaler="manifest"):
+        self.base, self.scaler = base, scaler
+        for a in ("feature_names_in_", "n_features_in_", "feature_importances_", "classes_"):
+            setattr(self, a, getattr(base, a))
+    def predict_proba(self, X): return self.base.predict_proba(X, scaler=self.scaler)
+
+class Setup:
+    def __init__(self, a, auditor=None):
+        self.pa, self.load_ids2018, self.apply_mapping, self.get_label = auditor or load_auditor(a.auditor_dir)
+        self.mapping = json.load(open(a.mapping)); self.schema = json.load(open(a.schema))
+        self.weights = json.load(open(a.weights))
+        self.names = list(self.schema["feature_names"])
+        self.rf = joblib.load(a.rf_pkl)
+        self.m2 = M2Deployed(a.m2_dir + "/m2_model.joblib", a.m2_dir + "/m2_scaler.joblib",
+                             a.m2_dir + "/m2_schema_manifest.json")
+        self.thr = {"M1": float(a.m1_threshold_pct), "M2": float(self.m2.manifest["decision_threshold_pct"])}
+        self.ctx = faults2.make_ctx(a.reference, self.names,
+                                    [np.asarray(self.rf.feature_importances_)[:len(self.names)],
+                                     self.m2.feature_importances_])
+        self.align = lambda r: self.apply_mapping(r, self.mapping, self.schema, 100.0, 42)
+    def schema_for(self, mk):
+        s = dict(self.schema); s["rf_decision_threshold_pct"] = self.thr[mk]
+        if mk == "M2":
+            s["model_id"] = self.m2.manifest["model_id"]; s["model_type"] = "MLPClassifier+StandardScaler"
+        return s
+    def deployed(self, mk, kid, df_faulty):
+        if mk == "M1": return self.rf
+        if kid == "K14": return Deployed(self.m2, scaler=None)
+        if kid == "K15":
+            from sklearn.preprocessing import StandardScaler
+            return Deployed(self.m2, scaler=StandardScaler().fit(M2Deployed.clean(numeric(df_faulty))))
+        return Deployed(self.m2, scaler="manifest")
+
+def numeric(df):
+    return df.apply(pd.to_numeric, errors="coerce").to_numpy(dtype=np.float64)
+
+def model_input(df_faulty):
+    """Positional model input: column order of the frame, names ignored, NaN/Inf -> 0."""
+    return M2Deployed.clean(numeric(df_faulty))
+
+def evaluate(model, mk, X, y, thr_pct):
+    from sklearn.metrics import (accuracy_score, f1_score, recall_score, roc_auc_score)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        probs = model.predict_proba(X.astype(np.float32))[:, 1] if mk == "M1" else model.predict_proba(X)[:, 1]
+    preds = (probs * 100 >= thr_pct).astype(int)
+    atk, ben = y == 1, y == 0
+    r = {"accuracy": float(accuracy_score(y, preds)),
+         "macro_f1": float(f1_score(y, preds, average="macro", zero_division=0)),
+         "attack_recall": float(recall_score(y, preds, pos_label=1, zero_division=0)),
+         "benign_recall": float(recall_score(y, preds, pos_label=0, zero_division=0)),
+         "fpr": float(preds[ben].mean()) if ben.any() else 0.0,
+         "fnr": float((preds[atk] == 0).mean()) if atk.any() else 0.0,
+         "dominant_class_rate": float(max((preds == 0).mean(), (preds == 1).mean())),
+         "mean_attack_prob": float(probs[atk].mean()) if atk.any() else 0.0,
+         "mean_benign_prob": float(probs[ben].mean()) if ben.any() else 0.0,
+         "n_total": int(len(y)), "n_attacks": int(atk.sum()), "threshold_pct": thr_pct}
+    try: r["roc_auc"] = float(roc_auc_score(y, probs))
+    except Exception: r["roc_auc"] = None
+    return r, probs
+
+def validator_inputs(df_faulty, raw_used, mapping, ctx, info):
+    X = numeric(df_faulty)
+    nonfin = ~np.isfinite(X)
+    fin = ~nonfin
+    with np.errstate(invalid="ignore"):
+        oor = ((X < ctx.minv) | (X > ctx.maxv)) & fin
+    return {"nonfinite_count": nonfin.sum(0).tolist(), "finite_count": fin.sum(0).tolist(),
+            "out_of_range_count": oor.sum(0).tolist(), "n_rows": int(X.shape[0]),
+            "post_mapping_header": post_mapping_header(raw_used, mapping),
+            "frame_columns": list(map(str, df_faulty.columns)),
+            "harness_zero_cols": info.get("h_zero", [])}
+
+def run_config(S, mk, kid, df_raw, weights=None):
+    t0 = time.time(); pa = S.pa
+    raw_used, df_faulty, info = faults2.build(kid, df_raw, S.align, S.ctx)
+    y = S.get_label(raw_used)
+    schema = S.schema_for(mk); model = S.deployed(mk, kid, df_faulty)
+    checks = {}
+    checks["A_model_schema"]     = pa.check_model_schema(model, schema)
+    checks["B_target_schema"]    = pa.check_target_schema(raw_used, schema, S.mapping)
+    checks["C_zero_fill_risk"]   = pa.check_zero_fill_risk(df_faulty, schema, S.mapping, model)
+    checks["D_data_quality"]     = pa.check_data_quality(df_faulty, schema)
+    checks["E_feature_order"]    = pa.check_feature_order(df_faulty, schema)
+    checks["F_preprocessing"]    = pa.check_preprocessing(df_faulty, schema)
+    checks["G_input_degeneracy"] = pa.check_input_degeneracy(df_faulty, model, schema)
+    res = pa.compute_cdivs(checks, weights or S.weights)
+    codes = pa.collect_reason_codes(checks)
+    X = model_input(df_faulty)
+    assert X.shape[1] == len(S.names)
+    perf, probs = evaluate(model, mk, X, y, S.thr[mk])
+    return {"model": mk, "fault": kid, "info": info,
+            "verdict": res["verdict"], "pvs": res["PIPELINE_VALIDITY_SCORE"],
+            "S": {k: res[k] for k in res if k.startswith("S_")},
+            "reason_codes": codes,
+            "checks": {k: {"score": v.get("score", 1.0), "issues": v.get("issues", [])} for k, v in checks.items()},
+            "zero_fill_pct": checks["C_zero_fill_risk"].get("zero_fill_pct", 0),
+            "high_importance_zero": checks["C_zero_fill_risk"].get("high_importance_zero_filled", []),
+            "perf": perf, "validator": validator_inputs(df_faulty, raw_used, S.mapping, S.ctx, info),
+            "runtime_s": round(time.time() - t0, 2)}, probs
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--csv", required=True); ap.add_argument("--out", required=True)
+    ap.add_argument("--m1-threshold-pct", type=float, required=True)
+    ap.add_argument("--models", nargs="+", default=["M1", "M2"])
+    ap.add_argument("--faults", nargs="+", default=["K%02d" % i for i in range(20)])
+    ap.add_argument("--k00-seeds", nargs="+", type=int, default=[42, 43, 44])
+    ap.add_argument("--max-rows", type=int, default=20000)
+    for k, v in DEFAULTS.items(): ap.add_argument("--" + k.replace("_", "-"), default=v)
+    a = ap.parse_args()
+    guard_file(a.csv); os.makedirs(a.out, exist_ok=True)
+    S = Setup(a)
+    cache = {}
+    def raw(seed):
+        if seed not in cache: cache[seed] = S.load_ids2018(a.csv, a.max_rows, seed=seed)
+        return cache[seed]
+    for kid in a.faults:
+        for seed in (a.k00_seeds if kid == "K00" else [42]):
+            for mk in a.models:
+                r, _ = run_config(S, mk, kid, raw(seed))
+                r["file"] = os.path.basename(a.csv); r["sample_seed"] = seed
+                json.dump(r, open("%s/%s_%s_s%d.json" % (a.out, mk, kid, seed), "w"), default=str, indent=1)
+                print(mk, kid, seed, r["verdict"], round(r["pvs"], 3), r["perf"]["roc_auc"], flush=True)
+
+if __name__ == "__main__": main()

@@ -1,0 +1,6 @@
+CICIDS2017 test split (n=514528): ROC-AUC 0.9998, attack F1 0.9912, attack recall 0.9883, benign recall 0.9988
+calibration split: threshold 0.61, F1 0.9916
+n_iter_ 37 of max_iter 200, best_validation_score_ 0.9973
+warnings: []
+negative permutation importances clipped: 3
+top-10 features: ['Destination Port', 'Packet Length Variance', 'Average Packet Size', 'PSH Flag Count', 'ACK Flag Count', 'Packet Length Mean', 'Init_Win_bytes_forward', 'Flow IAT Max', 'Init_Win_bytes_backward', 'Min Packet Length']

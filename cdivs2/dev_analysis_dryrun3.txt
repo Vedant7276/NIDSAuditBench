@@ -1,0 +1,39 @@
+PRIMARY ENDPOINT (M2, design endpoint, 15 configurations): R+CDIVS 9, R 6, difference 3 (need >= 2); control observations flagged by R+CDIVS but not R: 0 (need 0) -> MET
+
+OUTCOME M1 DEVa (K00 ROC-AUC 0.996): outcome-invalid 12 of 19 observations: ['K01', 'K02', 'K03', 'K04', 'K05', 'K06', 'K07', 'K08', 'K10', 'K13', 'K16', 'K17']
+  order faults: {'K01': ['C1'], 'K02': ['C1', 'C4'], 'K03': ['C1', 'C4']}
+  CDIVS        TP  7 FN  5 FP  0 TN  7  detection 7/12 [0.32,0.81]
+  CDIVS-noG    TP  7 FN  5 FP  0 TN  7  detection 7/12 [0.32,0.81]
+  R            TP  5 FN  7 FP  2 TN  5  detection 5/12 [0.19,0.68]
+  R+CDIVS      TP  8 FN  4 FP  2 TN  5  detection 8/12 [0.39,0.86]
+
+OUTCOME M1 DEVb (K00 ROC-AUC 0.996): outcome-invalid 12 of 19 observations: ['K01', 'K02', 'K03', 'K04', 'K05', 'K06', 'K07', 'K08', 'K10', 'K13', 'K16', 'K17']
+  order faults: {'K01': ['C1'], 'K02': ['C1', 'C4'], 'K03': ['C1', 'C4']}
+  CDIVS        TP  7 FN  5 FP  0 TN  7  detection 7/12 [0.32,0.81]
+  CDIVS-noG    TP  7 FN  5 FP  0 TN  7  detection 7/12 [0.32,0.81]
+  R            TP  5 FN  7 FP  2 TN  5  detection 5/12 [0.19,0.68]
+  R+CDIVS      TP  8 FN  4 FP  2 TN  5  detection 8/12 [0.39,0.86]
+
+OUTCOME M2 DEVa (K00 ROC-AUC 0.894): outcome-invalid 5 of 19 observations: ['K01', 'K04', 'K05', 'K13', 'K17']
+  order faults: {'K01': ['C1', 'C2', 'C3', 'C4'], 'K02': [], 'K03': []}
+  CDIVS        TP  4 FN  1 FP  3 TN 11  detection 4/5 [0.38,0.96]
+  CDIVS-noG    TP  4 FN  1 FP  3 TN 11  detection 4/5 [0.38,0.96]
+  R            TP  1 FN  4 FP  6 TN  8  detection 1/5 [0.04,0.62]
+  R+CDIVS      TP  4 FN  1 FP  6 TN  8  detection 4/5 [0.38,0.96]
+
+OUTCOME M2 DEVb (K00 ROC-AUC 0.894): outcome-invalid 5 of 19 observations: ['K01', 'K04', 'K05', 'K13', 'K17']
+  order faults: {'K01': ['C1', 'C2', 'C3', 'C4'], 'K02': [], 'K03': []}
+  CDIVS        TP  4 FN  1 FP  3 TN 11  detection 4/5 [0.38,0.96]
+  CDIVS-noG    TP  4 FN  1 FP  3 TN 11  detection 4/5 [0.38,0.96]
+  R            TP  1 FN  4 FP  6 TN  8  detection 1/5 [0.04,0.62]
+  R+CDIVS      TP  4 FN  1 FP  6 TN  8  detection 4/5 [0.38,0.96]
+
+M1 bootstrap (200 reps, seed 0): R+CDIVS minus R detected, 95% percentile CI (0.0, 7.0)
+  AUROC CDIVS      with K18 0.800 (0.7, 0.933) | without K18 0.800 (0.7, 0.933)
+  AUROC CDIVS-noG  with K18 0.800 (0.7, 0.933) | without K18 0.800 (0.7, 0.933)
+  AUROC R          with K18 0.707 (0.34, 0.967) | without K18 0.883 (0.733, 1.0)
+
+M2 bootstrap (200 reps, seed 0): R+CDIVS minus R detected, 95% percentile CI (0.0, 7.0)
+  AUROC CDIVS      with K18 0.800 (0.667, 0.901) | without K18 0.800 (0.667, 0.901)
+  AUROC CDIVS-noG  with K18 0.800 (0.667, 0.901) | without K18 0.800 (0.667, 0.901)
+  AUROC R          with K18 0.707 (0.346, 0.967) | without K18 0.883 (0.7, 1.0)

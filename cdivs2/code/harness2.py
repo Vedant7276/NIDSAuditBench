@@ -114,16 +114,50 @@ def evaluate(model, mk, X, y, thr_pct):
     except Exception: r["roc_auc"] = None
     return r, probs
 
+def raw_nonnumeric_count(raw_used, mapping, names):
+    """Protocol Section 3, non-numeric rule of R: values of the expected feature columns of the
+    raw file (after the declared renaming) that are non-empty after stripping and fail numeric
+    conversion (inf, -inf, Infinity, NaN in any case convert)."""
+    rev = {}
+    for e in mapping.get("mapping_entries", []):
+        src, tgt = e["source_feature"], e.get("target_feature")
+        if tgt and tgt != src and e.get("mapping_type", "exact") in ("renamed", "renamed_duplicate"):
+            rev[tgt] = src
+    ren = raw_used.rename(columns=rev); want = set(names); bad = 0
+    for i, c in enumerate(ren.columns):
+        if c not in want: continue
+        col = ren.iloc[:, i]
+        if col.dtype != object: continue
+        sv = col.astype(str).str.strip()
+        nonempty = (sv != "") & (sv.str.lower() != "nan")
+        bad += int((nonempty & pd.to_numeric(sv, errors="coerce").isna()).sum())
+    return bad
+
 def validator_inputs(df_faulty, raw_used, mapping, ctx, info):
+    from scipy.stats import ks_2samp
     X = numeric(df_faulty)
-    nonfin = ~np.isfinite(X)
-    fin = ~nonfin
+    nonfin = ~np.isfinite(X); fin = ~nonfin
     with np.errstate(invalid="ignore"):
         oor = ((X < ctx.minv) | (X > ctx.maxv)) & fin
+    cols = [str(c) for c in df_faulty.columns]
+    idx = {n: j for j, n in enumerate(ctx.names)}
+    n_f = len(ctx.names)
+    oor_by, fin_by, ks_by = [None] * n_f, [None] * n_f, [None] * n_f
+    allzero = []
+    for p, n in enumerate(cols):
+        j = idx[n]; col = X[:, p]; f = np.isfinite(col); v = col[f]
+        fin_by[j] = int(f.sum())
+        if len(v):
+            oor_by[j] = int(((v < ctx.minv[j]) | (v > ctx.maxv[j])).sum())
+            ks_by[j] = float(ks_2samp(v, ctx.ref[:, j]).statistic)
+        if (np.nan_to_num(col) == 0).all(): allzero.append(n)
     return {"nonfinite_count": nonfin.sum(0).tolist(), "finite_count": fin.sum(0).tolist(),
             "out_of_range_count": oor.sum(0).tolist(), "n_rows": int(X.shape[0]),
             "post_mapping_header": post_mapping_header(raw_used, mapping),
-            "frame_columns": list(map(str, df_faulty.columns)),
+            "frame_columns": cols,
+            "out_of_range_count_byname": oor_by, "finite_count_byname": fin_by, "ks_byname": ks_by,
+            "allzero_cols": sorted(allzero),
+            "raw_nonnumeric_count": raw_nonnumeric_count(raw_used, mapping, ctx.names),
             "harness_zero_cols": info.get("h_zero", [])}
 
 def run_config(S, mk, kid, df_raw, weights=None):
@@ -143,7 +177,13 @@ def run_config(S, mk, kid, df_raw, weights=None):
     codes = pa.collect_reason_codes(checks)
     X = model_input(df_faulty)
     assert X.shape[1] == len(S.names)
-    perf, probs = evaluate(model, mk, X, y, S.thr[mk])
+    try:
+        perf, probs = evaluate(model, mk, X, y, S.thr[mk])
+    except Exception as e:
+        perf, probs = {"error": str(e)[:200], "n_total": int(len(y))}, None
+    imp = np.asarray(model.feature_importances_)[:len(S.names)]
+    top10 = [S.names[k] for k in np.argsort(-imp)[:10]]
+    hz = list(info.get("h_zero", []))
     return {"model": mk, "fault": kid, "info": info,
             "verdict": res["verdict"], "pvs": res["PIPELINE_VALIDITY_SCORE"],
             "S": {k: res[k] for k in res if k.startswith("S_")},
@@ -151,6 +191,8 @@ def run_config(S, mk, kid, df_raw, weights=None):
             "checks": {k: {"score": v.get("score", 1.0), "issues": v.get("issues", [])} for k, v in checks.items()},
             "zero_fill_pct": checks["C_zero_fill_risk"].get("zero_fill_pct", 0),
             "high_importance_zero": checks["C_zero_fill_risk"].get("high_importance_zero_filled", []),
+            "harness_zero_fill_pct": round(100.0 * len(hz) / len(S.names), 2),
+            "harness_high_importance_zero": [f for f in hz if f in top10],
             "perf": perf, "validator": validator_inputs(df_faulty, raw_used, S.mapping, S.ctx, info),
             "runtime_s": round(time.time() - t0, 2)}, probs
 

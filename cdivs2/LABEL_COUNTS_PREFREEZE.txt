@@ -1,0 +1,32 @@
+label-count-only feasibility check, no model or fault run, files: ['Thuesday-20-02-2018_TrafficForML_CICFlowMeter.csv', 'Thursday-22-02-2018_TrafficForML_CICFlowMeter.csv']
+
+Thuesday-20-02-2018_TrafficForML_CICFlowMeter.csv
+  rows 7948748 benign 7372557 attack 576191
+    'Benign' 7372557
+    'DDoS attacks-LOIC-HTTP' 576191
+  sample under load_ids2018 (max_rows 20000): benign 10000 attack 10000
+
+Thursday-22-02-2018_TrafficForML_CICFlowMeter.csv
+  rows 1048575 benign 1048213 attack 362
+    'Benign' 1048213
+    'Brute Force -Web' 249
+    'Brute Force -XSS' 79
+    'SQL Injection' 34
+  sample under load_ids2018 (max_rows 20000): benign 10000 attack 362
+
+label-count-only feasibility check, second batch, no model or fault run, files: ['Friday-23-02-2018_TrafficForML_CICFlowMeter.csv', 'Wednesday-21-02-2018_TrafficForML_CICFlowMeter.csv']
+
+Friday-23-02-2018_TrafficForML_CICFlowMeter.csv
+  rows 1048575 benign 1048009 attack 566
+    'Benign' 1048009
+    'Brute Force -Web' 362
+    'Brute Force -XSS' 151
+    'SQL Injection' 53
+  sample under load_ids2018 (max_rows 20000): benign 10000 attack 566
+
+Wednesday-21-02-2018_TrafficForML_CICFlowMeter.csv
+  rows 1048575 benign 360833 attack 687742
+    'DDOS attack-HOIC' 686012
+    'Benign' 360833
+    'DDOS attack-LOIC-UDP' 1730
+  sample under load_ids2018 (max_rows 20000): benign 10000 attack 10000

@@ -10,7 +10,7 @@ import numpy as np, pandas as pd, joblib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import faults2
+import faults2, loader2
 from models2 import M2Deployed
 
 DEV_FILE_PREFIXES = ("Wednesday-14-02-2018", "Thursday-15-02-2018", "Friday-16-02-2018")
@@ -127,7 +127,7 @@ def raw_nonnumeric_count(raw_used, mapping, names):
     for i, c in enumerate(ren.columns):
         if c not in want: continue
         col = ren.iloc[:, i]
-        if col.dtype != object: continue
+        if pd.api.types.is_numeric_dtype(col): continue
         sv = col.astype(str).str.strip()
         nonempty = (sv != "") & (sv.str.lower() != "nan")
         bad += int((nonempty & pd.to_numeric(sv, errors="coerce").isna()).sum())
@@ -210,7 +210,7 @@ def main():
     S = Setup(a)
     cache = {}
     def raw(seed):
-        if seed not in cache: cache[seed] = S.load_ids2018(a.csv, a.max_rows, seed=seed)
+        if seed not in cache: cache[seed] = loader2.load_sample(a.csv, a.max_rows, seed, S.load_ids2018)
         return cache[seed]
     for kid in a.faults:
         for seed in (a.k00_seeds if kid == "K00" else [42]):

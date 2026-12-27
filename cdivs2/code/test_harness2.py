@@ -90,6 +90,28 @@ def main():
     report("T8 routing: E sees faulty order (score %.3f < %.3f)" % (e2, e0), e2 < e0)
     report("T8 routing: model input positional", pos_ok)
     report("T8 header-profile function consistent with apply_mapping (absent=%s)" % absent, hdr_ok)
+    import loader2, glob
+    ddir = os.path.dirname(os.path.abspath(a.csv))
+    for pref in H.DEV_FILE_PREFIXES:
+        hits = glob.glob(os.path.join(ddir, pref + "*.csv"))
+        if not hits:
+            print("SKIP T9 for", pref, "(development file not found next to --csv)"); continue
+        for sd in (42, 43):
+            x = S.load_ids2018(hits[0], a.max_rows, seed=sd); y = loader2.load_sample_lowmem(hits[0], a.max_rows, sd)
+            ok = list(x.columns) == list(y.columns) and len(x) == len(y)
+            if ok:
+                for c in x.columns:
+                    if pd.api.types.is_numeric_dtype(x[c]) != pd.api.types.is_numeric_dtype(y[c]): ok = False; break
+                    if not pd.api.types.is_numeric_dtype(x[c]): same = x[c].astype(str).equals(y[c].astype(str))
+                    else: same = np.array_equal(x[c].to_numpy(float), y[c].to_numpy(float), equal_nan=True)
+                    if not same: ok = False; break
+            if ok:
+                ok = bool((S.get_label(x) == S.get_label(y)).all()) and \
+                     H.raw_nonnumeric_count(x, S.mapping, S.names) == H.raw_nonnumeric_count(y, S.mapping, S.names)
+                try: pd.testing.assert_frame_equal(S.align(x), S.align(y))
+                except AssertionError: ok = False
+            report("T9 lowmem loader equals load_ids2018: %s seed %d (%d rows)" % (pref, sd, len(x)), ok)
+            del x, y
     bad = [n for n, ok in results if not ok]
     print("\n%d tests, %d failed %s" % (len(results), len(bad), bad)); sys.exit(1 if bad else 0)
 main()

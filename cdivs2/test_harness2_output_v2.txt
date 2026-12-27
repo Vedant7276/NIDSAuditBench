@@ -1,0 +1,19 @@
+SKIP T1 (no --f00-json given; T1 is NOT passed). M1 K00 perf: {'macro_f1': 0.9956, 'attack_recall': 0.9999, 'roc_auc': 0.9961}
+PASS T2 positional input max|dp|=0.4100
+PASS T3 wrapper importances reach Check C ['Destination Port']
+PASS T4 wrapper equals scaler->MLP max diff 0.00e+00
+PASS T5 faults deterministic 
+PASS T6 K19 == K00 predictions 
+PASS T7 K05 top-10 condition absent=35, top10 hit M1/M2: [4, 4]
+PASS T8 routing: G name-restored (K02 rows == K00 rows) 
+PASS T8 routing: E sees faulty order (score 0.200 < 1.000) 
+PASS T8 routing: model input positional 
+PASS T8 header-profile function consistent with apply_mapping (absent=['Fwd Header Length']) 
+PASS T9 lowmem loader equals load_ids2018: Wednesday-14-02-2018 seed 42 (20000 rows) 
+PASS T9 lowmem loader equals load_ids2018: Wednesday-14-02-2018 seed 43 (20000 rows) 
+PASS T9 lowmem loader equals load_ids2018: Thursday-15-02-2018 seed 42 (20000 rows) 
+PASS T9 lowmem loader equals load_ids2018: Thursday-15-02-2018 seed 43 (20000 rows) 
+PASS T9 lowmem loader equals load_ids2018: Friday-16-02-2018 seed 42 (20000 rows) 
+PASS T9 lowmem loader equals load_ids2018: Friday-16-02-2018 seed 43 (20000 rows) 
+
+16 tests, 0 failed []

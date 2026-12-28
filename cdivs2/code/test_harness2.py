@@ -38,28 +38,37 @@ def main():
     report("T2 positional input", X00.shape[1] == 78 and np.abs(p_a - p_b).max() > 0, "max|dp|=%.4f" % np.abs(p_a - p_b).max())
 
     # T3: wrapper importances reach Check C; top-10 non-empty and zeroing a top-10 feature is seen
-    dep = H.Deployed(S.m2); top = np.argsort(-dep.feature_importances_)[:10]
-    dz = d00.copy(); dz[S.names[int(top[0])]] = 0.0
-    c = S.pa.check_zero_fill_risk(dz, S.schema_for("M2"), S.mapping, dep)
-    report("T3 wrapper importances reach Check C", len(top) == 10 and len(c.get("high_importance_zero_filled", [])) >= 1,
-           str(c.get("high_importance_zero_filled")))
+    for mkk, dep in (("M2", H.Deployed(S.m2)), ("M3", S.m3)):
+        top = np.argsort(-dep.feature_importances_)[:10]
+        dz = d00.copy(); dz[S.names[int(top[0])]] = 0.0
+        c = S.pa.check_zero_fill_risk(dz, S.schema_for(mkk), S.mapping, dep)
+        report("T3 %s wrapper importances reach Check C" % mkk, len(top) == 10 and len(c.get("high_importance_zero_filled", [])) >= 1,
+               str(c.get("high_importance_zero_filled")))
 
     # T4: wrapper predict_proba == scaler then MLP on 1,000 CICIDS2017 rows (reference test sample)
     Xr = np.asarray(ref["test_sample"][:1000], dtype=np.float64)
     man = S.m2.scaler.transform(Xr).astype(np.float32); pw = S.m2.predict_proba(Xr)
     pm_ = S.m2.clf.predict_proba(man)
     report("T4 wrapper equals scaler->MLP", np.allclose(pw, pm_), "max diff %.2e" % np.abs(pw - pm_).max())
+    p3w = S.m3.predict_proba(Xr); p3m = S.m3.clf.predict_proba(Xr.astype(np.float32))
+    report("T4 M3 wrapper equals the trees on the same input", np.allclose(p3w, p3m), "max diff %.2e" % np.abs(p3w - p3m).max())
 
     # T5: determinism of every fault
     ok = True
     for k in ["K%02d" % i for i in range(20)]:
         r1, f1, i1 = faults2.build(k, raw, S.align, S.ctx); r2, f2, i2 = faults2.build(k, raw, S.align, S.ctx)
         ok &= fhash(f1) == fhash(f2) and list(r1.columns) == list(r2.columns) and i1 == i2
-    report("T5 faults deterministic", ok)
+    for rep in (1, 2):
+        for k in ["K%02d" % i for i in range(1, 20)]:
+            r1, f1, i1 = faults2.build(k, raw, S.align, S.ctx, rep); r2, f2, i2 = faults2.build(k, raw, S.align, S.ctx, rep)
+            ok &= fhash(f1) == fhash(f2) and i1 == i2 and i1["rep"] == rep
+    _, f0, i0 = faults2.build("K04", raw, S.align, S.ctx, 0); _, f1, i1 = faults2.build("K04", raw, S.align, S.ctx, 1)
+    ok &= i0["absent"] != i1["absent"] and i1["seed"] == i0["seed"] + 100
+    report("T5 faults deterministic, also for replications 1 and 2 (seed + 100 rep)", ok)
 
     # T6: K19 and K00 give identical predictions (row permutation only), per model
     ok6 = True
-    for mk in ("M1", "M2"):
+    for mk in ("M1", "M2", "M3"):
         k0, q0 = H.run_config(S, mk, "K00", raw); k19, q19 = H.run_config(S, mk, "K19", raw)
         same = np.allclose(np.sort(q0), np.sort(q19)) and abs(k0["perf"]["macro_f1"] - k19["perf"]["macro_f1"]) < 1e-9 \
                and abs(k0["perf"]["attack_recall"] - k19["perf"]["attack_recall"]) < 1e-9

@@ -22,3 +22,18 @@ class M2Deployed:
         sc = self.scaler if isinstance(scaler, str) and scaler == "manifest" else scaler
         if sc is not None: X = sc.transform(X)
         return self.clf.predict_proba(X.astype(np.float32))
+
+
+class M3Deployed:
+    """M3 as deployed (histogram gradient-boosted trees, no scaler). Exposes feature_importances_ (from the manifest),
+    feature_names_in_, classes_ and predict_proba, which cleans NaN/Inf to 0 and casts to float32 like the training input."""
+    def __init__(self, model_path, manifest_path):
+        self.clf = joblib.load(model_path)
+        m = json.load(open(manifest_path)); self.manifest = m
+        self.feature_names_in_ = np.array(m["feature_names"], dtype=object)
+        self.n_features_in_ = len(m["feature_names"])
+        self.feature_importances_ = np.asarray(m["feature_importances"], dtype=float)
+        self.classes_ = np.asarray(m["classes_"])
+        assert list(self.clf.classes_) == list(self.classes_) == [0, 1]
+    def predict_proba(self, X):
+        return self.clf.predict_proba(M2Deployed.clean(X).astype(np.float32))

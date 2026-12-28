@@ -115,16 +115,16 @@ PLAN = {
  "K12": [("V", s_inf)], "K13": [("V", s_swap_values)],
  "K16": [("S", s_swap_pairs), ("V", s_inf)],
 }
-def build(kid, df_raw, align_fn, ctx):
+def build(kid, df_raw, align_fn, ctx, rep=0):
     """Return (df_raw_used, df_faulty, info). df_faulty is the aligned, faulted frame."""
-    n = int(kid[1:]); rng = np.random.RandomState(NSEED + n)
+    n = int(kid[1:]); seed = NSEED + n + 100 * rep; rng = np.random.RandomState(seed)
     raw = df_raw
-    info = {"fault": kid, "seed": NSEED + n}
+    info = {"fault": kid, "seed": seed, "rep": rep}
     if kid == "K18":
         raw = df_raw.copy()
         for i in range(1, 6): raw["Extra_%d" % i] = rng.rand(len(raw))
     if kid == "K19":
-        raw = df_raw.sample(frac=1.0, random_state=NSEED + n).reset_index(drop=True)
+        raw = df_raw.sample(frac=1.0, random_state=seed).reset_index(drop=True)
     df = align_fn(raw).copy()
     h_zero = None
     def hz(d): return [c for c in ctx.names if c in d.columns and

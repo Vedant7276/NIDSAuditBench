@@ -3,3 +3,7 @@ __pycache__/
 *.pre_patch
 *.pre_patch2
 train_m2.log
+*.pre_m3
+*.pre_patch3
+*.pre_m3
+*.pre_patch3

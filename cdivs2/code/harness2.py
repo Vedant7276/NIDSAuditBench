@@ -11,7 +11,7 @@ import numpy as np, pandas as pd, joblib
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import faults2, loader2
-from models2 import M2Deployed
+from models2 import M2Deployed, M3Deployed
 
 DEV_FILE_PREFIXES = ("Wednesday-14-02-2018", "Thursday-15-02-2018", "Friday-16-02-2018")
 FREEZE_FILE = os.path.join(HERE, "..", "FREEZE_HASHES_V2.txt")
@@ -24,6 +24,7 @@ DEFAULTS = dict(
     weights=P2 + "/cdivs_expert_weights.json",
     reference=os.path.expanduser("~/nids_audit_bundle_v2/manifests/reference_stats_cicids2017_train.npz"),
     m2_dir=os.path.expanduser("~/nids_audit_bundle_v2/cdivs2/artifacts"),
+    m3_dir=os.path.expanduser("~/nids_audit_bundle_v2/cdivs2/artifacts"),
     auditor_dir=os.path.expanduser("~/nids_run_v2"),
 )
 
@@ -68,18 +69,23 @@ class Setup:
         self.rf = joblib.load(a.rf_pkl)
         self.m2 = M2Deployed(a.m2_dir + "/m2_model.joblib", a.m2_dir + "/m2_scaler.joblib",
                              a.m2_dir + "/m2_schema_manifest.json")
-        self.thr = {"M1": float(a.m1_threshold_pct), "M2": float(self.m2.manifest["decision_threshold_pct"])}
+        self.m3 = M3Deployed(a.m3_dir + "/m3_model.joblib", a.m3_dir + "/m3_schema_manifest.json")
+        self.thr = {"M1": float(a.m1_threshold_pct), "M2": float(self.m2.manifest["decision_threshold_pct"]),
+                    "M3": float(self.m3.manifest["decision_threshold_pct"])}
         self.ctx = faults2.make_ctx(a.reference, self.names,
                                     [np.asarray(self.rf.feature_importances_)[:len(self.names)],
-                                     self.m2.feature_importances_])
+                                     self.m2.feature_importances_, self.m3.feature_importances_])
         self.align = lambda r: self.apply_mapping(r, self.mapping, self.schema, 100.0, 42)
     def schema_for(self, mk):
         s = dict(self.schema); s["rf_decision_threshold_pct"] = self.thr[mk]
         if mk == "M2":
             s["model_id"] = self.m2.manifest["model_id"]; s["model_type"] = "MLPClassifier+StandardScaler"
+        if mk == "M3":
+            s["model_id"] = self.m3.manifest["model_id"]; s["model_type"] = "HistGradientBoostingClassifier"
         return s
     def deployed(self, mk, kid, df_faulty):
         if mk == "M1": return self.rf
+        if mk == "M3": return self.m3
         if kid == "K14": return Deployed(self.m2, scaler=None)
         if kid == "K15":
             from sklearn.preprocessing import StandardScaler
@@ -160,9 +166,9 @@ def validator_inputs(df_faulty, raw_used, mapping, ctx, info):
             "raw_nonnumeric_count": raw_nonnumeric_count(raw_used, mapping, ctx.names),
             "harness_zero_cols": info.get("h_zero", [])}
 
-def run_config(S, mk, kid, df_raw, weights=None):
+def run_config(S, mk, kid, df_raw, weights=None, rep=0):
     t0 = time.time(); pa = S.pa
-    raw_used, df_faulty, info = faults2.build(kid, df_raw, S.align, S.ctx)
+    raw_used, df_faulty, info = faults2.build(kid, df_raw, S.align, S.ctx, rep)
     y = S.get_label(raw_used)
     schema = S.schema_for(mk); model = S.deployed(mk, kid, df_faulty)
     checks = {}
@@ -184,7 +190,7 @@ def run_config(S, mk, kid, df_raw, weights=None):
     imp = np.asarray(model.feature_importances_)[:len(S.names)]
     top10 = [S.names[k] for k in np.argsort(-imp)[:10]]
     hz = list(info.get("h_zero", []))
-    return {"model": mk, "fault": kid, "info": info,
+    return {"model": mk, "fault": kid, "rep": rep, "info": info,
             "verdict": res["verdict"], "pvs": res["PIPELINE_VALIDITY_SCORE"],
             "S": {k: res[k] for k in res if k.startswith("S_")},
             "reason_codes": codes,
@@ -200,7 +206,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--csv", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--m1-threshold-pct", type=float, required=True)
-    ap.add_argument("--models", nargs="+", default=["M1", "M2"])
+    ap.add_argument("--models", nargs="+", default=["M1", "M2", "M3"])
+    ap.add_argument("--reps", nargs="+", type=int, default=[0, 1, 2])
     ap.add_argument("--faults", nargs="+", default=["K%02d" % i for i in range(20)])
     ap.add_argument("--k00-seeds", nargs="+", type=int, default=[42, 43, 44])
     ap.add_argument("--max-rows", type=int, default=20000)
@@ -215,9 +222,10 @@ def main():
     for kid in a.faults:
         for seed in (a.k00_seeds if kid == "K00" else [42]):
             for mk in a.models:
-                r, _ = run_config(S, mk, kid, raw(seed))
-                r["file"] = os.path.basename(a.csv); r["sample_seed"] = seed
-                json.dump(r, open("%s/%s_%s_s%d.json" % (a.out, mk, kid, seed), "w"), default=str, indent=1)
-                print(mk, kid, seed, r["verdict"], round(r["pvs"], 3), r["perf"]["roc_auc"], flush=True)
+                for rep in ([0] if kid in ("K00", "K14", "K15") else a.reps):
+                    r, _ = run_config(S, mk, kid, raw(seed), rep=rep)
+                    r["file"] = os.path.basename(a.csv); r["sample_seed"] = seed
+                    json.dump(r, open("%s/%s_%s_s%d%s.json" % (a.out, mk, kid, seed, "" if rep == 0 else "_r%d" % rep), "w"), default=str, indent=1)
+                    print(mk, kid, seed, "rep", rep, r["verdict"], round(r["pvs"], 3), r["perf"].get("roc_auc"), flush=True)
 
 if __name__ == "__main__": main()

@@ -14,6 +14,7 @@ POS = sorted(CATEGORY)                      # the 15 file-visible design-invalid
 PIPE = ["K14", "K15"]                        # pipeline faults: reported, excluded from the primary endpoint
 VALIDATORS = ["CDIVS", "CDIVS-noG", "R", "R-aligned", "R+CDIVS", "R+CDIVS-noG", "D", "S2"]
 N_FEAT = 78
+MODELS = ("M1", "M2", "M3")        # M2 carries the primary endpoint; M1 and M3 are secondary
 
 def wilson(k, n, z=1.959964):
     if n == 0: return (float("nan"), float("nan"))
@@ -85,7 +86,7 @@ def outcome(r, base):
 def load(dirpath):
     runs = {}
     for p in glob.glob(os.path.join(dirpath, "M*_K*_s*.json")):
-        r = json.load(open(p)); runs[(r["model"], r["fault"], r["sample_seed"])] = r
+        r = json.load(open(p)); runs[(r["model"], r["fault"], r["sample_seed"], r.get("rep", 0))] = r
     return runs
 
 def auroc(pos, neg):
@@ -103,21 +104,23 @@ def main():
     a = ap.parse_args()
     files = [tuple(x.split("=", 1)) for x in a.file]; assert len(files) == 2, "exactly two evaluation files"
     prof = json.load(open(a.profiles)) if a.profiles else {}
-    R = {}                                            # (file, model, kid, seed) -> (flags, scores, run)
+    R = {}                                            # (file, model, kid, seed) -> (flags, scores, run), replication 0
+    RR = {}                                           # (file, model, kid, rep) -> same, replications 1 and 2
     for fname, d in files:
         runs = load(d)
-        for mk in ("M1", "M2"):
-            k0 = runs[(mk, "K00", 42)]
+        for mk in MODELS:
+            k0 = runs[(mk, "K00", 42, 0)]
             profile = k0["validator"]["post_mapping_header"] if a.profile_from_k00 else prof[fname]
             s2ref = k0["validator"]["allzero_cols"]
-            for (m, kid, seed), r in runs.items():
+            for (m, kid, seed, rep), r in runs.items():
                 if m != mk: continue
                 r["file"] = fname
-                R[(fname, m, kid, seed)] = (*flags(r, profile, s2ref), r)
+                if rep == 0: R[(fname, m, kid, seed)] = (*flags(r, profile, s2ref), r)
+                else: RR[(fname, m, kid, rep)] = (*flags(r, profile, s2ref), r)
     fnames = [f for f, _ in files]
     ctrl = [("K00", 42), ("K00", 43), ("K00", 44), ("K19", 42)]
     print("CDIVS 2.0 analysis | files:", fnames, "| profile source:", "K00 (dev dry run only)" if a.profile_from_k00 else a.profiles)
-    for mk in ("M1", "M2"):
+    for mk in MODELS:
         print("\n================ model %s ================" % mk)
         print("%-12s %-9s %-9s %-9s %-9s %-14s %-9s %-9s" % (("validator", "det both") + tuple(fnames) + ("FA (8 ctrl)", "K19 cfg", "K18 " + fnames[0][:3], "K18 " + fnames[1][:3])))
         for val in VALIDATORS:
@@ -129,7 +132,7 @@ def main():
             k18 = [R[(f, mk, "K18", 42)][0][val] for f in fnames]
             lo, hi = wilson(det_both, 15)
             print("%-12s %2d/15 [%.2f,%.2f] %2d/15 %2d/15   %d/8  %s  %s %s" % (val, det_both, lo, hi, det_f[fnames[0]], det_f[fnames[1]], fa, k19, k18[0], k18[1]))
-        print("  pipeline faults (flags per validator, both files): " + "; ".join(
+        if mk == "M2": print("  pipeline faults (M2 only, K14 and K15 do not apply to M1 and M3; flags, both files): " + "; ".join(
             "%s %s" % (k, {v: [R[(f, mk, k, 42)][0][v] for f in fnames] for v in ("CDIVS", "R", "R+CDIVS")}) for k in PIPE))
         print("  by category, detected on both files (R, CDIVS, R+CDIVS):")
         for cat in sorted(set(CATEGORY.values())):
@@ -145,9 +148,28 @@ def main():
     print("\nPRIMARY ENDPOINT (M2, design endpoint, 15 configurations): R+CDIVS %d, R %d, difference %d (need >= 2); "
           "control observations flagged by R+CDIVS but not R: %d (need 0) -> %s" % (
           det("R+CDIVS"), det("R"), diff, len(extra_fa), "MET" if diff >= 2 and not extra_fa else "NOT MET"))
+    # secondary replication: three fault seeds per configuration (descriptive; the primary endpoint uses replication 0 only)
+    print("\nSECONDARY REPLICATION (fault seeds 20260+n, +100, +200; cluster = configuration; not part of the primary endpoint)")
+    rng2 = np.random.RandomState(a.seed + 1)
+    for mk in MODELS:
+        reps = sorted({rep for (_, m, _, rep) in RR if m == mk} | {0})
+        def det(val, k, rep):
+            return all((R[(f, mk, k, 42)] if rep == 0 else RR[(f, mk, k, rep)])[0][val] for f in fnames)
+        print("  %s " % mk + "; ".join("rep %d: R %d, CDIVS %d, R+CDIVS %d" % (rep, *(sum(det(v, k, rep) for k in POS) for v in ("R", "CDIVS", "R+CDIVS"))) for rep in reps))
+        dconf = [np.mean([det("R+CDIVS", k, r) for r in reps]) - np.mean([det("R", k, r) for r in reps]) for k in POS]
+        boot = [len(POS) * np.mean([dconf[i] for i in rng2.randint(0, len(POS), len(POS))]) for _ in range(a.reps)]
+        extra = 0
+        for f in fnames:
+            for k, s in (("K00", 42), ("K00", 43), ("K00", 44), ("K19", 42)):
+                x = R[(f, mk, k, s)][0]; extra += int(x["R+CDIVS"] and not x["R"])
+            for rep in reps:
+                if rep:
+                    x = RR[(f, mk, "K19", rep)][0]; extra += int(x["R+CDIVS"] and not x["R"])
+        print("     mean extra detections of R+CDIVS over R per 15 configurations: %.2f, 95%% bootstrap CI (%.2f, %.2f); control observations flagged by R+CDIVS but not R: %d" % (
+              len(POS) * np.mean(dconf), np.percentile(boot, 2.5), np.percentile(boot, 97.5), extra))
     # outcome endpoint (secondary, descriptive): observation = configuration x file, eligible if the model's K00 ROC-AUC >= 0.70
     OBS = POS + ["K18", "K19"]
-    for mk in ("M1", "M2"):
+    for mk in MODELS:
         for f in fnames:
             base = R[(f, mk, "K00", 42)][2]; auc0 = base["perf"].get("roc_auc")
             if auc0 is None or auc0 < 0.70:
@@ -168,7 +190,7 @@ def main():
     # bootstrap (cluster = configuration; five negative units)
     rng = np.random.RandomState(a.seed)
     neg_units = [("K00", 42), ("K00", 43), ("K00", 44), ("K19", 42), ("K18", 42)]
-    for mk in ("M1", "M2"):
+    for mk in MODELS:
         diffs, au = [], {v: [] for v in ("CDIVS", "CDIVS-noG", "R")}
         au_nk18 = {v: [] for v in au}
         for _ in range(a.reps):

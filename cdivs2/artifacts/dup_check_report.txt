@@ -1,0 +1,13 @@
+CICIDS2017 duplicate-overlap diagnostic (exact feature-row match, 64-bit row hash of the 78 features; labels not part of the key)
+n_train: 2058112
+n_test: 514528
+train_rows_repeated_within_train: 36043
+test_rows_repeated_within_test: 3007
+test_rows_with_exact_match_in_train: 15434
+test_rows_with_exact_match_in_train_pct: 2.999642390695939
+test_attack_rows_with_match: 105
+test_benign_rows_with_match: 15329
+n_test_attack: 85148
+n_test_benign: 429380
+M2 test ROC-AUC, all test rows 0.9998; only test rows with no exact match in train 0.9999 (n=499094)
+M3 test ROC-AUC, all test rows 1.0000; only test rows with no exact match in train 1.0000 (n=499094)

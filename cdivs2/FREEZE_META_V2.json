@@ -1,0 +1,31 @@
+{
+ "git_head": "4a7243560a5f228688509b37bd378e3906e86137",
+ "protocol": "CDIVS2_Protocol_v1.11.md",
+ "software": {
+  "python": "3.14.3",
+  "numpy": "2.4.6",
+  "pandas": "3.0.5",
+  "scikit_learn": "1.9.0",
+  "scipy": "1.18.0"
+ },
+ "evaluation_files": {
+  "Tue-20-02": {
+   "file": "Thuesday-20-02-2018_TrafficForML_CICFlowMeter.csv",
+   "sha256": "7287a4d7740a1dddbf330ceb2beb6a4889d33ba63674558a68b5eb50d16711df",
+   "bytes": 4054925350,
+   "header_columns_after_mapping": 84,
+   "header_profile_sha256": "44db41802424adea2397184c40513611cb09a039c91f4b80f7c1de8f631a211b",
+   "k00_seed42_raw_nonnumeric_count": 0
+  },
+  "Wed-21-02": {
+   "file": "Wednesday-21-02-2018_TrafficForML_CICFlowMeter.csv",
+   "sha256": "a5f4a1c2689e0aa6566c03a58466de9c407c0be0cbd3cc69306544026611be04",
+   "bytes": 328893673,
+   "header_columns_after_mapping": 80,
+   "header_profile_sha256": "56358fb6630ec9a866cc01c4d9a146d531cdeea5037913bf294f986f7ef15819",
+   "k00_seed42_raw_nonnumeric_count": 0
+  }
+ },
+ "n_listed_files": 64,
+ "overall_sha256_of_hash_list": "cff72a555385bc14399f5b7dbda9783203b05e5ab5a9cebb7514fd9cc96de49c"
+}

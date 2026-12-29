@@ -152,3 +152,70 @@ union are post hoc. See Section VI of the manuscript.
 
 Repository not yet public. Licence: not yet chosen. Citation: manuscript in
 preparation.
+
+## 9. CDIVS 2.0 evaluation (second pre-registered evaluation)
+
+Two fresh files (Tue-20-02 and Wed-21-02 of CSE-CIC-IDS2018), a positional model
+input and three models trained on CICIDS2017: M1 (the random forest above), M2
+(MLP with StandardScaler, primary endpoint) and M3 (histogram gradient
+boosting). The protocol (v1.11) and the freeze record were posted before any
+fresh file was read: Zenodo DOI 10.5281/zenodo.25724728 (29 December 2026),
+git tag `cdivs2-binding`.
+
+**Result: the primary endpoint was not met.** On M2, Range+CDIVS detected 10 of
+15 design-invalid configurations and Range 6 of 15 (difference 4, bootstrap 95%
+interval 1 to 8), but 1 of 8 correct-pipeline controls was flagged by
+Range+CDIVS and not by Range, where the rule required none. Outputs are in git
+tag `cdivs2-results`; the results archive is Zenodo DOI 10.5281/zenodo.25741177.
+Analyses run after the result (`diag_controls.py`, `weight_sensitivity.py`) are
+exploratory and do not change the verdict.
+
+Validator names: the manuscript uses descriptive names; the protocol, code and
+outputs use the short ones.
+
+| Manuscript | Code and outputs |
+|---|---|
+| Schema | S |
+| Range | R |
+| Drift | D |
+| Contract | S2 |
+| Range-aligned | R-aligned |
+| Range+CDIVS | R+CDIVS |
+
+Layout of `cdivs2/`:
+
+    CDIVS2_Protocol_v1.11.md    the pre-registered protocol
+    FREEZE_HASHES_V2.txt        SHA-256 of code, models, manifests and evaluation files
+    FREEZE_META_V2.json         freeze metadata (software versions, git commit)
+    header_profiles_v2.json     per-file header profiles used by Range
+    CDIVS2_LOG.md               append-only log (freeze, runs, archive)
+    code/                       harness2.py, faults2.py, models2.py, loader2.py,
+                                analyze2.py, train_m2.py, train_m3.py, dup_check.py,
+                                freeze_v2.py, test_harness2.py; exploratory:
+                                diag_controls.py, weight_sensitivity.py
+    artifacts/                  M2 model and scaler (the M3 model is hashed in the
+                                freeze list but not committed)
+    run_tue20/, run_wed21/      per-run ledgers (168 JSON files each) and *.log
+    analysis_fresh.txt          output of analyze2.py (the pre-registered result)
+    diag_controls.txt, weight_sensitivity.txt   exploratory outputs
+    dev_checks/                 development-only checks before the freeze
+
+Reproducing the tables from the stored outputs (no data or model needed), from
+`cdivs2/code`:
+
+    python3 analyze2.py --file Tue-20-02=../run_tue20 --file Wed-21-02=../run_wed21 --profiles ../header_profiles_v2.json
+    python3 diag_controls.py
+    python3 weight_sensitivity.py
+
+`analyze2.py` is part of the frozen set; do not edit it (its hash is in
+`FREEZE_HASHES_V2.txt`). Re-running the injection and model runs needs the two
+evaluation files (hashes in `FREEZE_HASHES_V2.txt`), the models, and
+`harness2.py`, which refuses evaluation files unless the freeze record exists:
+
+    python3 harness2.py --csv <evaluation csv> --out <output dir> --m1-threshold-pct 10 --reps 0 1 2
+
+CDIVS 2.0 limitations: two files, both DDoS traffic; 15 design-invalid
+configurations that are not independent; the failure of the primary endpoint
+traces to check G flagging a correct pipeline on which the model had collapsed
+under domain shift (diagnosed exploratorily, not tested by an intervention); the
+weight analysis is exploratory. See Sections V-I and VI of the manuscript.

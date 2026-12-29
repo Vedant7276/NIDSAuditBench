@@ -6,8 +6,8 @@ a Random Forest trained on CICIDS2017 and evaluated on CSE-CIC-IDS2018.
 
 This repository accompanies the manuscript "NIDSAuditBench: A Fault-Injection
 Benchmark and Input-Integrity Auditor for Cross-Domain Network Intrusion
-Detection" (draft; not yet submitted). It is **not yet public**; the public
-URL will be added here once it exists.
+Detection" (draft; not yet submitted). The code is released under the MIT licence;
+the pre-registration and results are archived at Zenodo (DOI 10.5281/zenodo.25741177).
 
 ## 1. Objectives
 
@@ -150,7 +150,7 @@ union are post hoc. See Section VI of the manuscript.
 
 ## 8. Status and licence
 
-Repository not yet public. Licence: not yet chosen. Citation: manuscript in
+Licence: MIT (see LICENSE). Citation: manuscript in
 preparation.
 
 ## 9. CDIVS 2.0 evaluation (second pre-registered evaluation)

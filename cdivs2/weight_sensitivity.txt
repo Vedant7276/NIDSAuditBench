@@ -1,0 +1,13 @@
+variant | weights | per model: C = CDIVS detections of 15, R, R+C, fa = controls flagged by R+CDIVS of 8 | M2 primary | tier changes vs stored
+baseline [0.25, 0.2, 0.25, 0.15, 0.15] M1 C7 R6 R+C9 fa0 | M2 C7 R6 R+C10 fa1 | M3 C7 R6 R+C10 fa1 | M2 primary: NOT MET diff 4 ctrl 1 | tier changes: 0
+equal [0.2, 0.2, 0.2, 0.2, 0.2] M1 C7 R6 R+C9 fa0 | M2 C7 R6 R+C10 fa4 | M3 C9 R6 R+C11 fa4 | M2 primary: NOT MET diff 4 ctrl 4 | tier changes: 65
+schema x0.5 [0.143, 0.229, 0.286, 0.171, 0.171] M1 C7 R6 R+C9 fa0 | M2 C7 R6 R+C10 fa1 | M3 C7 R6 R+C10 fa1 | M2 primary: NOT MET diff 4 ctrl 1 | tier changes: 0
+schema x1.5 [0.333, 0.178, 0.222, 0.133, 0.133] M1 C7 R6 R+C9 fa0 | M2 C7 R6 R+C10 fa1 | M3 C7 R6 R+C9 fa1 | M2 primary: NOT MET diff 4 ctrl 1 | tier changes: 6
+order x0.5 [0.278, 0.111, 0.278, 0.167, 0.167] M1 C4 R6 R+C9 fa0 | M2 C4 R6 R+C10 fa1 | M3 C7 R6 R+C10 fa1 | M2 primary: NOT MET diff 4 ctrl 1 | tier changes: 19
+order x1.5 [0.227, 0.273, 0.227, 0.136, 0.136] M1 C7 R6 R+C9 fa0 | M2 C7 R6 R+C9 fa1 | M3 C7 R6 R+C9 fa0 | M2 primary: NOT MET diff 3 ctrl 1 | tier changes: 12
+preprocessing x0.5 [0.286, 0.229, 0.143, 0.171, 0.171] M1 C7 R6 R+C9 fa0 | M2 C7 R6 R+C10 fa1 | M3 C7 R6 R+C10 fa1 | M2 primary: NOT MET diff 4 ctrl 1 | tier changes: 1
+preprocessing x1.5 [0.222, 0.178, 0.333, 0.133, 0.133] M1 C7 R6 R+C9 fa0 | M2 C7 R6 R+C10 fa1 | M3 C7 R6 R+C9 fa0 | M2 primary: NOT MET diff 4 ctrl 1 | tier changes: 8
+quality x0.5 [0.27, 0.216, 0.27, 0.081, 0.162] M1 C7 R6 R+C9 fa0 | M2 C7 R6 R+C10 fa1 | M3 C7 R6 R+C10 fa1 | M2 primary: NOT MET diff 4 ctrl 1 | tier changes: 1
+quality x1.5 [0.233, 0.186, 0.233, 0.209, 0.14] M1 C7 R6 R+C9 fa0 | M2 C7 R6 R+C10 fa1 | M3 C7 R6 R+C10 fa1 | M2 primary: NOT MET diff 4 ctrl 1 | tier changes: 1
+degeneracy x0.5 [0.27, 0.216, 0.27, 0.162, 0.081] M1 C7 R6 R+C9 fa0 | M2 C7 R6 R+C9 fa0 | M3 C7 R6 R+C9 fa0 | M2 primary: MET diff 3 ctrl 0 | tier changes: 13
+degeneracy x1.5 [0.233, 0.186, 0.233, 0.14, 0.209] M1 C7 R6 R+C9 fa0 | M2 C7 R6 R+C10 fa4 | M3 C7 R6 R+C10 fa4 | M2 primary: NOT MET diff 4 ctrl 4 | tier changes: 59

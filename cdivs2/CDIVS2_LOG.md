@@ -16,3 +16,10 @@
 - Code repository was private at the time of posting.
 - No fresh evaluation file (Tue-20-02, Wed-21-02) was run before this record and the tag cdivs2-binding.
 - Fault list, thresholds and primary decision rule are fixed as in protocol v1.11.
+
+## Results run, diagnostics and results archive (2026-12-29)
+
+- Fresh files Tue-20-02 and Wed-21-02 were run after the cdivs2-binding tag (72ed8ad); eval file hashes matched the freeze record.
+- Primary endpoint NOT MET (M2: R+CDIVS 10/15, R 6/15, 1 of 8 controls flagged by R+CDIVS and not R). Outputs at tag cdivs2-results (92562ee).
+- Exploratory analyses after the result: diag_controls.py (check G on controls, 62b07a7) and weight_sensitivity.py (8840044). They do not change the verdict.
+- Results archive: Zenodo DOI 10.5281/zenodo.25741177 (CDIVS2_results_v1.zip, SHA-256 e97f6b40860ebd0dc5d92966d7204bc87b4674329f3ee6633fb166461b38437d), related to the pre-registration 10.5281/zenodo.25724728.

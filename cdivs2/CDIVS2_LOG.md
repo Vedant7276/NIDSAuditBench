@@ -23,3 +23,12 @@
 - Primary endpoint NOT MET (M2: R+CDIVS 10/15, R 6/15, 1 of 8 controls flagged by R+CDIVS and not R). Outputs at tag cdivs2-results (92562ee).
 - Exploratory analyses after the result: diag_controls.py (check G on controls, 62b07a7) and weight_sensitivity.py (8840044). They do not change the verdict.
 - Results archive: Zenodo DOI 10.5281/zenodo.25741177 (CDIVS2_results_v1.zip, SHA-256 e97f6b40860ebd0dc5d92966d7204bc87b4674329f3ee6633fb166461b38437d), related to the pre-registration 10.5281/zenodo.25724728.
+
+## Threshold-intervention test of check G: freeze, run and results (2026-12-30)
+
+- Follow-up to the CDIVS 2.0 evaluation. Protocol v1.0 (CDIVS3_2x2_Protocol.md), script code/run_2x2.py and FREEZE_HASHES_2X2.txt (overall SHA-256 bac8239936f00b8d26eada499b24dbe3356741e5575c2a0370f2bbdf02856e94) were committed as 309253e and tagged twoby2-binding; commit and tag were pushed to GitHub before the run. Zenodo record of the same files: 10.5281/zenodo.25777398.
+- Development before the freeze: dry runs only on Wednesday-14-02-2018 (M2, replication 1). The recalibration rule was changed once, from the F1 score of the attack class to balanced accuracy, after the first dry run chose a threshold of 0.0001 percent. No run on Wed-21-02 or Tue-20-02 with this script before the freeze.
+- Run once on Wed-21-02-2018 (M1, M2, M3; replications 1 to 3; K00 and K04; deployed and recalibrated threshold): 36 cells, no errors.
+- Primary endpoint P1 MET (6 of 6 model-replications). P2 held (integrity alert on K04 at both thresholds); invariance check OK. P3 (M1, descriptive) not met: G3 fired at the recalibrated threshold (M1 ranks the file inverted, ROC-AUC about 0.11).
+- Outputs at tag twoby2-results (61f75f6). Results archive: Zenodo DOI 10.5281/zenodo.25784307 (CDIVS2_2x2_results_v1.zip, SHA-256 4b5fa298f9badb07cbdd428bdfc49b3099d7b5d5913c110d7273f4625618563a), continues 10.5281/zenodo.25777398.
+- Manuscript: new Section V-J; the CDIVS 2.0 endpoint (NOT MET) is unchanged.

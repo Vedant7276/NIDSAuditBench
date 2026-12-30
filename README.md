@@ -219,3 +219,18 @@ configurations that are not independent; the failure of the primary endpoint
 traces to check G flagging a correct pipeline on which the model had collapsed
 under domain shift (diagnosed exploratorily, not tested by an intervention); the
 weight analysis is exploratory. See Sections V-I and VI of the manuscript.
+
+## 10. Threshold-intervention test of check G
+
+Follow-up to section 9, pre-registered before the run (protocol and freeze hashes: Zenodo 10.5281/zenodo.25777398; tag `twoby2-binding`, commit 309253e). Wed-21-02-2018, models M2 and M3 (primary) and M1 (negative control), three replications; the decision threshold (deployed, or recalibrated on a disjoint labelled half) crossed with the input (correct pipeline K00, or 20 absent features K04).
+
+Result: primary endpoint P1 MET (check G3 fires at the deployed threshold and not at the recalibrated one on the correct pipeline, in 6 of 6 model-replications). P2 held (the integrity alert on K04 is raised at both thresholds) and the invariance check passed. The descriptive expectation for M1 (P3) was not met: G3 fired at the recalibrated threshold, where M1's predictions collapsed (M1 ranks the file inverted, ROC-AUC 0.11).
+
+Files: `cdivs2/CDIVS3_2x2_Protocol.md`, `cdivs2/FREEZE_HASHES_2X2.txt`, `cdivs2/code/run_2x2.py` (sub-commands `run` and `analyze`), `cdivs2/twoby2_run/` (36 run outputs), `cdivs2/twoby2_run.log`, `cdivs2/twoby2_analysis.txt`. Results tag `twoby2-results` (commit 61f75f6); archive: Zenodo 10.5281/zenodo.25784307.
+
+Reproduce the analysis (the run itself needs the CSE-CIC-IDS2018 files and the models, and was made once):
+
+    cd cdivs2/code
+    python3 run_2x2.py analyze --out ../twoby2_run
+
+Limits: one file, three models, one corruption fault; recalibration uses labels and is a diagnostic, not a method.

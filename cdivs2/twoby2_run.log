@@ -1,0 +1,53 @@
+deployed thresholds T0 (percent): {'M1': 10.0, 'M2': 61.0, 'M3': 43.0}
+2026-12-30 09:33:47,190 [INFO] Loaded 40000 rows, 80 columns from Wednesday-21-02-2018_TrafficForML_CICFlowMeter.csv (seed=7001, stratified=True)
+rep 1: sample seed 7001, calibration 20000 rows, evaluation 20000 rows, overlap 0
+  M2: T0 61.00  T1 0.0000 percent (calibration J 0.7644, calibration AUC 0.8802)
+    M2 K00 T0 thr 61.0000: verdict SAFE_FOR_INFERENCE pvs 0.8226 recall 0.0000 auc 0.876579375
+    M2 K00 T1 thr 0.0000: verdict SAFE_FOR_INFERENCE pvs 0.8826 recall 0.7625 auc 0.876579375
+    M2 K04 T0 thr 61.0000: verdict UNSAFE_DO_NOT_INTERPRET_RESULTS pvs 0.7441 recall 0.0000 auc 0.876050625
+    M2 K04 T1 thr 0.0000: verdict UNSAFE_DO_NOT_INTERPRET_RESULTS pvs 0.8041 recall 0.7624 auc 0.876050625
+  M3: T0 43.00  T1 0.0012 percent (calibration J 0.9934, calibration AUC 0.9934)
+    M3 K00 T0 thr 43.0000: verdict SAFE_FOR_INFERENCE pvs 0.8263 recall 0.0000 auc 0.99410044
+    M3 K00 T1 thr 0.0012: verdict SAFE_FOR_INFERENCE pvs 0.8863 recall 1.0000 auc 0.99410044
+    M3 K04 T0 thr 43.0000: verdict UNSAFE_DO_NOT_INTERPRET_RESULTS pvs 0.6716 recall 0.0000 auc 0.05364046
+    M3 K04 T1 thr 0.0012: verdict UNSAFE_DO_NOT_INTERPRET_RESULTS pvs 0.6716 recall 1.0000 auc 0.05364046
+  M1: T0 10.00  T1 13.5000 percent (calibration J 0.0145, calibration AUC 0.1095)
+    M1 K00 T0 thr 10.0000: verdict SAFE_FOR_INFERENCE pvs 0.8843 recall 0.1262 auc 0.11060615
+    M1 K00 T1 thr 13.5000: verdict SAFE_FOR_INFERENCE pvs 0.8243 recall 0.0210 auc 0.11060615
+    M1 K04 T0 thr 10.0000: verdict UNSAFE_DO_NOT_INTERPRET_RESULTS pvs 0.8048 recall 0.2389 auc 0.23521533
+    M1 K04 T1 thr 13.5000: verdict UNSAFE_DO_NOT_INTERPRET_RESULTS pvs 0.8048 recall 0.2375 auc 0.23521533
+2026-12-30 09:34:16,018 [INFO] Loaded 40000 rows, 80 columns from Wednesday-21-02-2018_TrafficForML_CICFlowMeter.csv (seed=7002, stratified=True)
+rep 2: sample seed 7002, calibration 20000 rows, evaluation 20000 rows, overlap 0
+  M2: T0 61.00  T1 0.0000 percent (calibration J 0.7549, calibration AUC 0.8753)
+    M2 K00 T0 thr 61.0000: verdict SAFE_FOR_INFERENCE pvs 0.8322 recall 0.0000 auc 0.87219996
+    M2 K00 T1 thr 0.0000: verdict SAFE_FOR_INFERENCE pvs 0.8922 recall 0.7544 auc 0.87219996
+    M2 K04 T0 thr 61.0000: verdict UNSAFE_DO_NOT_INTERPRET_RESULTS pvs 0.7097 recall 0.0000 auc 0.8712104799999999
+    M2 K04 T1 thr 0.0000: verdict UNSAFE_DO_NOT_INTERPRET_RESULTS pvs 0.7628 recall 0.7543 auc 0.8712104799999999
+  M3: T0 43.00  T1 0.0012 percent (calibration J 0.9941, calibration AUC 0.9941)
+    M3 K00 T0 thr 43.0000: verdict CAUTION_REVIEW_REQUIRED pvs 0.7904 recall 0.0000 auc 0.9931002600000001
+    M3 K00 T1 thr 0.0012: verdict SAFE_FOR_INFERENCE pvs 0.8504 recall 1.0000 auc 0.9931002600000001
+    M3 K04 T0 thr 43.0000: verdict UNSAFE_DO_NOT_INTERPRET_RESULTS pvs 0.6752 recall 0.0000 auc 0.05439456999999999
+    M3 K04 T1 thr 0.0012: verdict UNSAFE_DO_NOT_INTERPRET_RESULTS pvs 0.6752 recall 1.0000 auc 0.05439456999999999
+  M1: T0 10.00  T1 13.5000 percent (calibration J 0.0131, calibration AUC 0.1140)
+    M1 K00 T0 thr 10.0000: verdict SAFE_FOR_INFERENCE pvs 0.8937 recall 0.1316 auc 0.113985185
+    M1 K00 T1 thr 13.5000: verdict SAFE_FOR_INFERENCE pvs 0.8337 recall 0.0225 auc 0.113985185
+    M1 K04 T0 thr 10.0000: verdict UNSAFE_DO_NOT_INTERPRET_RESULTS pvs 0.8085 recall 0.2480 auc 0.24278701999999996
+    M1 K04 T1 thr 13.5000: verdict UNSAFE_DO_NOT_INTERPRET_RESULTS pvs 0.8085 recall 0.2456 auc 0.24278701999999996
+2026-12-30 09:34:44,311 [INFO] Loaded 40000 rows, 80 columns from Wednesday-21-02-2018_TrafficForML_CICFlowMeter.csv (seed=7003, stratified=True)
+rep 3: sample seed 7003, calibration 20000 rows, evaluation 20000 rows, overlap 0
+  M2: T0 61.00  T1 0.0000 percent (calibration J 0.7610, calibration AUC 0.8785)
+    M2 K00 T0 thr 61.0000: verdict SAFE_FOR_INFERENCE pvs 0.8226 recall 0.0000 auc 0.8736203250000001
+    M2 K00 T1 thr 0.0000: verdict SAFE_FOR_INFERENCE pvs 0.8826 recall 0.7558 auc 0.8736203250000001
+    M2 K04 T0 thr 61.0000: verdict UNSAFE_DO_NOT_INTERPRET_RESULTS pvs 0.7441 recall 0.0000 auc 0.872394505
+    M2 K04 T1 thr 0.0000: verdict UNSAFE_DO_NOT_INTERPRET_RESULTS pvs 0.8041 recall 0.7557 auc 0.872394505
+  M3: T0 43.00  T1 0.0014 percent (calibration J 0.9942, calibration AUC 0.9942)
+    M3 K00 T0 thr 43.0000: verdict CAUTION_REVIEW_REQUIRED pvs 0.7813 recall 0.0000 auc 0.9935009899999999
+    M3 K00 T1 thr 0.0014: verdict SAFE_FOR_INFERENCE pvs 0.8413 recall 1.0000 auc 0.9935009899999999
+    M3 K04 T0 thr 43.0000: verdict UNSAFE_DO_NOT_INTERPRET_RESULTS pvs 0.6716 recall 0.0000 auc 0.05703252
+    M3 K04 T1 thr 0.0014: verdict UNSAFE_DO_NOT_INTERPRET_RESULTS pvs 0.6716 recall 1.0000 auc 0.05703252
+  M1: T0 10.00  T1 13.5000 percent (calibration J 0.0116, calibration AUC 0.1100)
+    M1 K00 T0 thr 10.0000: verdict SAFE_FOR_INFERENCE pvs 0.8843 recall 0.1298 auc 0.11491991499999998
+    M1 K00 T1 thr 13.5000: verdict SAFE_FOR_INFERENCE pvs 0.8243 recall 0.0237 auc 0.11491991499999998
+    M1 K04 T0 thr 10.0000: verdict UNSAFE_DO_NOT_INTERPRET_RESULTS pvs 0.8048 recall 0.2466 auc 0.24098152499999997
+    M1 K04 T1 thr 13.5000: verdict UNSAFE_DO_NOT_INTERPRET_RESULTS pvs 0.8048 recall 0.2441 auc 0.24098152499999997
+done

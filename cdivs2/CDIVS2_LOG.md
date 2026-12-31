@@ -32,3 +32,6 @@
 - Primary endpoint P1 MET (6 of 6 model-replications). P2 held (integrity alert on K04 at both thresholds); invariance check OK. P3 (M1, descriptive) not met: G3 fired at the recalibrated threshold (M1 ranks the file inverted, ROC-AUC about 0.11).
 - Outputs at tag twoby2-results (61f75f6). Results archive: Zenodo DOI 10.5281/zenodo.25784307 (CDIVS2_2x2_results_v1.zip, SHA-256 4b5fa298f9badb07cbdd428bdfc49b3099d7b5d5913c110d7273f4625618563a), continues 10.5281/zenodo.25777398.
 - Manuscript: new Section V-J; the CDIVS 2.0 endpoint (NOT MET) is unchanged.
+
+## Third-party validator baselines: freeze, run and results (2026-12-31)
+Protocol frozen at commit 532e7f9 (tag baselines-binding) before any run on the fresh files. Frames rebuilt and checked against the archive (38 of 38 matched), baselines run once, results at commit 0dd0fb0 (tag baselines-results). Development file Wed-14-02 was used to test the machinery; changes made there are disclosed in protocol section 6 (float64 cast, TFDV tolerant forms). Two stated expectations were wrong (TFDV default flagged controls on one file only; TFDV with a domain did not flag every frame).

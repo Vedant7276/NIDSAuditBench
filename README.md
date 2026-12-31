@@ -234,3 +234,11 @@ Reproduce the analysis (the run itself needs the CSE-CIC-IDS2018 files and the m
     python3 run_2x2.py analyze --out ../twoby2_run
 
 Limits: one file, three models, one corruption fault; recalibration uses labels and is a diagnostic, not a method.
+
+## 11. Third-party validator baselines
+
+Pre-registered descriptive comparison of Great Expectations (1.25.0) and TFDV (1.22.0, three forms) with the Range, Drift and CDIVS validators on the CDIVS 2.0 faulty inputs (Tue-20-02, Wed-21-02), by fault category.
+Protocol: cdivs2/BASELINES_Protocol.md (commit 532e7f9, tag baselines-binding). Results: cdivs2/baselines_run/ (commit 0dd0fb0, tag baselines-results).
+Result: Great Expectations detects 5 of 15 design-invalid configurations (order, K08, K16) with 0 of 8 controls flagged; TFDV default flags controls on one file, TFDV tolerant detects none, TFDV with a domain flags all controls.
+Reproduce: export frames with cdivs2/code/export_frames.py (cnn_env, with --rundir for the archive check), run cdivs2/code/run_baselines.py in a separate environment, then python3 analyze_baselines2.py.
+Limits: default or simple tool settings, no drift comparators, one file pair, replication 0 only. The exported frames (about 300 MB) are not in the repository.

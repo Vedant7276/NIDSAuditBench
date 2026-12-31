@@ -1,0 +1,29 @@
+baseline comparison | files: ['Tue-20-02', 'Wed-21-02']
+
+GE               detected on both files  5/15 [0.15,0.58] | per file Tue 6  Wed 5 | controls flagged 0/8 [0.00,0.32]
+    order      n=3  detected on both files 3  (K01,K02,K03)
+    structure  n=2  detected on both files 0  ()
+    value      n=7  detected on both files 1  (K08)
+    semantic   n=1  detected on both files 0  ()
+    compound   n=2  detected on both files 1  (K16)
+
+TFDV-default     detected on both files  0/15 [0.00,0.20] | per file Tue 14  Wed 0 | controls flagged 4/8 [0.22,0.78]
+    order      n=3  detected on both files 0  ()
+    structure  n=2  detected on both files 0  ()
+    value      n=7  detected on both files 0  ()
+    semantic   n=1  detected on both files 0  ()
+    compound   n=2  detected on both files 0  ()
+
+TFDV-tolerant    detected on both files  0/15 [0.00,0.20] | per file Tue 0  Wed 0 | controls flagged 0/8 [0.00,0.32]
+    order      n=3  detected on both files 0  ()
+    structure  n=2  detected on both files 0  ()
+    value      n=7  detected on both files 0  ()
+    semantic   n=1  detected on both files 0  ()
+    compound   n=2  detected on both files 0  ()
+
+TFDV-tol-domain  detected on both files 13/15 [0.62,0.96] | per file Tue 15  Wed 13 | controls flagged 8/8 [0.68,1.00]
+    order      n=3  detected on both files 3  (K01,K02,K03)
+    structure  n=2  detected on both files 1  (K04)
+    value      n=7  detected on both files 7  (K06,K07,K08,K09,K10,K11,K12)
+    semantic   n=1  detected on both files 1  (K13)
+    compound   n=2  detected on both files 1  (K16)

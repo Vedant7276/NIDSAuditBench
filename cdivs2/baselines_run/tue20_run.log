@@ -1,0 +1,20 @@
+K00_s42  GE False                                TFDV True  tol False tol+domain True 
+K00_s43  GE False                                TFDV True  tol False tol+domain True 
+K00_s44  GE False                                TFDV True  tol False tol+domain True 
+K01_s42  GE True  expect_table_columns_to_match_ TFDV True  tol False tol+domain True 
+K02_s42  GE True  expect_table_columns_to_match_ TFDV True  tol False tol+domain True 
+K03_s42  GE True  expect_table_columns_to_match_ TFDV True  tol False tol+domain True 
+K04_s42  GE False                                TFDV True  tol False tol+domain True 
+K05_s42  GE False                                TFDV False tol False tol+domain True 
+K06_s42  GE True  expect_column_values_to_be_bet TFDV True  tol False tol+domain True 
+K07_s42  GE False                                TFDV True  tol False tol+domain True 
+K08_s42  GE True  expect_column_values_to_be_bet TFDV True  tol False tol+domain True 
+K09_s42  GE False                                TFDV True  tol False tol+domain True 
+K10_s42  GE False                                TFDV True  tol False tol+domain True 
+K11_s42  GE False                                TFDV True  tol False tol+domain True 
+K12_s42  GE False                                TFDV True  tol False tol+domain True 
+K13_s42  GE False                                TFDV True  tol False tol+domain True 
+K16_s42  GE True  expect_table_columns_to_match_ TFDV True  tol False tol+domain True 
+K17_s42  GE False                                TFDV True  tol False tol+domain True 
+K19_s42  GE False                                TFDV True  tol False tol+domain True 
+wrote ../baselines_run/tue20_baselines.json

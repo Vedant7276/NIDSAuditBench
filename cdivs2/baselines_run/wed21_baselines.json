@@ -1,0 +1,388 @@
+{
+ "K00_s42": {
+  "GE": {
+   "flag": false,
+   "failed_types": []
+  },
+  "TFDV-default": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tolerant": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tol-domain": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K00_s43": {
+  "GE": {
+   "flag": false,
+   "failed_types": []
+  },
+  "TFDV-default": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tolerant": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tol-domain": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K00_s44": {
+  "GE": {
+   "flag": false,
+   "failed_types": []
+  },
+  "TFDV-default": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tolerant": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tol-domain": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K01_s42": {
+  "GE": {
+   "flag": true,
+   "failed_types": [
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "TFDV-default": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tolerant": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tol-domain": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K02_s42": {
+  "GE": {
+   "flag": true,
+   "failed_types": [
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "TFDV-default": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tolerant": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tol-domain": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K03_s42": {
+  "GE": {
+   "flag": true,
+   "failed_types": [
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "TFDV-default": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tolerant": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tol-domain": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K04_s42": {
+  "GE": {
+   "flag": false,
+   "failed_types": []
+  },
+  "TFDV-default": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tolerant": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tol-domain": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K05_s42": {
+  "GE": {
+   "flag": false,
+   "failed_types": []
+  },
+  "TFDV-default": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tolerant": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tol-domain": {
+   "flag": false,
+   "reasons": []
+  }
+ },
+ "K06_s42": {
+  "GE": {
+   "flag": false,
+   "failed_types": []
+  },
+  "TFDV-default": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tolerant": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tol-domain": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K07_s42": {
+  "GE": {
+   "flag": false,
+   "failed_types": []
+  },
+  "TFDV-default": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tolerant": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tol-domain": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K08_s42": {
+  "GE": {
+   "flag": true,
+   "failed_types": [
+    "expect_column_values_to_be_between"
+   ]
+  },
+  "TFDV-default": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tolerant": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tol-domain": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K09_s42": {
+  "GE": {
+   "flag": false,
+   "failed_types": []
+  },
+  "TFDV-default": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tolerant": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tol-domain": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K10_s42": {
+  "GE": {
+   "flag": false,
+   "failed_types": []
+  },
+  "TFDV-default": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tolerant": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tol-domain": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K11_s42": {
+  "GE": {
+   "flag": false,
+   "failed_types": []
+  },
+  "TFDV-default": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tolerant": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tol-domain": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K12_s42": {
+  "GE": {
+   "flag": false,
+   "failed_types": []
+  },
+  "TFDV-default": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tolerant": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tol-domain": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K13_s42": {
+  "GE": {
+   "flag": false,
+   "failed_types": []
+  },
+  "TFDV-default": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tolerant": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tol-domain": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K16_s42": {
+  "GE": {
+   "flag": true,
+   "failed_types": [
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "TFDV-default": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tolerant": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tol-domain": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K17_s42": {
+  "GE": {
+   "flag": false,
+   "failed_types": []
+  },
+  "TFDV-default": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tolerant": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tol-domain": {
+   "flag": false,
+   "reasons": []
+  }
+ },
+ "K19_s42": {
+  "GE": {
+   "flag": false,
+   "failed_types": []
+  },
+  "TFDV-default": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tolerant": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-tol-domain": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ }
+}

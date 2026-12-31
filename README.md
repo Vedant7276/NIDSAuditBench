@@ -249,3 +249,11 @@ Protocol: cdivs2/REP_Protocol.md (commit 95b24b2, tag twoby2-rep-binding). Resul
 Result: only M3 could be tested (M2 ineligible, ROC-AUC below 0.70; M1 healthy at its deployed threshold). Primary endpoint P1-rep MET in 3 of 3: G3 fires at the deployed threshold and not at the recalibrated one. The verdict label printed by the script (INCONCLUSIVE) uses a threshold of 4 set for the first test and was not used, as the protocol states.
 The run was interrupted after replications 4 and 5 and completed with replication 6 in a second invocation (log twoby2_rep_tue20_part2.log; the first log is empty because of output buffering).
 Reproduce: python3 run_2x2.py analyze --out ../twoby2_rep_tue20 (from cdivs2/code).
+
+## 13. False-alarm study on clean samples (pre-registered, descriptive)
+
+Protocol: cdivs2/FA_Protocol.md (commit 469ba5e, tag fa-binding). Results: cdivs2/fa_tue20/ and cdivs2/fa_wed21/ (commit eb8c8f5, tag fa-results). Frozen harness and analysis code, run once.
+Design: correct pipeline (K00) with 20 further sample seeds (45 to 64) on each of Tue-20-02 and Wed-21-02, models M1, M2 and M3; seed 42 was re-run as a reproduction check and matched the archive for all six file and model pairs.
+Result (clean samples flagged out of 40): Range, Range-aligned, CDIVS without G3 and G4, and Range+CDIVS without G3 and G4 flagged 0 for every model; Drift flagged 40 for every model; CDIVS flagged 0 (M1), 1 (M2) and 15 (M3); Contract (S2) flagged 16 (all on Wed-21-02).
+CDIVS flags occurred only where check G3 fired, and G3 fired exactly where the label-based recall at the deployed threshold was below 0.01 (M3 on both files, M2 on Wed-21-02). Both statements written before the run held.
+Reproduce: python3 analyze_fa.py --file Tue-20-02=../fa_tue20 --file Wed-21-02=../fa_wed21 --archive Tue-20-02=../run_tue20 --archive Wed-21-02=../run_wed21 --profiles ../header_profiles_v2.json (from cdivs2/code).

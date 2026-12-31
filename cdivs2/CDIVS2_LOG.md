@@ -38,3 +38,7 @@ Protocol frozen at commit 532e7f9 (tag baselines-binding) before any run on the 
 
 ## Replication of the threshold-intervention test on Tue-20-02 (2026-12-31)
 Protocol frozen at commit 95b24b2 (tag twoby2-rep-binding) before the run. File chosen from archived label-based quantities (M3 collapsed at its deployed threshold with ROC-AUC 0.926; M2 ineligible; M1 healthy). The run was interrupted after two replications (cause not recorded, probably computer sleep) and the third replication was run in a second invocation of the same frozen script before any result had been inspected. Results at commit 60caecb (tag twoby2-rep-results): P1-rep MET 3 of 3 for M3; P2 held; M1 did not fire G3 at either threshold.
+
+## 2026-12-31 False-alarm study
+
+Protocol frozen (tag fa-binding, commit 469ba5e). Runs: harness2.py once per file (Tue-20-02 18:39 start, Wed-21-02 18:41 start local time), 63 output files each, no interruption. Analysis: analyze_fa.py, reproduction check OK for all six pairs. Results committed with tag fa-results (commit eb8c8f5). Outputs: fa_tue20/, fa_wed21/, fa_tue20.log, fa_wed21.log, fa_analysis.txt.

@@ -242,3 +242,10 @@ Protocol: cdivs2/BASELINES_Protocol.md (commit 532e7f9, tag baselines-binding). 
 Result: Great Expectations detects 5 of 15 design-invalid configurations (order, K08, K16) with 0 of 8 controls flagged; TFDV default flags controls on one file, TFDV tolerant detects none, TFDV with a domain flags all controls.
 Reproduce: export frames with cdivs2/code/export_frames.py (cnn_env, with --rundir for the archive check), run cdivs2/code/run_baselines.py in a separate environment, then python3 analyze_baselines2.py.
 Limits: default or simple tool settings, no drift comparators, one file pair, replication 0 only. The exported frames (about 300 MB) are not in the repository.
+
+## 12. Replication of the threshold-intervention test on Tue-20-02
+
+Protocol: cdivs2/REP_Protocol.md (commit 95b24b2, tag twoby2-rep-binding). Results: cdivs2/twoby2_rep_tue20/ (commit 60caecb, tag twoby2-rep-results). Same frozen script run_2x2.py, replications 4 to 6.
+Result: only M3 could be tested (M2 ineligible, ROC-AUC below 0.70; M1 healthy at its deployed threshold). Primary endpoint P1-rep MET in 3 of 3: G3 fires at the deployed threshold and not at the recalibrated one. The verdict label printed by the script (INCONCLUSIVE) uses a threshold of 4 set for the first test and was not used, as the protocol states.
+The run was interrupted after replications 4 and 5 and completed with replication 6 in a second invocation (log twoby2_rep_tue20_part2.log; the first log is empty because of output buffering).
+Reproduce: python3 run_2x2.py analyze --out ../twoby2_rep_tue20 (from cdivs2/code).

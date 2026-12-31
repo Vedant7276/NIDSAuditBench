@@ -35,3 +35,6 @@
 
 ## Third-party validator baselines: freeze, run and results (2026-12-31)
 Protocol frozen at commit 532e7f9 (tag baselines-binding) before any run on the fresh files. Frames rebuilt and checked against the archive (38 of 38 matched), baselines run once, results at commit 0dd0fb0 (tag baselines-results). Development file Wed-14-02 was used to test the machinery; changes made there are disclosed in protocol section 6 (float64 cast, TFDV tolerant forms). Two stated expectations were wrong (TFDV default flagged controls on one file only; TFDV with a domain did not flag every frame).
+
+## Replication of the threshold-intervention test on Tue-20-02 (2026-12-31)
+Protocol frozen at commit 95b24b2 (tag twoby2-rep-binding) before the run. File chosen from archived label-based quantities (M3 collapsed at its deployed threshold with ROC-AUC 0.926; M2 ineligible; M1 healthy). The run was interrupted after two replications (cause not recorded, probably computer sleep) and the third replication was run in a second invocation of the same frozen script before any result had been inspected. Results at commit 60caecb (tag twoby2-rep-results): P1-rep MET 3 of 3 for M3; P2 held; M1 did not fire G3 at either threshold.

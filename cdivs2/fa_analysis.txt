@@ -1,0 +1,45 @@
+reproduction check Tue-20-02 M1 seed 42: OK
+reproduction check Tue-20-02 M2 seed 42: OK
+reproduction check Tue-20-02 M3 seed 42: OK
+reproduction check Wed-21-02 M1 seed 42: OK
+reproduction check Wed-21-02 M2 seed 42: OK
+reproduction check Wed-21-02 M3 seed 42: OK
+
+== model M1: clean samples flagged (K00, seeds 45-64, files Tue-20-02, Wed-21-02) ==
+  CDIVS         0/40 [0.00,0.09]  per file [0, 0]
+  CDIVS-noG     0/40 [0.00,0.09]  per file [0, 0]
+  R             0/40 [0.00,0.09]  per file [0, 0]
+  R-aligned     0/40 [0.00,0.09]  per file [0, 0]
+  R+CDIVS       0/40 [0.00,0.09]  per file [0, 0]
+  R+CDIVS-noG   0/40 [0.00,0.09]  per file [0, 0]
+  D            40/40 [0.91,1.00]  per file [20, 20]
+  S2           16/40 [0.26,0.55]  per file [0, 16]
+  extra (flagged by R+CDIVS, not by R): 0/40 [0.00,0.09]
+  Tue-20-02: G3 fires 0/20; recall below 0.01 at the deployed threshold 0/20; both 0/20
+  Wed-21-02: G3 fires 0/20; recall below 0.01 at the deployed threshold 0/20; both 0/20
+
+== model M2: clean samples flagged (K00, seeds 45-64, files Tue-20-02, Wed-21-02) ==
+  CDIVS         1/40 [0.00,0.13]  per file [0, 1]
+  CDIVS-noG     0/40 [0.00,0.09]  per file [0, 0]
+  R             0/40 [0.00,0.09]  per file [0, 0]
+  R-aligned     0/40 [0.00,0.09]  per file [0, 0]
+  R+CDIVS       1/40 [0.00,0.13]  per file [0, 1]
+  R+CDIVS-noG   0/40 [0.00,0.09]  per file [0, 0]
+  D            40/40 [0.91,1.00]  per file [20, 20]
+  S2           16/40 [0.26,0.55]  per file [0, 16]
+  extra (flagged by R+CDIVS, not by R): 1/40 [0.00,0.13]
+  Tue-20-02: G3 fires 0/20; recall below 0.01 at the deployed threshold 0/20; both 0/20
+  Wed-21-02: G3 fires 20/20; recall below 0.01 at the deployed threshold 20/20; both 20/20
+
+== model M3: clean samples flagged (K00, seeds 45-64, files Tue-20-02, Wed-21-02) ==
+  CDIVS        15/40 [0.24,0.53]  per file [0, 15]
+  CDIVS-noG     0/40 [0.00,0.09]  per file [0, 0]
+  R             0/40 [0.00,0.09]  per file [0, 0]
+  R-aligned     0/40 [0.00,0.09]  per file [0, 0]
+  R+CDIVS      15/40 [0.24,0.53]  per file [0, 15]
+  R+CDIVS-noG   0/40 [0.00,0.09]  per file [0, 0]
+  D            40/40 [0.91,1.00]  per file [20, 20]
+  S2           16/40 [0.26,0.55]  per file [0, 16]
+  extra (flagged by R+CDIVS, not by R): 15/40 [0.24,0.53]
+  Tue-20-02: G3 fires 20/20; recall below 0.01 at the deployed threshold 20/20; both 20/20
+  Wed-21-02: G3 fires 20/20; recall below 0.01 at the deployed threshold 20/20; both 20/20

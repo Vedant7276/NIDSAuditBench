@@ -1,0 +1,20 @@
+[    17s] sampled {'file': 'Friday-02-03-2018_TrafficForML_CICFlowMeter.csv', 'seen': 1048575, 'kept': 156145}
+[    41s] sampled {'file': 'Friday-16-02-2018_TrafficForML_CICFlowMeter.csv', 'seen': 1048575, 'kept': 157025}
+[    60s] sampled {'file': 'Friday-23-02-2018_TrafficForML_CICFlowMeter.csv', 'seen': 1048575, 'kept': 156403}
+[   235s] sampled {'file': 'Thuesday-20-02-2018_TrafficForML_CICFlowMeter.csv', 'seen': 7948748, 'kept': 1183555}
+[   245s] sampled {'file': 'Thursday-01-03-2018_TrafficForML_CICFlowMeter.csv', 'seen': 331125, 'kept': 49119}
+[   263s] sampled {'file': 'Thursday-15-02-2018_TrafficForML_CICFlowMeter.csv', 'seen': 1048575, 'kept': 155942}
+[   280s] sampled {'file': 'Thursday-22-02-2018_TrafficForML_CICFlowMeter.csv', 'seen': 1048575, 'kept': 156414}
+[   298s] sampled {'file': 'Wednesday-14-02-2018_TrafficForML_CICFlowMeter.csv', 'seen': 1048575, 'kept': 156062}
+[   315s] sampled {'file': 'Wednesday-21-02-2018_TrafficForML_CICFlowMeter.csv', 'seen': 1048575, 'kept': 157618}
+[   330s] sampled {'file': 'Wednesday-28-02-2018_TrafficForML_CICFlowMeter.csv', 'seen': 613104, 'kept': 90729}
+[   333s] split {'n_fit': 1741688, 'n_cal': 193521, 'n_test': 483803, 'attack_share': 0.17005992529181335}
+[   792s] m1_trained {'fallback_half_fit': False}
+[   916s] m2_trained {'n_iter': 26}
+[  1000s] m3_trained {'n_iter': 300}
+M1 RF: threshold 0.74 (F1 0.9692 on calibration), IDS2018 test ROC-AUC 0.9847, recall 0.9428, fallback half fit False
+M2 MLP: threshold 0.44 (F1 0.9685), test ROC-AUC 0.9867, recall 0.9412, n_iter 26
+M3 HGB: threshold 0.69 (F1 0.9697), test ROC-AUC 0.9914, recall 0.9412, n_iter 300
+check (d) reload reproduces test predictions: [('M1', True), ('M3', True), ('M2', True)]
+usable (every model ROC-AUC >= 0.90 on the IDS2018 test split): True
+[  1077s] done {'usable': True, 'reload_ok': True}

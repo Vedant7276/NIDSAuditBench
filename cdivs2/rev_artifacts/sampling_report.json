@@ -1,0 +1,47 @@
+{
+ "frac": 0.15,
+ "n_rows": 2419012,
+ "attack_share": 0.17005992529181335,
+ "per_file": {
+  "Friday-02-03-2018_TrafficForML_CICFlowMeter.csv": {
+   "rows_seen": 1048575,
+   "rows_kept": 156145
+  },
+  "Friday-16-02-2018_TrafficForML_CICFlowMeter.csv": {
+   "rows_seen": 1048575,
+   "rows_kept": 157025
+  },
+  "Friday-23-02-2018_TrafficForML_CICFlowMeter.csv": {
+   "rows_seen": 1048575,
+   "rows_kept": 156403
+  },
+  "Thuesday-20-02-2018_TrafficForML_CICFlowMeter.csv": {
+   "rows_seen": 7948748,
+   "rows_kept": 1183555
+  },
+  "Thursday-01-03-2018_TrafficForML_CICFlowMeter.csv": {
+   "rows_seen": 331125,
+   "rows_kept": 49119
+  },
+  "Thursday-15-02-2018_TrafficForML_CICFlowMeter.csv": {
+   "rows_seen": 1048575,
+   "rows_kept": 155942
+  },
+  "Thursday-22-02-2018_TrafficForML_CICFlowMeter.csv": {
+   "rows_seen": 1048575,
+   "rows_kept": 156414
+  },
+  "Wednesday-14-02-2018_TrafficForML_CICFlowMeter.csv": {
+   "rows_seen": 1048575,
+   "rows_kept": 156062
+  },
+  "Wednesday-21-02-2018_TrafficForML_CICFlowMeter.csv": {
+   "rows_seen": 1048575,
+   "rows_kept": 157618
+  },
+  "Wednesday-28-02-2018_TrafficForML_CICFlowMeter.csv": {
+   "rows_seen": 613104,
+   "rows_kept": 90729
+  }
+ }
+}

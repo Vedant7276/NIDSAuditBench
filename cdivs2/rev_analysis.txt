@@ -1,0 +1,115 @@
+CDIVS 2.0 analysis | files: ['Tue-2017', 'Wed-2017'] | profile source: ../rev_header_profiles.json
+
+================ model M1 ================
+validator    det both  Tue-2017  Wed-2017  FA (8 ctrl) K19 cfg        K18 Tue   K18 Wed  
+CDIVS         7/15 [0.25,0.70]  7/15  7/15   0/8  False  False False
+CDIVS-noG     6/15 [0.20,0.64]  6/15  6/15   0/8  False  False False
+R            10/15 [0.42,0.85] 10/15 15/15   4/8  True  True True
+R-aligned     7/15 [0.25,0.70]  7/15 15/15   4/8  True  False True
+R+CDIVS      10/15 [0.42,0.85] 10/15 15/15   4/8  True  True True
+R+CDIVS-noG  10/15 [0.42,0.85] 10/15 15/15   4/8  True  True True
+D             9/15 [0.36,0.80]  9/15 15/15   4/8  True  False True
+S2            5/15 [0.15,0.58]  5/15  5/15   0/8  False  False False
+  by category, detected on both files (R, CDIVS, R+CDIVS):
+    compound   n=2  R 2  CDIVS 2  R+CDIVS 2
+    order      n=3  R 3  CDIVS 3  R+CDIVS 3
+    semantic   n=1  R 0  CDIVS 0  R+CDIVS 0
+    structure  n=2  R 2  CDIVS 2  R+CDIVS 2
+    value      n=7  R 3  CDIVS 0  R+CDIVS 3
+
+================ model M2 ================
+validator    det both  Tue-2017  Wed-2017  FA (8 ctrl) K19 cfg        K18 Tue   K18 Wed  
+CDIVS         7/15 [0.25,0.70]  7/15  7/15   0/8  False  False False
+CDIVS-noG     7/15 [0.25,0.70]  7/15  7/15   0/8  False  False False
+R            10/15 [0.42,0.85] 10/15 15/15   4/8  True  True True
+R-aligned     7/15 [0.25,0.70]  7/15 15/15   4/8  True  False True
+R+CDIVS      10/15 [0.42,0.85] 10/15 15/15   4/8  True  True True
+R+CDIVS-noG  10/15 [0.42,0.85] 10/15 15/15   4/8  True  True True
+D             9/15 [0.36,0.80]  9/15 15/15   4/8  True  False True
+S2            5/15 [0.15,0.58]  5/15  5/15   0/8  False  False False
+  pipeline faults (M2 only, K14 and K15 do not apply to M1 and M3; flags, both files): K14 {'CDIVS': [False, False], 'R': [False, True], 'R+CDIVS': [False, True]}; K15 {'CDIVS': [False, False], 'R': [False, True], 'R+CDIVS': [False, True]}
+  by category, detected on both files (R, CDIVS, R+CDIVS):
+    compound   n=2  R 2  CDIVS 2  R+CDIVS 2
+    order      n=3  R 3  CDIVS 3  R+CDIVS 3
+    semantic   n=1  R 0  CDIVS 0  R+CDIVS 0
+    structure  n=2  R 2  CDIVS 2  R+CDIVS 2
+    value      n=7  R 3  CDIVS 0  R+CDIVS 3
+
+================ model M3 ================
+validator    det both  Tue-2017  Wed-2017  FA (8 ctrl) K19 cfg        K18 Tue   K18 Wed  
+CDIVS         7/15 [0.25,0.70]  7/15  7/15   0/8  False  False False
+CDIVS-noG     7/15 [0.25,0.70]  7/15  7/15   0/8  False  False False
+R            10/15 [0.42,0.85] 10/15 15/15   4/8  True  True True
+R-aligned     7/15 [0.25,0.70]  7/15 15/15   4/8  True  False True
+R+CDIVS      10/15 [0.42,0.85] 10/15 15/15   4/8  True  True True
+R+CDIVS-noG  10/15 [0.42,0.85] 10/15 15/15   4/8  True  True True
+D             9/15 [0.36,0.80]  9/15 15/15   4/8  True  False True
+S2            5/15 [0.15,0.58]  5/15  5/15   0/8  False  False False
+  by category, detected on both files (R, CDIVS, R+CDIVS):
+    compound   n=2  R 2  CDIVS 2  R+CDIVS 2
+    order      n=3  R 3  CDIVS 3  R+CDIVS 3
+    semantic   n=1  R 0  CDIVS 0  R+CDIVS 0
+    structure  n=2  R 2  CDIVS 2  R+CDIVS 2
+    value      n=7  R 3  CDIVS 0  R+CDIVS 3
+
+PRIMARY ENDPOINT (M2, design endpoint, 15 configurations): R+CDIVS 10, R 10, difference 0 (need >= 2); control observations flagged by R+CDIVS but not R: 0 (need 0) -> NOT MET
+
+SECONDARY REPLICATION (fault seeds 20260+n, +100, +200; cluster = configuration; not part of the primary endpoint)
+  M1 rep 0: R 10, CDIVS 7, R+CDIVS 10; rep 1: R 11, CDIVS 7, R+CDIVS 11; rep 2: R 11, CDIVS 7, R+CDIVS 11
+     mean extra detections of R+CDIVS over R per 15 configurations: 0.00, 95% bootstrap CI (0.00, 0.00); control observations flagged by R+CDIVS but not R: 0
+  M2 rep 0: R 10, CDIVS 7, R+CDIVS 10; rep 1: R 11, CDIVS 7, R+CDIVS 11; rep 2: R 11, CDIVS 7, R+CDIVS 11
+     mean extra detections of R+CDIVS over R per 15 configurations: 0.00, 95% bootstrap CI (0.00, 0.00); control observations flagged by R+CDIVS but not R: 0
+  M3 rep 0: R 10, CDIVS 7, R+CDIVS 10; rep 1: R 11, CDIVS 7, R+CDIVS 11; rep 2: R 11, CDIVS 7, R+CDIVS 11
+     mean extra detections of R+CDIVS over R per 15 configurations: 0.00, 95% bootstrap CI (0.00, 0.00); control observations flagged by R+CDIVS but not R: 0
+
+OUTCOME M1 Tue-2017 (K00 ROC-AUC 0.836): outcome-invalid 19 of 19 observations: ['K00', 'K00', 'K01', 'K02', 'K03', 'K04', 'K05', 'K06', 'K07', 'K08', 'K09', 'K10', 'K11', 'K12', 'K13', 'K16', 'K17', 'K18', 'K19']
+  order faults: {'K01': ['C4'], 'K02': ['C4'], 'K03': ['C4']}
+  CDIVS        TP  7 FN 12 FP  0 TN  0  detection 7/19 [0.19,0.59]
+  CDIVS-noG    TP  6 FN 13 FP  0 TN  0  detection 6/19 [0.15,0.54]
+  R            TP 11 FN  8 FP  0 TN  0  detection 11/19 [0.36,0.77]
+  R+CDIVS      TP 11 FN  8 FP  0 TN  0  detection 11/19 [0.36,0.77]
+
+OUTCOME M1 Wed-2017 (K00 ROC-AUC 0.963): outcome-invalid 6 of 19 observations: ['K02', 'K03', 'K04', 'K05', 'K08', 'K17']
+  order faults: {'K01': [], 'K02': ['C1', 'C4'], 'K03': ['C1', 'C4']}
+  CDIVS        TP  5 FN  1 FP  2 TN 11  detection 5/6 [0.44,0.97]
+  CDIVS-noG    TP  4 FN  2 FP  2 TN 11  detection 4/6 [0.30,0.90]
+  R            TP  6 FN  0 FP 13 TN  0  detection 6/6 [0.61,1.00]
+  R+CDIVS      TP  6 FN  0 FP 13 TN  0  detection 6/6 [0.61,1.00]
+
+OUTCOME M2 Tue-2017 (K00 ROC-AUC 0.886): outcome-invalid 8 of 19 observations: ['K01', 'K02', 'K03', 'K04', 'K05', 'K08', 'K16', 'K17']
+  order faults: {'K01': ['C1', 'C2', 'C3', 'C4'], 'K02': ['C1', 'C2', 'C3'], 'K03': ['C1', 'C2', 'C3']}
+  CDIVS        TP  7 FN  1 FP  0 TN 11  detection 7/8 [0.53,0.98]
+  CDIVS-noG    TP  7 FN  1 FP  0 TN 11  detection 7/8 [0.53,0.98]
+  R            TP  8 FN  0 FP  3 TN  8  detection 8/8 [0.68,1.00]
+  R+CDIVS      TP  8 FN  0 FP  3 TN  8  detection 8/8 [0.68,1.00]
+
+OUTCOME M2 Wed-2017: not eligible (correct-pipeline ROC-AUC 0.40530696499999996 < 0.70)
+
+OUTCOME M3 Tue-2017 (K00 ROC-AUC 0.924): outcome-invalid 7 of 19 observations: ['K02', 'K03', 'K04', 'K05', 'K06', 'K13', 'K17']
+  order faults: {'K01': [], 'K02': ['C1', 'C2', 'C3'], 'K03': ['C1']}
+  CDIVS        TP  5 FN  2 FP  2 TN 10  detection 5/7 [0.36,0.92]
+  CDIVS-noG    TP  5 FN  2 FP  2 TN 10  detection 5/7 [0.36,0.92]
+  R            TP  5 FN  2 FP  6 TN  6  detection 5/7 [0.36,0.92]
+  R+CDIVS      TP  5 FN  2 FP  6 TN  6  detection 5/7 [0.36,0.92]
+
+OUTCOME M3 Wed-2017 (K00 ROC-AUC 0.955): outcome-invalid 5 of 19 observations: ['K02', 'K03', 'K04', 'K05', 'K17']
+  order faults: {'K01': [], 'K02': ['C1', 'C2', 'C3'], 'K03': ['C1']}
+  CDIVS        TP  5 FN  0 FP  2 TN 12  detection 5/5 [0.57,1.00]
+  CDIVS-noG    TP  5 FN  0 FP  2 TN 12  detection 5/5 [0.57,1.00]
+  R            TP  5 FN  0 FP 14 TN  0  detection 5/5 [0.57,1.00]
+  R+CDIVS      TP  5 FN  0 FP 14 TN  0  detection 5/5 [0.57,1.00]
+
+M1 bootstrap (2000 reps, seed 0): R+CDIVS minus R detected, 95% percentile CI (0.0, 0.0)
+  AUROC CDIVS      with K18 0.728 (0.58, 0.867) | without K18 0.727 (0.58, 0.867)
+  AUROC CDIVS-noG  with K18 0.728 (0.58, 0.867) | without K18 0.727 (0.58, 0.867)
+  AUROC R          with K18 0.627 (0.303, 0.88) | without K18 0.783 (0.653, 0.906)
+
+M2 bootstrap (2000 reps, seed 0): R+CDIVS minus R detected, 95% percentile CI (0.0, 0.0)
+  AUROC CDIVS      with K18 0.718 (0.573, 0.867) | without K18 0.719 (0.573, 0.867)
+  AUROC CDIVS-noG  with K18 0.718 (0.573, 0.867) | without K18 0.719 (0.573, 0.867)
+  AUROC R          with K18 0.627 (0.312, 0.868) | without K18 0.783 (0.661, 0.894)
+
+M3 bootstrap (2000 reps, seed 0): R+CDIVS minus R detected, 95% percentile CI (0.0, 0.0)
+  AUROC CDIVS      with K18 0.718 (0.583, 0.867) | without K18 0.719 (0.583, 0.867)
+  AUROC CDIVS-noG  with K18 0.718 (0.583, 0.867) | without K18 0.719 (0.583, 0.867)
+  AUROC R          with K18 0.627 (0.297, 0.873) | without K18 0.783 (0.665, 0.905)

@@ -257,3 +257,10 @@ Design: correct pipeline (K00) with 20 further sample seeds (45 to 64) on each o
 Result (clean samples flagged out of 40): Range, Range-aligned, CDIVS without G3 and G4, and Range+CDIVS without G3 and G4 flagged 0 for every model; Drift flagged 40 for every model; CDIVS flagged 0 (M1), 1 (M2) and 15 (M3); Contract (S2) flagged 16 (all on Wed-21-02).
 CDIVS flags occurred only where check G3 fired, and G3 fired exactly where the label-based recall at the deployed threshold was below 0.01 (M3 on both files, M2 on Wed-21-02). Both statements written before the run held.
 Reproduce: python3 analyze_fa.py --file Tue-20-02=../fa_tue20 --file Wed-21-02=../fa_wed21 --archive Tue-20-02=../run_tue20 --archive Wed-21-02=../run_wed21 --profiles ../header_profiles_v2.json (from cdivs2/code).
+
+## 14. Screen of fresh files for a second M2 test (pre-registered, label-only)
+
+Protocol: cdivs2/SCREEN_Protocol.md (commit d0c412c, tag screen-binding). Results: cdivs2/screen_thu22/, screen_fri23/, screen_wed28/, screen_thu01/, screen_fri02/ and screen_analysis.txt (commit 5ba14bb, tag screen-results). Frozen harness, one K00 sample (seed 42) per file, run once.
+Rule: M2 qualifies on a file if ROC-AUC is at least 0.70 and attack recall at the deployed threshold (61 percent) is below 0.01 on the correct pipeline.
+Result: no file qualifies. M2 ROC-AUC was 0.45 (Thu-22-02), 0.39 (Fri-23-02), 0.49 (Wed-28-02), 0.58 (Thu-01-03) and 0.40 (Fri-02-03); recall was below 0.01 on Thu-22-02 and Fri-02-03 only. M2 therefore stays tested on one file (Wed-21-02). M3 on Fri-02-03 (recall 0.0000, ROC-AUC 0.868) would be eligible, but no test on it is pre-registered.
+Reproduce: python3 screen_m2.py (from cdivs2/code).

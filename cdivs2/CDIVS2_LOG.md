@@ -42,3 +42,7 @@ Protocol frozen at commit 95b24b2 (tag twoby2-rep-binding) before the run. File 
 ## 2026-12-31 False-alarm study
 
 Protocol frozen (tag fa-binding, commit 469ba5e). Runs: harness2.py once per file (Tue-20-02 18:39 start, Wed-21-02 18:41 start local time), 63 output files each, no interruption. Analysis: analyze_fa.py, reproduction check OK for all six pairs. Results committed with tag fa-results (commit eb8c8f5). Outputs: fa_tue20/, fa_wed21/, fa_tue20.log, fa_wed21.log, fa_analysis.txt.
+
+## 2027-01-01 Screen of fresh files for a second M2 test
+
+Protocol frozen (tag screen-binding, commit d0c412c). Harness run once per file on Thu-22-02, Fri-23-02, Wed-28-02, Thu-01-03 and Fri-02-03 (K00, seed 42), then screen_m2.py once. No file qualifies for M2. Results committed with tag screen-results (commit 5ba14bb).

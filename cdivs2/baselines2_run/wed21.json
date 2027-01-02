@@ -1,0 +1,2885 @@
+{
+ "K00_s42": {
+  "GE-full-0.01": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.75": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-drift-only-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-1.00": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K00_s43": {
+  "GE-full-0.01": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.75": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-drift-only-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-1.00": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K00_s44": {
+  "GE-full-0.01": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.75": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-drift-only-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-1.00": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K01_s42": {
+  "GE-full-0.01": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "GE-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "GE-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "GE-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "GE-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "GE-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "GE-full-0.75": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "GE-full-1.00": {
+   "flag": true,
+   "reasons": [
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "TFDV-drift-only-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-1.00": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K02_s42": {
+  "GE-full-0.01": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "GE-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "GE-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "GE-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "GE-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "GE-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "GE-full-0.75": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "GE-full-1.00": {
+   "flag": true,
+   "reasons": [
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "TFDV-drift-only-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-1.00": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K03_s42": {
+  "GE-full-0.01": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "GE-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "GE-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "GE-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "GE-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "GE-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "GE-full-0.75": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "GE-full-1.00": {
+   "flag": true,
+   "reasons": [
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "TFDV-drift-only-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-1.00": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K04_s42": {
+  "GE-full-0.01": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.75": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-drift-only-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-1.00": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K05_s42": {
+  "GE-full-0.01": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.75": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-drift-only-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-full-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-full-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-full-1.00": {
+   "flag": false,
+   "reasons": []
+  }
+ },
+ "K06_s42": {
+  "GE-full-0.01": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.75": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-drift-only-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-1.00": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K07_s42": {
+  "GE-full-0.01": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.75": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-drift-only-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-1.00": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K08_s42": {
+  "GE-full-0.01": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_column_values_to_be_between"
+   ]
+  },
+  "GE-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_column_values_to_be_between"
+   ]
+  },
+  "GE-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_column_values_to_be_between"
+   ]
+  },
+  "GE-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_column_values_to_be_between"
+   ]
+  },
+  "GE-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_column_values_to_be_between"
+   ]
+  },
+  "GE-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_column_values_to_be_between"
+   ]
+  },
+  "GE-full-0.75": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_column_values_to_be_between"
+   ]
+  },
+  "GE-full-1.00": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_column_values_to_be_between"
+   ]
+  },
+  "TFDV-drift-only-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-1.00": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K09_s42": {
+  "GE-full-0.01": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.75": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-drift-only-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-1.00": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K10_s42": {
+  "GE-full-0.01": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.75": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-drift-only-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-1.00": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K11_s42": {
+  "GE-full-0.01": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.75": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-drift-only-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-1.00": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K12_s42": {
+  "GE-full-0.01": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.75": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-drift-only-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-1.00": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K13_s42": {
+  "GE-full-0.01": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.75": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-drift-only-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-1.00": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K16_s42": {
+  "GE-full-0.01": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "GE-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "GE-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "GE-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "GE-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "GE-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "GE-full-0.75": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between",
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "GE-full-1.00": {
+   "flag": true,
+   "reasons": [
+    "expect_table_columns_to_match_ordered_list"
+   ]
+  },
+  "TFDV-drift-only-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-1.00": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ },
+ "K17_s42": {
+  "GE-full-0.01": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.75": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-drift-only-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-full-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-full-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-full-1.00": {
+   "flag": false,
+   "reasons": []
+  }
+ },
+ "K19_s42": {
+  "GE-full-0.01": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-0.75": {
+   "flag": true,
+   "reasons": [
+    "expect_column_quantile_values_to_be_between"
+   ]
+  },
+  "GE-full-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-drift-only-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous"
+   ]
+  },
+  "TFDV-drift-only-1.00": {
+   "flag": false,
+   "reasons": []
+  },
+  "TFDV-full-0.05": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.10": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.20": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.30": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Multiple errors"
+   ]
+  },
+  "TFDV-full-0.50": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.70": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-0.90": {
+   "flag": true,
+   "reasons": [
+    "High approximate Jensen-Shannon divergence between current and previous",
+    "Out-of-range values"
+   ]
+  },
+  "TFDV-full-1.00": {
+   "flag": true,
+   "reasons": [
+    "Out-of-range values"
+   ]
+  }
+ }
+}

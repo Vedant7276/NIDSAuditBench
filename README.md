@@ -288,3 +288,13 @@ Result (model M2; M3 identical, M1 differs only for CDIVS without check G): prim
 CDIVS detected 7 of 15 (order 3/3, structure 2/2, compound 2/2, value 0/7, semantic 0/1) with 0 of 8 controls flagged. The range check flagged 4 of 8 controls over both files; the split by file was not tabulated and the cause was not examined.
 
 Full output: cdivs2/rev_analysis.txt and cdivs2/rev_desc.txt. Dry-run folders (rev_dry, rev_dry_run, rev_dry_run_full) are not committed and are disclosed in REV_Protocol section 8.
+
+## 16. Stronger third-party baselines (pre-registered)
+
+Great Expectations quantile expectations and TFDV drift comparators were added to the first-round suites, on the same 38 frames (Tue-20-02, Wed-21-02), over fixed grids plus a calibration rule (smallest grid value flagging none of four clean frames of the development file Wed-14-02). 24 variants. Protocol: cdivs2/BASELINES2_Protocol.md.
+
+Git record: baselines2-binding (bb2ed53), baselines2-results (4d3d41c). Hashes: cdivs2/FREEZE_HASHES_BASELINES2.txt. The frames are hashed but not committed.
+
+Result: 0 of 24 variants detect at least 10 of 15 design-invalid configurations with 0 of 8 control observations flagged. 21 variants detect all 15 and flag all 8 controls; TFDV with domain at j = 1.00 detects 13 and flags 8 controls; calibrated Great Expectations (t = 1.00) detects 5 of 15 with 0 of 8 controls; calibrated TFDV drift-only (j = 1.00) detects 0 of 15 with 0 of 8 controls; TFDV with domain has no calibrated variant. The first development run with narrower grids flagged every frame; the grids and the calibration rule were changed before the tag (protocol section 6).
+
+Full output: cdivs2/baselines2_analysis.txt.

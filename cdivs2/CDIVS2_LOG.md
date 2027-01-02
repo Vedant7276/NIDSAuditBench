@@ -50,3 +50,7 @@ Protocol frozen (tag screen-binding, commit d0c412c). Harness run once per file 
 ## Reverse-direction replication
 
 Frozen (rev-binding, e643d6c), models trained (rev-models, 2486805), single run of each test file (rev-results, 1bade00). Primary endpoint not met: R+CDIVS 10 of 15, R 10 of 15. CDIVS 7 of 15, 0 of 8 controls; range check flagged 4 of 8 controls. See README section 15.
+
+## Stronger baselines round
+
+Frozen (baselines2-binding, bb2ed53), single run (baselines2-results, 4d3d41c). 0 of 24 variants competitive; calibrated Great Expectations 5 of 15 with 0 of 8 controls, calibrated TFDV drift-only 0 of 15 with 0 of 8 controls. See README section 16.

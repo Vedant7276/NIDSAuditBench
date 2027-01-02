@@ -264,3 +264,27 @@ Protocol: cdivs2/SCREEN_Protocol.md (commit d0c412c, tag screen-binding). Result
 Rule: M2 qualifies on a file if ROC-AUC is at least 0.70 and attack recall at the deployed threshold (61 percent) is below 0.01 on the correct pipeline.
 Result: no file qualifies. M2 ROC-AUC was 0.45 (Thu-22-02), 0.39 (Fri-23-02), 0.49 (Wed-28-02), 0.58 (Thu-01-03) and 0.40 (Fri-02-03); recall was below 0.01 on Thu-22-02 and Fri-02-03 only. M2 therefore stays tested on one file (Wed-21-02). M3 on Fri-02-03 (recall 0.0000, ROC-AUC 0.868) would be eligible, but no test on it is pre-registered.
 Reproduce: python3 screen_m2.py (from cdivs2/code).
+
+## 15. Reverse-direction replication (pre-registered)
+
+Models trained on CSE-CIC-IDS2018 (15 percent sample of ten day files, 77 features) and evaluated on two CICIDS2017 files (Tuesday, Wednesday) with the frozen harness, faults and analysis. Protocol: cdivs2/REV_Protocol.md.
+
+Git record: rev-binding (e643d6c), rev-models (2486805), rev-results (1bade00). Model binaries are not committed; their hashes are in cdivs2/rev_artifacts/MODEL_HASHES_REV.txt.
+
+Result (model M2; M3 identical, M1 differs only for CDIVS without check G): primary endpoint NOT MET. Range + CDIVS detected 10 of 15 design-invalid configurations, the range check alone 10 of 15 (difference 0, at least 2 required); no control was flagged by the union and not by the range check.
+
+CDIVS detected 7 of 15 (order 3/3, structure 2/2, compound 2/2, value 0/7, semantic 0/1) with 0 of 8 controls flagged. The range check flagged 4 of 8 controls, all on the Wednesday file; the cause was not examined.
+
+Full output: cdivs2/rev_analysis.txt and cdivs2/rev_desc.txt. Dry-run folders (rev_dry, rev_dry_run, rev_dry_run_full) are not committed and are disclosed in REV_Protocol section 8.
+
+## 15. Reverse-direction replication (pre-registered)
+
+Models trained on CSE-CIC-IDS2018 (15 percent sample of ten day files, 77 features) and evaluated on two CICIDS2017 files (Tuesday, Wednesday) with the frozen harness, faults and analysis. Protocol: cdivs2/REV_Protocol.md.
+
+Git record: rev-binding (e643d6c), rev-models (2486805), rev-results (1bade00). Model binaries are not committed; their hashes are in cdivs2/rev_artifacts/MODEL_HASHES_REV.txt.
+
+Result (model M2; M3 identical, M1 differs only for CDIVS without check G): primary endpoint NOT MET. Range + CDIVS detected 10 of 15 design-invalid configurations, the range check alone 10 of 15 (difference 0, at least 2 required); no control was flagged by the union and not by the range check.
+
+CDIVS detected 7 of 15 (order 3/3, structure 2/2, compound 2/2, value 0/7, semantic 0/1) with 0 of 8 controls flagged. The range check flagged 4 of 8 controls over both files; the split by file was not tabulated and the cause was not examined.
+
+Full output: cdivs2/rev_analysis.txt and cdivs2/rev_desc.txt. Dry-run folders (rev_dry, rev_dry_run, rev_dry_run_full) are not committed and are disclosed in REV_Protocol section 8.

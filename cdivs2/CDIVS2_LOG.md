@@ -46,3 +46,7 @@ Protocol frozen (tag fa-binding, commit 469ba5e). Runs: harness2.py once per fil
 ## 2027-01-01 Screen of fresh files for a second M2 test
 
 Protocol frozen (tag screen-binding, commit d0c412c). Harness run once per file on Thu-22-02, Fri-23-02, Wed-28-02, Thu-01-03 and Fri-02-03 (K00, seed 42), then screen_m2.py once. No file qualifies for M2. Results committed with tag screen-results (commit 5ba14bb).
+
+## Reverse-direction replication
+
+Frozen (rev-binding, e643d6c), models trained (rev-models, 2486805), single run of each test file (rev-results, 1bade00). Primary endpoint not met: R+CDIVS 10 of 15, R 10 of 15. CDIVS 7 of 15, 0 of 8 controls; range check flagged 4 of 8 controls. See README section 15.
